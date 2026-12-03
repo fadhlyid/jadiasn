@@ -10,76 +10,100 @@
       {
         id: 'universal', icon: '⚡', name: 'Kata kerja universal',
         note: 'Berlaku di semua aspek TKP. Bandingkan KATA KERJA di awal opsi dulu.',
-        good: ['segera', 'langsung', 'proaktif', 'berinisiatif', 'berkoordinasi', 'mempelajari', 'menyelesaikan', 'mencari solusi', 'memastikan tuntas', 'mengevaluasi', 'meningkatkan', 'membantu'],
-        bad: ['menunggu', 'menyerahkan', 'menunda', 'membiarkan', 'jika diminta', 'memahami saja', 'pasrah', 'menghindari', 'tergantung situasi', 'melempar tugas', 'mengeluh', 'ikut arus']
+        good: ['segera', 'langsung', 'proaktif', 'berinisiatif', 'berkoordinasi', 'mempelajari', 'menyelesaikan', 'mencari solusi', 'memastikan tuntas', 'mengevaluasi', 'meningkatkan', 'membantu', 'mengantisipasi', 'mencari tahu penyebabnya', 'menindaklanjuti', 'mengupayakan', 'memperbaiki', 'mengoptimalkan', 'bertanggung jawab penuh', 'memprioritaskan'],
+        bad: ['menunggu', 'menyerahkan', 'menunda', 'membiarkan', 'jika diminta', 'memahami saja', 'pasrah', 'menghindari', 'tergantung situasi', 'melempar tugas', 'mengeluh', 'ikut arus', 'nanti saja', 'cukup tahu', 'melihat dulu', 'acuh tak acuh', 'mengabaikan', 'menyalahkan keadaan', 'menolak', 'terserah atasan']
       },
       {
         id: 'pelayanan', icon: '🧓', name: 'Pelayanan Publik',
         note: 'Rumus: ramah + sesuai SOP + solusi + tuntas. Tidak ada orang istimewa.',
-        good: ['ramah & sopan', 'sesuai SOP', 'memberi solusi/alternatif', 'tidak diskriminatif', 'mendengar keluhan dengan tenang', 'meminta maaf atas ketidaknyamanan', 'menindaklanjuti sampai tuntas', 'mendampingi langsung', 'menjelaskan prosedur dengan jelas', 'mendahulukan prioritas (lansia, disabilitas)'],
-        bad: ['menolak tanpa solusi', 'melempar ke petugas lain', 'mendahulukan kerabat', 'membalas dengan marah', '“bukan tugas saya”', 'menerima berkas tak lengkap karena kasihan', 'menyuruh datang lagi tanpa kejelasan', 'meminta imbalan', 'melayani sambil main HP']
+        good: ['ramah & sopan', 'sesuai SOP', 'memberi solusi/alternatif', 'tidak diskriminatif', 'mendengar keluhan dengan tenang', 'meminta maaf atas ketidaknyamanan', 'menindaklanjuti sampai tuntas', 'mendampingi langsung', 'menjelaskan prosedur dengan jelas', 'mendahulukan prioritas (lansia, disabilitas)', 'melayani sesuai nomor antrean', 'tetap melayani walau jam istirahat dekat', 'memberi informasi yang akurat', 'menampung kritik untuk perbaikan layanan', 'memastikan warga paham', 'mengutamakan kepuasan masyarakat', 'mengarahkan ke unit yang tepat sambil mengantar', 'menginformasikan perkembangan berkala'],
+        bad: ['menolak tanpa solusi', 'melempar ke petugas lain', 'mendahulukan kerabat', 'membalas dengan marah', '“bukan tugas saya”', 'menerima berkas tak lengkap karena kasihan', 'menyuruh datang lagi tanpa kejelasan', 'meminta imbalan', 'melayani sambil main HP', 'menerima “uang rokok”', 'mempercepat layanan untuk yang membayar lebih', 'berdebat dengan warga', 'menutup loket lebih awal', 'menjawab seadanya', 'membeda-bedakan penampilan', 'mengabaikan keluhan via media sosial']
       },
       {
         id: 'jejaring', icon: '🤝', name: 'Jejaring Kerja',
         note: 'Rekan = mitra. Bantu & kolaborasi, bukan ambil alih atau bersaing.',
-        good: ['berkolaborasi', 'berbagi informasi', 'membangun relasi lintas unit', 'menghargai pendapat', 'musyawarah mencari titik temu', 'membantu rekan tanpa mengambil alih', 'mengajak diskusi', 'menjaga komunikasi', 'membuka diri pada masukan'],
-        bad: ['bekerja sendiri', 'menyimpan informasi', 'menyalahkan rekan', 'memaksakan pendapat', 'bergaul hanya dengan yang sependapat', 'menghindari konflik dengan diam', 'mengambil alih tugas rekan', 'bersaing tidak sehat']
+        good: ['berkolaborasi', 'berbagi informasi', 'membangun relasi lintas unit', 'menghargai pendapat', 'musyawarah mencari titik temu', 'membantu rekan tanpa mengambil alih', 'mengajak diskusi', 'menjaga komunikasi', 'membuka diri pada masukan', 'memanfaatkan jejaring untuk tugas', 'menjalin kerja sama dengan instansi lain', 'aktif di forum profesi', 'menjaga hubungan baik dengan mitra', 'berbagi praktik baik', 'menghubungi pihak terkait'],
+        bad: ['bekerja sendiri', 'menyimpan informasi', 'menyalahkan rekan', 'memaksakan pendapat', 'bergaul hanya dengan yang sependapat', 'menghindari konflik dengan diam', 'mengambil alih tugas rekan', 'bersaing tidak sehat', 'memanfaatkan jejaring untuk kepentingan pribadi', 'menjelekkan rekan di belakang', 'hanya mau bekerja dengan teman dekat', 'menolak kerja sama lintas unit', 'mengklaim hasil kerja tim']
       },
       {
         id: 'sosbud', icon: '🌏', name: 'Sosial Budaya',
         note: 'Inklusif, empati, adaptif dengan lingkungan baru, tetap profesional.',
-        good: ['menghargai perbedaan', 'beradaptasi dengan budaya setempat', 'empati', 'peduli lingkungan sosial', 'bergaul dengan siapa saja', 'mempelajari adat setempat', 'menjadi penengah', 'toleran'],
-        bad: ['memilih-milih teman', 'menganggap budaya sendiri paling benar', 'menertawakan adat lain', 'menyendiri', 'acuh pada lingkungan', 'membanding-bandingkan daerah', 'berprasangka buruk']
+        good: ['menghargai perbedaan', 'beradaptasi dengan budaya setempat', 'empati', 'peduli lingkungan sosial', 'bergaul dengan siapa saja', 'mempelajari adat setempat', 'menjadi penengah', 'toleran', 'ikut kegiatan warga', 'belajar bahasa daerah setempat', 'menghormati hari besar agama lain', 'menyesuaikan diri dengan kebiasaan kantor baru', 'ikut kerja bakti', 'menjenguk rekan yang sakit'],
+        bad: ['memilih-milih teman', 'menganggap budaya sendiri paling benar', 'menertawakan adat lain', 'menyendiri', 'acuh pada lingkungan', 'membanding-bandingkan daerah', 'berprasangka buruk', 'bercanda menyinggung SARA', 'menolak ditempatkan di daerah terpencil', 'memaksakan kebiasaan sendiri', 'hanya bergaul dengan satu suku', 'mengeluhkan daerah penempatan']
       },
       {
         id: 'tik', icon: '💻', name: 'Adaptasi TIK',
         note: 'Antusias belajar teknologi + bijak + jaga keamanan data. AI boleh, tapi dicek ulang.',
-        good: ['mempelajari aplikasi baru', 'memanfaatkan teknologi untuk efisiensi', 'mengajari rekan', 'menjaga kerahasiaan data', 'memakai AI dengan bijak & mengecek ulang hasilnya', 'memverifikasi informasi sebelum dibagikan', 'mengikuti pelatihan digital', 'melapor bila ada kebocoran data'],
-        bad: ['menolak teknologi', 'tetap manual karena nyaman', 'berbagi kata sandi', 'menyebar info belum terverifikasi', 'memakai hasil aplikasi/AI tanpa dicek', 'mengunggah data pribadi warga', 'menyerahkan urusan IT ke orang lain']
+        good: ['mempelajari aplikasi baru', 'memanfaatkan teknologi untuk efisiensi', 'mengajari rekan', 'menjaga kerahasiaan data', 'memakai AI dengan bijak & mengecek ulang hasilnya', 'memverifikasi informasi sebelum dibagikan', 'mengikuti pelatihan digital', 'melapor bila ada kebocoran data', 'membuat cadangan (backup) data', 'memakai kata sandi kuat', 'memakai akun resmi untuk urusan dinas', 'mengusulkan digitalisasi layanan', 'mengunci komputer saat ditinggal', 'memperbarui aplikasi secara berkala'],
+        bad: ['menolak teknologi', 'tetap manual karena nyaman', 'berbagi kata sandi', 'menyebar info belum terverifikasi', 'memakai hasil aplikasi/AI tanpa dicek', 'mengunggah data pribadi warga', 'menyerahkan urusan IT ke orang lain', 'mengeklik tautan mencurigakan', 'memakai Wi-Fi publik untuk data rahasia', 'memasang aplikasi bajakan', 'menyimpan data dinas di akun pribadi', 'gagap teknologi tapi enggan belajar']
       },
       {
         id: 'profesional', icon: '🎯', name: 'Profesionalisme',
         note: 'Tanggung jawab, kualitas, tepat waktu, belajar dari kesalahan.',
-        good: ['bertanggung jawab', 'mengakui kesalahan & memperbaiki', 'tepat waktu', 'meningkatkan kompetensi', 'menerima kritik untuk perbaikan', 'memprioritaskan tugas utama', 'bekerja sesuai target & kualitas', 'menjaga integritas', 'memisahkan urusan pribadi & dinas'],
-        bad: ['mencari kambing hitam', 'menutupi kesalahan', 'mengerjakan asal selesai', 'menunda pekerjaan', 'tersinggung dikritik', 'mendahulukan urusan pribadi', 'cepat puas', 'memakai fasilitas kantor untuk pribadi']
+        good: ['bertanggung jawab', 'mengakui kesalahan & memperbaiki', 'tepat waktu', 'meningkatkan kompetensi', 'menerima kritik untuk perbaikan', 'memprioritaskan tugas utama', 'bekerja sesuai target & kualitas', 'menjaga integritas', 'memisahkan urusan pribadi & dinas', 'menyusun skala prioritas', 'melapor hasil kerja secara berkala', 'menyelesaikan tugas sebelum tenggat', 'meminta arahan bila belum jelas', 'menjaga netralitas ASN', 'taat kode etik'],
+        bad: ['mencari kambing hitam', 'menutupi kesalahan', 'mengerjakan asal selesai', 'menunda pekerjaan', 'tersinggung dikritik', 'mendahulukan urusan pribadi', 'cepat puas', 'memakai fasilitas kantor untuk pribadi', 'titip absen', 'pulang sebelum waktunya', 'ikut kampanye politik', 'menerima tugas tanpa memahami', 'bekerja hanya saat diawasi', 'membocorkan rahasia jabatan']
       },
       {
         id: 'radikal', icon: '🕊️', name: 'Anti Radikalisme',
         note: 'Moderat + cek fakta + lapor ke pihak berwenang. Jangan main hakim sendiri.',
-        good: ['menyaring informasi (cek fakta)', 'melaporkan ke pihak berwenang', 'mengajak dialog', 'toleran & moderat', 'memperkuat wawasan kebangsaan', 'menasihati dengan santun', 'mengikuti kegiatan kebangsaan'],
-        bad: ['ikut menyebarkan', 'main hakim sendiri', 'mengucilkan', 'membiarkan', 'menganggap kelompok lain sesat', 'terprovokasi', 'membalas di media sosial', 'menyerang balik']
+        good: ['menyaring informasi (cek fakta)', 'melaporkan ke pihak berwenang', 'mengajak dialog', 'toleran & moderat', 'memperkuat wawasan kebangsaan', 'menasihati dengan santun', 'mengikuti kegiatan kebangsaan', 'melapor ke aduan konten resmi', 'merangkul kembali yang terpapar', 'mendalami agama dari guru yang jelas', 'menjaga kerukunan umat beragama', 'mengajak keluarga bijak bermedia sosial'],
+        bad: ['ikut menyebarkan', 'main hakim sendiri', 'mengucilkan', 'membiarkan paham radikal menyebar', 'menganggap kelompok lain sesat', 'terprovokasi', 'membalas di media sosial', 'menyerang balik', 'menyebut pemerintah thogut', 'ikut grup yang menolak Pancasila', 'menyimpan konten kekerasan', 'membenarkan aksi teror', 'menolak hormat bendera karena ideologi']
+      },
+      {
+        id: 'kendali', icon: '🧘', name: 'Pengendalian Diri',
+        note: 'Tenang, tidak reaktif, tetap sopan walau ditekan atau dihina.',
+        good: ['tetap tenang', 'menahan emosi', 'introspeksi diri', 'menanggapi dengan kepala dingin', 'memaafkan', 'menjelaskan baik-baik', 'fokus pada solusi', 'menerima keputusan dengan lapang dada', 'tetap sopan walau dihina', 'mengambil jeda sebelum merespons'],
+        bad: ['marah', 'membalas', 'tersinggung', 'mengungkit masalah lama', 'menyindir di media sosial', 'balas dendam', 'mengamuk', 'mogok kerja', 'curhat ke warga', 'mendiamkan rekan']
+      },
+      {
+        id: 'tim', icon: '👥', name: 'Kerja Tim & Kepemimpinan',
+        note: 'Sebagai ketua: libatkan, bagi tugas adil, beri contoh. Sebagai anggota: dukung keputusan tim.',
+        good: ['membagi tugas sesuai kemampuan', 'memberi contoh', 'memotivasi anggota', 'mendengarkan semua anggota', 'mendelegasikan', 'menghargai kontribusi', 'mendukung keputusan tim', 'mengambil keputusan berdasarkan data', 'membimbing anggota baru', 'mengevaluasi kinerja tim', 'menengahi konflik anggota'],
+        bad: ['otoriter', 'pilih kasih', 'mengerjakan semuanya sendiri', 'menyalahkan anggota di depan umum', 'mengambil keputusan sepihak', 'menolak hasil musyawarah tim', 'hanya memerintah', 'menghindari tanggung jawab sebagai ketua', 'bekerja hanya bila dipuji']
+      },
+      {
+        id: 'inovasi', icon: '💡', name: 'Inovasi & Belajar',
+        note: 'Haus belajar, berani mencoba cara baru yang lebih efektif — tetap sesuai aturan.',
+        good: ['mencari cara kerja yang lebih efektif', 'mengusulkan ide perbaikan', 'belajar dari kegagalan', 'mengikuti pelatihan', 'membaca regulasi terbaru', 'meminta umpan balik', 'mencoba metode baru', 'berbagi ilmu ke rekan', 'belajar dari rekan yang lebih ahli', 'menerapkan hasil pelatihan'],
+        bad: ['puas dengan cara lama', 'takut mencoba', 'menolak perubahan', '“dari dulu memang begini”', 'merasa sudah cukup pintar', 'menunggu disuruh belajar', 'mengikuti pelatihan hanya demi sertifikat', 'menyerah setelah gagal']
       }
     ],
     twk: [
       {
         id: 'nasionalisme', icon: '🇮🇩', name: 'Nasionalisme',
         note: 'Posisi TENGAH: saring + bangga + kembangkan. Ekstrem kiri/kanan salah.',
-        good: ['menyaring budaya asing', 'bangga produk dalam negeri', 'mempromosikan budaya lokal', 'mengutamakan kepentingan bangsa', 'cinta tanah air secara wajar'],
-        bad: ['chauvinis (bangsa sendiri paling hebat)', 'xenosentris (asing selalu lebih baik)', 'apatis/acuh', 'menolak total budaya asing', 'mengecam orang lain']
+        good: ['menyaring budaya asing', 'bangga produk dalam negeri', 'mempromosikan budaya lokal', 'mengutamakan kepentingan bangsa', 'cinta tanah air secara wajar', 'memakai bahasa Indonesia dengan baik', 'mendaftarkan hak cipta budaya', 'mendukung UMKM lokal', 'mengharumkan nama bangsa lewat prestasi', 'belajar teknologi asing untuk kemajuan bangsa'],
+        bad: ['chauvinis (bangsa sendiri paling hebat)', 'xenosentris (asing selalu lebih baik)', 'apatis/acuh', 'menolak total budaya asing', 'mengecam orang lain', 'bangga memakai produk luar saja', 'malu memakai bahasa daerah', 'menganggap budaya lokal kuno', 'melarang belajar bahasa asing']
       },
       {
         id: 'integritas', icon: '🛡️', name: 'Integritas',
         note: 'Urutan kekuatan: tolak + lapor resmi > tolak > diam > ikut.',
-        good: ['menolak gratifikasi', 'melapor sesuai ketentuan (KPK/APIP)', 'mengembalikan pemberian', 'jujur walau merugikan diri', 'konsisten kata & perbuatan', 'transparan'],
-        bad: ['“sekadar ucapan terima kasih”', 'menerima lalu dibagikan', 'menolak diam-diam', 'memviralkan dulu', 'menunda keputusan', '“semua orang juga begitu”']
+        good: ['menolak gratifikasi', 'melapor sesuai ketentuan (KPK/APIP)', 'mengembalikan pemberian', 'jujur walau merugikan diri', 'konsisten kata & perbuatan', 'transparan', 'melaporkan konflik kepentingan', 'menolak titipan dalam rekrutmen', 'mengembalikan kelebihan bayar', 'memakai anggaran sesuai peruntukan', 'melapor lewat whistleblowing system'],
+        bad: ['“sekadar ucapan terima kasih”', 'menerima lalu dibagikan', 'menolak diam-diam', 'memviralkan dulu', 'menunda keputusan', '“semua orang juga begitu”', 'menerima karena nilainya kecil', 'mark-up anggaran', 'perjalanan dinas fiktif', 'nepotisme', 'menerima karena sudah selesai bertugas', 'pura-pura tidak tahu']
       },
       {
         id: 'belanegara', icon: '🪖', name: 'Bela Negara',
         note: 'Bela negara non-fisik sesuai profesi; tidak harus angkat senjata.',
-        good: ['bekerja jujur & disiplin', 'berprestasi sesuai bidang', 'menjaga persatuan', 'rela berkorban', 'taat hukum', 'ikut menjaga keamanan lingkungan'],
-        bad: ['tawuran “membela nama baik”', 'kekerasan atas nama negara', 'hanya militer yang wajib', 'acuh pada ancaman non-militer']
+        good: ['bekerja jujur & disiplin', 'berprestasi sesuai bidang', 'menjaga persatuan', 'rela berkorban', 'taat hukum', 'ikut menjaga keamanan lingkungan', 'membayar pajak tepat waktu', 'melawan hoaks', 'menjaga kelestarian alam', 'siskamling', 'mengikuti pendidikan bela negara'],
+        bad: ['tawuran “membela nama baik”', 'kekerasan atas nama negara', 'hanya militer yang wajib', 'acuh pada ancaman non-militer', 'menghindari pajak', 'menyebar hoaks', 'merusak fasilitas umum', 'menjual data/rahasia negara']
       },
       {
         id: 'konsensus', icon: '🏛️', name: 'Pancasila & 4 Konsensus',
         note: 'Pilih musyawarah, keadilan sosial, persatuan di atas golongan.',
-        good: ['musyawarah mufakat', 'mendahulukan kepentingan umum', 'menghormati keputusan bersama', 'keadilan sosial', 'persatuan di atas golongan', 'gotong royong'],
-        bad: ['memaksakan kehendak', 'voting sebelum musyawarah', 'mementingkan golongan', 'mengganti ideologi', 'separatisme']
+        good: ['musyawarah mufakat', 'mendahulukan kepentingan umum', 'menghormati keputusan bersama', 'keadilan sosial', 'persatuan di atas golongan', 'gotong royong', 'menghormati kebebasan beribadah', 'menghargai hak orang lain', 'melaksanakan hasil musyawarah dengan ikhlas', 'bersikap adil'],
+        bad: ['memaksakan kehendak', 'voting sebelum musyawarah', 'mementingkan golongan', 'mengganti ideologi', 'separatisme', 'gaya hidup mewah di tengah kemiskinan', 'menolak hasil musyawarah', 'diskriminasi agama', 'monopoli usaha']
       },
       {
         id: 'bhinneka', icon: '🌈', name: 'Bhinneka Tunggal Ika',
         note: 'Inklusif: semua warga punya hak sama, beda bukan alasan mengucilkan.',
-        good: ['inklusif', 'toleransi', 'menghargai keberagaman', 'melibatkan semua warga', 'dialog antarkelompok'],
-        bad: ['primordialisme', 'etnosentrisme', 'diskriminasi', 'mengucilkan pendatang', 'fanatisme sempit']
+        good: ['inklusif', 'toleransi', 'menghargai keberagaman', 'melibatkan semua warga', 'dialog antarkelompok', 'menikmati kesenian daerah lain', 'tidak membeda-bedakan suku', 'menghormati tata cara ibadah orang lain'],
+        bad: ['primordialisme', 'etnosentrisme', 'diskriminasi', 'mengucilkan pendatang', 'fanatisme sempit', 'stereotip suku', 'sukuisme dalam memilih pemimpin', 'ujaran kebencian']
+      },
+      {
+        id: 'demokrasi', icon: '🗳️', name: 'Demokrasi & Hukum',
+        note: 'Sampaikan aspirasi lewat jalur resmi, taat hukum, hormati hasil yang sah.',
+        good: ['menyampaikan aspirasi lewat jalur resmi', 'menggunakan hak pilih', 'menghormati hasil pemilu yang sah', 'menggugat ke MK bila ada sengketa', 'demonstrasi damai dengan izin', 'menaati putusan pengadilan', 'kesamaan di depan hukum', 'menolak politik uang', 'kebebasan berpendapat yang bertanggung jawab'],
+        bad: ['politik uang', 'golput karena malas', 'demonstrasi anarkis', 'main hakim sendiri', 'menolak hasil pemilu dengan kekerasan', 'menyebar fitnah lawan politik', 'kebal hukum karena jabatan', 'menghina pemimpin di media sosial']
       }
     ]
   };

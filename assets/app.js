@@ -483,7 +483,7 @@
     const b = Store.get('best', {});
     const hb = Object.keys(GEN).map(k => b['h_' + k] || 0);
     const card = m => `<a class="game c-${KMODE[m].color}" href="#/main/kata/${m}"><span class="gi">${KMODE[m].icon}</span><div><b>${KMODE[m].name}</b>
-      <small>${m === 'tkp' ? '60 detik, keyword 7 aspek TKP.' : m === 'twk' ? '60 detik, keyword nilai TWK (integritas, nasionalisme, dll).' : 'Semua keyword diacak.'}${rawanCount(m) ? ` <b>${rawanCount(m)} kata rawan</b> akan muncul lebih sering.` : ''}</small>
+      <small>${m === 'tkp' ? `60 detik, keyword ${KEYWORDS.tkp.length} aspek TKP.` : m === 'twk' ? `60 detik, keyword ${KEYWORDS.twk.length} nilai TWK (integritas, nasionalisme, demokrasi, dll).` : 'Semua keyword diacak.'}${rawanCount(m) ? ` <b>${rawanCount(m)} kata rawan</b> akan muncul lebih sering.` : ''}</small>
       <em>Rekor: ${b['kata_' + m] || 0}</em></div></a>`;
     view.innerHTML = `<div class="page"><h2 class="h">Main Kilat</h2>
       <h3 class="gh">Latih keyword</h3>${card('tkp')}${card('twk')}${card('mix')}
