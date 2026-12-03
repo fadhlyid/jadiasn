@@ -1,5 +1,5 @@
 /* Service worker: network-first, fallback ke cache agar tetap bisa dibuka offline. */
-const CACHE = 'kilat-skd-v6';
+const CACHE = 'kilat-skd-v7';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest',
   'assets/app.css', 'assets/app.js', 'assets/lessons.js', 'assets/data.js', 'assets/duel.js',

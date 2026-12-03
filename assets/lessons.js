@@ -14,7 +14,13 @@
 window.UNITS = [
   { id: 'tkp', title: 'Unit 1 · TKP', sub: 'Skor 5 dalam 20 detik', color: 'green' },
   { id: 'twk', title: 'Unit 2 · TWK', sub: 'Kunci nilai & hafalan kilat', color: 'red' },
-  { id: 'tiu', title: 'Unit 3 · TIU', sub: 'Logika & hitung tanpa coret-coret', color: 'blue' }
+  { id: 'tiu', title: 'Unit 3 · TIU', sub: 'Logika & hitung tanpa coret-coret', color: 'blue',
+    strat: '<b>🧭 Urutan kerja TIU saat ujian</b>' +
+      '<div><span class="spd kilat">⚡ KILAT ≤30 dtk</span> silogisme · logika · analogi · deret · figural · hitung opsi rapat → <b>kerjakan langsung</b></div>' +
+      '<div><span class="spd sedang">🟡 SEDANG ≤90 dtk</span> P vs Q · soal cerita · induktif → <b>kerjakan pakai jurus</b></div>' +
+      '<div><span class="spd lama">🐢 LAMA 2–3 mnt</span> analitis banyak syarat · cerita berlapis → <b>isi tebakan, tandai ragu, putaran 2</b></div>' +
+      '<div><span class="spd akhir">🎲 AKHIR</span> sisa waktu tipis → <b>tebak cerdas</b>, jangan ada yang kosong</div>' +
+      '<small>Benar 5 · salah 0 · kosong 0 → tidak ada minus. Materi di bawah sudah diurutkan dari yang paling cepat.</small>' }
 ];
 
 window.LESSONS = [
@@ -526,7 +532,34 @@ window.LESSONS = [
 
   /* ============================ TIU ============================ */
   {
-    id: 'tiu-silogisme', unit: 'tiu', icon: '🔗', title: 'Silogisme: Coret Kata Kembar',
+    id: 'tiu-strategi', unit: 'tiu', icon: '🧭', title: 'Peta Kerja TIU: 2 Putaran',
+    soal: {
+      q: 'Kamu sedang di soal TIU nomor 43: enam orang duduk melingkar dengan enam syarat posisi. Sudah 40 detik membaca, belum ketemu titik awalnya. Masih ada 22 soal TIU lain yang belum disentuh. Langkah terbaikmu…',
+      opts: [
+        'Terus kerjakan sampai ketemu, sayang kalau sudah dibaca',
+        'Kosongkan dulu, lanjut ke soal berikutnya',
+        'Isi satu jawaban tebakan, tandai ragu-ragu, lanjut ke soal berikutnya',
+        'Baca ulang soal dari awal pelan-pelan sampai paham',
+        'Pilih “tidak dapat ditentukan” karena soalnya rumit'
+      ],
+      ans: 2
+    },
+    steps: [
+      { t: 'say', b: '<b>Fakta kunci TIU:</b> 35 soal · benar = 5 · salah = 0 · kosong = 0.<br>→ <b>Tidak ada minus</b>, dan <b>semua soal nilainya sama</b>: deret 15 detik = analitis 3 menit.<br>Jadi strateginya: <b>ambil dulu semua poin yang murah</b>, soal mahal belakangan.' },
+      { t: 'say', b: '<b>3 kelompok kecepatan:</b><br>⚡ <b>KILAT ≤ 30 dtk</b> — silogisme, kontraposisi/negasi, analogi kata, deret, figural, hitung yang opsinya berdekatan (cek satuan/sisa 9)<br>🟡 <b>SEDANG ≤ 90 dtk</b> — perbandingan P vs Q, soal cerita, penalaran induktif<br>🐢 <b>LAMA 2–3 mnt</b> — analitis posisi/jadwal dengan banyak syarat, soal cerita berlapis, figural rumit<br><small>Label ini ada di setiap materi TIU di peta belajar.</small>' },
+      { t: 'pick', q: 'Soal: “2, 3, 5, 8, 12, 17, …”. Masuk kelompok mana?', opts: ['⚡ Kilat — kerjakan sekarang', '🟡 Sedang', '🐢 Lama — tunda'], ans: 0, why: 'Deret: selisih 1, 2, 3, 4, 5 → berikutnya +6 = 23. Belasan detik.' },
+      { t: 'pick', q: 'Soal: “Tujuh kotak A–G disusun bertingkat dengan lima syarat… <b>Jika</b> C di atas E, manakah yang pasti benar?”', opts: ['⚡ Kilat — kerjakan sekarang', '🟡 Sedang', '🐢 Lama — tunda'], ans: 2, why: 'Analitis banyak syarat + syarat tambahan “jika…” = paling makan waktu. Isi tebakan, tandai, putaran 2.' },
+      { t: 'pick', q: 'Soal: “P = 3/7, Q = 4/9. Hubungan P dan Q…”', opts: ['⚡ Kilat — kerjakan sekarang', '🟡 Sedang', '🐢 Lama — tunda'], ans: 0, why: 'Satu kali kali-silang (27 vs 28) → selesai. Perbandingan P vs Q bisa kilat kalau pakai jurus, bisa lama kalau dihitung tuntas.' },
+      { t: 'say', b: '<b>Alur 2 putaran</b> — kerjakan <b>berurutan</b> dari nomor pertama TIU, jangan lompat-lompat mencari soal (mencari juga makan waktu):<br>1️⃣ Buka soal → <b>3 detik kenali tipenya</b>.<br>2️⃣ ⚡/🟡 → kerjakan pakai jurus.<br>3️⃣ 🐢, atau sudah <b>60 detik tanpa arah</b> → <b>isi tebakan terbaik</b>, tandai <b>ragu-ragu</b>, lanjut.<br>4️⃣ Sampai nomor TIU terakhir → <b>putaran 2</b>: buka yang ditandai, mulai dari yang paling menjanjikan.' },
+      { t: 'elim', b: 'Kembali ke soal nomor 43. Coret dua jebakan “sayang waktu”.', bad: [0, 3], why: { 0: 'Jebakan “sudah terlanjur”: 3 menit di 1 soal = kehilangan 4–6 soal kilat', 3: 'Baca ulang tanpa titik awal = waktu habis di satu soal' } },
+      { t: 'elim', b: 'Coret yang membuang poin.', bad: [1, 4], why: { 1: 'Kosong = pasti 0. Kalau waktu habis sebelum kembali, peluang poinnya hilang', 4: '“Tidak dapat ditentukan” harus dibuktikan, bukan tebakan otomatis' } },
+      { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Tebakan terisi = tetap punya peluang poin. Ditandai = gampang dicari di putaran 2.' },
+      { t: 'say', b: '<b>Anggaran waktu</b> (SKD 100 menit, 110 soal): TKP ±25 mnt, TWK ±15 mnt → TIU dapat <b>±55 menit</b>.<br>Target putaran 1 TIU selesai dalam <b>±35 menit</b>; sisanya untuk soal yang ditandai.<br>2 menit terakhir masih ada yang belum yakin? Pakai jurus <b>Tebak Cerdas</b> (materi terakhir unit ini) — pastikan semua terisi.' },
+      { t: 'tip', b: 'TIU: semua soal nilainya sama → ambil yang murah dulu. Kenali tipe 3 detik → ⚡/🟡 kerjakan, 🐢 atau 60 detik buntu → isi tebakan + tandai → putaran 2. Jangan pernah ada yang kosong.' }
+    ]
+  },
+  {
+    id: 'tiu-silogisme', unit: 'tiu', speed: 'kilat', icon: '🔗', title: 'Silogisme: Coret Kata Kembar',
     soal: {
       q: 'Semua peserta pelatihan wajib membawa laptop.\nSebagian pegawai bagian keuangan adalah peserta pelatihan.\n\nKesimpulan yang tepat adalah…',
       opts: [
@@ -549,7 +582,7 @@ window.LESSONS = [
     ]
   },
   {
-    id: 'tiu-implikasi', unit: 'tiu', icon: '🔄', title: 'Kontraposisi & Negasi Kilat',
+    id: 'tiu-implikasi', unit: 'tiu', speed: 'kilat', icon: '🔄', title: 'Kontraposisi & Negasi Kilat',
     soal: {
       q: 'Jika jalan tol diperlebar, maka kemacetan berkurang.\n\nPernyataan yang setara (ekuivalen) dengan pernyataan tersebut adalah…',
       opts: [
@@ -572,7 +605,111 @@ window.LESSONS = [
     ]
   },
   {
-    id: 'tiu-cerita', unit: 'tiu', icon: '🧾', title: 'Soal Cerita: Tanya Dulu, Angka Kemudian',
+    id: 'tiu-analogi', unit: 'tiu', speed: 'kilat', icon: '🔁', title: 'Analogi: Kalimat Penghubung',
+    soal: { q: 'PETANI : CANGKUL = … : …', opts: ['Nelayan : Laut', 'Penulis : Pena', 'Dokter : Pasien', 'Guru : Sekolah', 'Pelukis : Lukisan'], ans: 1 },
+    steps: [
+      { t: 'say', b: '<b>Jurus kalimat penghubung:</b> buat satu kalimat pendek yang menghubungkan pasangan di soal, lalu uji <b>kalimat yang sama</b> ke tiap opsi. Biasanya hanya satu yang lolos.' },
+      { t: 'tap', b: 'Ketuk dua kata di soal.', targets: ['PETANI', 'CANGKUL'] },
+      { t: 'say', b: 'Kalimatnya: <b>“PETANI bekerja memakai CANGKUL”</b> (orang → alat kerjanya).<br>Kalimat yang spesifik = penyaring yang tajam.' },
+      { t: 'elim', b: 'Uji kalimat yang sama. Coret yang tidak lolos.', bad: [0, 2, 3, 4], why: { 0: 'Nelayan memakai laut? ✗ — laut itu tempat kerja', 2: 'Dokter memakai pasien? ✗ — pasien yang dilayani', 3: 'Guru memakai sekolah? ✗ — sekolah itu tempat kerja', 4: 'Pelukis memakai lukisan? ✗ — lukisan itu hasil kerja' } },
+      { t: 'pick', b: 'Jawabanmu?', ans: 1, why: 'Penulis bekerja memakai pena. ±10 detik.' },
+      { t: 'pick', q: 'Kilat: <b>AIR : HAUS = MAKANAN : …</b>', opts: ['Kenyang', 'Lapar', 'Nasi', 'Piring'], ans: 1, why: 'Kalimat: “AIR menghilangkan HAUS” → makanan menghilangkan LAPAR. Jebakan: “kenyang” (hasilnya, bukan yang dihilangkan).' },
+      { t: 'tip', b: 'Analogi: kalimat penghubung yang spesifik (alat, tempat, hasil, bagian, lawan, sebab-akibat) → uji ke tiap opsi. Lolos lebih dari satu? Pertajam kalimatnya.' }
+    ]
+  },
+  {
+    id: 'tiu-deret', unit: 'tiu', speed: 'kilat', icon: '📈', title: 'Deret: Arah → Selisih → Rasio → Lompat',
+    soal: { q: '4, 9, 7, 12, 10, 15, 13, …', opts: ['16', '17', '18', '19', '20'], ans: 2 },
+    steps: [
+      { t: 'say', b: 'Algoritma deret 20 detik:<br>1️⃣ <b>ARAH</b>: naik pelan → tambah; meledak → kali/pangkat; naik-turun → lompat/bergantian<br>2️⃣ <b>SELISIH</b><br>3️⃣ <b>RASIO</b><br>4️⃣ <b>LOMPAT</b> (pisahkan posisi ganjil-genap)' },
+      { t: 'pick', withSoal: true, q: 'Langkah 1 — lihat ARAH-nya: naik, turun, naik, turun… Artinya?', opts: ['Deret kali/pangkat', 'Deret lompat atau operasi bergantian', 'Deret aritmetika biasa'], ans: 1, why: 'Naik-turun hampir selalu deret lompat atau operasi bergantian.' },
+      { t: 'say', b: 'Tulis selisihnya:<br>4 <b>+5</b> 9 <b>−2</b> 7 <b>+5</b> 12 <b>−2</b> 10 <b>+5</b> 15 <b>−2</b> 13 <b>+5</b> → <b>18</b>' },
+      { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Cek silang dengan cara lompat: posisi ganjil 4, 7, 10, 13 (+3); posisi genap 9, 12, 15, <b>18</b> (+3). Cocok.' },
+      { t: 'pick', q: 'Kilat: 2, 6, 12, 20, 30, …', opts: ['40', '42', '44', '48'], ans: 1, why: 'Selisih 4, 6, 8, 10 → berikutnya 12 → 42. (Atau n × (n+1): 1×2, 2×3, … 6×7.)' },
+      { t: 'tip', b: 'Deret: arah → selisih → rasio → lompat. Selisih ganjil berurutan = kuadrat. Huruf: E5 J10 O15 T20 Y25.' }
+    ]
+  },
+  {
+    id: 'tiu-matriks', unit: 'tiu', speed: 'kilat', icon: '🧩', title: 'Matriks Figural: Satu Atribut per Kali',
+    soal: {
+      q: 'Tentukan gambar yang tepat untuk mengisi tanda tanya.',
+      qhtml: 'MATRIX1',
+      optsHtml: true,
+      opts: ['SQ_EMPTY', 'SQ_FULL', 'TR_EMPTY', 'CI_EMPTY', 'SQ_DOT'],
+      ans: 0
+    },
+    steps: [
+      { t: 'say', b: '<b>Jangan melihat semuanya sekaligus.</b> Cek <b>satu atribut per kali</b> (bentuk → isian → posisi → rotasi → jumlah), dan setiap kali satu atribut ketemu, langsung coret opsi.' },
+      { t: 'pick', withSoal: true, q: 'Langkah 1 — cek BENTUK di baris 3. Bentuk apa yang belum ada?', opts: ['Lingkaran', 'Persegi', 'Segitiga'], ans: 1, why: 'Baris 3 sudah punya segitiga & lingkaran → yang hilang persegi.' },
+      { t: 'elim', b: 'Coret opsi yang bukan persegi.', bad: [2, 3], why: { 2: 'segitiga', 3: 'lingkaran' } },
+      { t: 'pick', withSoal: true, q: 'Langkah 2 — cek ISIAN di baris 3. Isian apa yang belum ada?', opts: ['Kosong', 'Titik', 'Penuh'], ans: 0, why: 'Baris 3 sudah punya titik & penuh → yang hilang kosong.' },
+      { t: 'elim', b: 'Coret persegi yang isiannya salah.', bad: [1, 4], why: { 1: 'isian penuh', 4: 'isian titik' } },
+      { t: 'pick', b: 'Jawabanmu?', ans: 0, why: 'Pola “Sudoku”: tiap baris & kolom memuat tiap bentuk dan tiap isian tepat sekali.' },
+      { t: 'tip', b: 'Figural/matriks: satu atribut per kali (bentuk → isian → posisi → rotasi → jumlah), coret setiap kali ketemu. Cek baris → kolom → diagonal.' }
+    ]
+  },
+  {
+    id: 'tiu-satuan', unit: 'tiu', speed: 'kilat', icon: '🎯', title: 'Angka Satuan & Estimasi',
+    soal: { q: '487 × 36 = …', opts: ['17.534', '17.532', '17.538', '17.536', '17.539'], ans: 1 },
+    steps: [
+      { t: 'say', b: '<b>Lihat opsi SEBELUM menghitung.</b> Kalau opsinya hanya beda di angka terakhir, hitung angka satuannya saja.' },
+      { t: 'show', b: 'Semua opsi diawali 17.53… → bedanya hanya di <b>angka satuan</b>.', marks: [[0, '4', 'kw'], [1, '2', 'kw'], [2, '8', 'kw'], [3, '6', 'kw'], [4, '9', 'kw']] },
+      { t: 'elim', b: 'Satuan: 7 × 6 = 4<b>2</b> → coret yang tidak berakhiran 2.', bad: [0, 2, 3, 4], why: { 0: 'berakhiran 4', 2: 'berakhiran 8', 3: 'berakhiran 6', 4: 'berakhiran 9' } },
+      { t: 'pick', b: 'Selesai dalam 5 detik.', ans: 1, why: 'Tidak perlu mengalikan 487 × 36 sama sekali.' },
+      { t: 'pick', q: 'Opsi berjauhan? <b>Estimasi.</b> Nilai yang paling mendekati 49,8% dari 1.205 adalah…', opts: ['482', '528', '602', '698'], ans: 2, why: '49,8% ≈ ½ dan 1.205 ≈ 1.200 → ≈ 600 → pilih 602.' },
+      { t: 'tip', b: 'Lihat opsi dulu: beda di satuan → hitung satuannya saja. Opsi berjauhan → estimasi. Opsi berdekatan → baru hitung serius.' }
+    ]
+  },
+  {
+    id: 'tiu-sembilan', unit: 'tiu', speed: 'kilat', icon: '9️⃣', title: 'Cek Sisa 9: Jawaban Ketahuan Tanpa Hitung',
+    soal: { q: '386 × 47 = …', opts: ['18.132', '18.142', '18.152', '18.242', '18.042'], ans: 1 },
+    steps: [
+      { t: 'say', b: 'Semua opsi berakhiran <b>2</b> → jurus angka satuan mentok. Opsinya juga berdekatan → estimasi mentok.<br>Pakai <b>sisa 9</b>: jumlahkan digit sampai tinggal 1 angka (9 dianggap 0).<br>Sifat ajaibnya: <b>sisa(a × b) = sisa(a) × sisa(b)</b>. Berlaku juga untuk + dan −.' },
+      { t: 'say', b: '386 → 3+8+6 = 17 → 1+7 = <b>8</b><br>47 → 4+7 = 11 → 1+1 = <b>2</b><br>8 × 2 = 16 → 1+6 = <b>7</b><br>→ Jawaban yang benar <b>harus bersisa 7</b>.' },
+      { t: 'elim', b: 'Jumlahkan digit tiap opsi, coret yang bukan 7.', bad: [0, 2, 3, 4], why: { 0: '1+8+1+3+2 = 15 → 6', 2: '1+8+1+5+2 = 17 → 8', 3: '1+8+2+4+2 = 17 → 8', 4: '1+8+0+4+2 = 15 → 6' } },
+      { t: 'pick', b: 'Jawabanmu?', ans: 1, why: 'Tanpa mengalikan 386 × 47 sama sekali. Menjumlahkan digit jauh lebih cepat daripada perkalian bersusun.' },
+      { t: 'pick', q: 'Kilat: 2.345 + 1.278 + 3.416 = …', opts: ['7.029', '7.039', '7.049', '7.139'], ans: 1, why: 'Satuan sama semua (9). Sisa 9: 5 + 0 + 5 = 10 → 1. Hanya 7.039 (7+0+3+9 = 19 → 1).' },
+      { t: 'tip', b: 'Opsi beda di satuan → cek satuan. Satuan sama & opsi rapat → cek sisa 9 (jumlah digit). Opsi berjauhan → estimasi.' }
+    ]
+  },
+  {
+    id: 'tiu-pecahan', unit: 'tiu', speed: 'kilat', icon: '🍕', title: 'Pecahan Pivot & Tukar Persen',
+    soal: { q: '37,5% dari 64 + 16% dari 25 = …', opts: ['26', '27', '28', '30', '32'], ans: 2 },
+    steps: [
+      { t: 'say', b: 'Hafal pecahan pivot: <b>12,5% = 1/8 · 37,5% = 3/8 · 62,5% = 5/8 · 16,67% = 1/6 · 33,3% = 1/3 · 20% = 1/5</b>.<br>Jurus tukar: <b>a% dari b = b% dari a</b>.' },
+      { t: 'tap', b: 'Ketuk dua bagian yang bisa “disulap”.', targets: ['37,5% dari 64', '16% dari 25'] },
+      { t: 'say', b: '37,5% = <b>3/8</b> → 3/8 × 64 = <b>24</b><br>16% dari 25 = 25% dari 16 = ¼ × 16 = <b>4</b><br>24 + 4 = <b>28</b>' },
+      { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Tanpa perkalian desimal. ±10 detik.' },
+      { t: 'tip', b: '37,5% = 3/8, 12,5% = 1/8, 16,67% = 1/6. a% dari b = b% dari a (16% dari 25 = 25% dari 16).' }
+    ]
+  },
+  {
+    id: 'tiu-kuantitatif', unit: 'tiu', speed: 'sedang', icon: '⚖️', title: 'P vs Q: Banding, Jangan Hitung',
+    soal: { q: 'P = 49% dari 82\nQ = 82% dari 49\n\nHubungan P dan Q yang tepat adalah…', opts: ['P > Q', 'P < Q', 'P = Q', 'P = 2Q', 'Hubungan P dan Q tidak dapat ditentukan'], ans: 2 },
+    steps: [
+      { t: 'say', b: '<b>Perbandingan kuantitatif tidak meminta nilai</b> — hanya mana yang lebih besar. Jadi jangan hitung tuntas: <b>coret bagian yang sama</b>, sederhanakan, atau bandingkan per bagian.' },
+      { t: 'show', b: 'Isinya sama-sama <b>49 dan 82</b>, hanya posisinya ditukar.', marks: [['q', '49% dari 82', 'kw'], ['q', '82% dari 49', 'kw']] },
+      { t: 'say', b: 'Jurus tukar: <b>a% dari b = b% dari a</b>.<br>Jadi P dan Q <b>pasti sama</b> — tanpa menghitung 40,18.' },
+      { t: 'pick', b: 'Jawabanmu?', ans: 2, why: '49% × 82 = 49 × 82 ÷ 100 = 82% × 49. ±5 detik.' },
+      { t: 'pick', q: 'Kilat: P = 3/7, Q = 4/9. Mana yang benar?', opts: ['P > Q', 'P < Q', 'P = Q', 'Tidak dapat ditentukan'], ans: 1, why: 'Kali silang: 3 × 9 = 27 vs 4 × 7 = 28 → 27 < 28 → P < Q.' },
+      { t: 'pick', q: 'Jebakan: x² = 16. P = x, Q = 3. Hubungan P dan Q?', opts: ['P > Q', 'P < Q', 'P = Q', 'Tidak dapat ditentukan'], ans: 3, why: 'x bisa 4 atau −4 → bisa lebih besar, bisa lebih kecil → tidak dapat ditentukan.' },
+      { t: 'tip', b: 'P vs Q: jangan hitung tuntas. Coret yang sama, kali silang pecahan, tukar persen. Ada x² atau variabel tanpa batas → curigai “tidak dapat ditentukan”.' }
+    ]
+  },
+  {
+    id: 'tiu-opsi', unit: 'tiu', speed: 'sedang', icon: '🔌', title: 'Masukkan Opsi: Tanpa Bikin Persamaan',
+    soal: { q: 'Umur ayah sekarang 4 kali umur anaknya. Lima tahun lagi, umur ayah 3 kali umur anaknya. Berapa umur anak sekarang?', opts: ['5 tahun', '8 tahun', '10 tahun', '12 tahun', '15 tahun'], ans: 2 },
+    steps: [
+      { t: 'say', b: 'Jawabannya <b>satu angka</b> dan opsinya angka bulat? Jangan susun persamaan.<br><b>Masukkan opsi ke soal</b>, mulai dari opsi <b>tengah</b>: kebesaran → coba yang lebih kecil, kekecilan → yang lebih besar. Paling banyak 2–3 kali coba.' },
+      { t: 'show', b: 'Yang ditanya umur anak <b>sekarang</b>; syaratnya dua.', marks: [['q', 'Berapa umur anak sekarang?', 'ask'], ['q', '4 kali', 'kw'], ['q', 'Lima tahun lagi', 'kw'], ['q', '3 kali', 'kw']] },
+      { t: 'say', b: '<b>Coba opsi tengah: anak 10</b> → ayah 4 × 10 = 40.<br>Lima tahun lagi: ayah 45, anak 15 → 45 = 3 × 15 ✓' },
+      { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Satu kali coba langsung kena. Kalau tidak cocok, arah selisihnya menunjukkan opsi mana berikutnya.' },
+      { t: 'pick', q: 'Kilat: dua bilangan berjumlah 40 dan selisihnya 8. Bilangan yang lebih besar adalah…', opts: ['20', '22', '24', '26', '28'], ans: 2, why: 'Coba opsi tengah 24 → pasangannya 16 → selisih 8 ✓.' },
+      { t: 'tip', b: 'Jawaban berupa 1 angka & opsinya bulat → masukkan opsi, mulai dari tengah. Lebih cepat dan anti salah aljabar.' }
+    ]
+  },
+  {
+    id: 'tiu-cerita', unit: 'tiu', speed: 'sedang', icon: '🧾', title: 'Soal Cerita: Tanya Dulu, Angka Kemudian',
     soal: {
       q: 'Pak Rahmat adalah pengelola koperasi pegawai di sebuah kantor dinas. Bulan lalu koperasi membeli 120 kotak teh dengan harga Rp15.000 per kotak untuk dijual kembali kepada anggota. Sebanyak 100 kotak terjual dengan harga Rp18.000 per kotak, sedangkan sisanya dijual dengan harga diskon Rp12.000 per kotak karena mendekati tanggal kedaluwarsa. Berapa persen keuntungan koperasi dari penjualan teh tersebut?',
       opts: ['10%', '12%', '13⅓%', '15%', '20%'],
@@ -589,30 +726,7 @@ window.LESSONS = [
     ]
   },
   {
-    id: 'tiu-satuan', unit: 'tiu', icon: '🎯', title: 'Angka Satuan & Estimasi',
-    soal: { q: '487 × 36 = …', opts: ['17.534', '17.532', '17.538', '17.536', '17.539'], ans: 1 },
-    steps: [
-      { t: 'say', b: '<b>Lihat opsi SEBELUM menghitung.</b> Kalau opsinya hanya beda di angka terakhir, hitung angka satuannya saja.' },
-      { t: 'show', b: 'Semua opsi diawali 17.53… → bedanya hanya di <b>angka satuan</b>.', marks: [[0, '4', 'kw'], [1, '2', 'kw'], [2, '8', 'kw'], [3, '6', 'kw'], [4, '9', 'kw']] },
-      { t: 'elim', b: 'Satuan: 7 × 6 = 4<b>2</b> → coret yang tidak berakhiran 2.', bad: [0, 2, 3, 4], why: { 0: 'berakhiran 4', 2: 'berakhiran 8', 3: 'berakhiran 6', 4: 'berakhiran 9' } },
-      { t: 'pick', b: 'Selesai dalam 5 detik.', ans: 1, why: 'Tidak perlu mengalikan 487 × 36 sama sekali.' },
-      { t: 'pick', q: 'Opsi berjauhan? <b>Estimasi.</b> Nilai yang paling mendekati 49,8% dari 1.205 adalah…', opts: ['482', '528', '602', '698'], ans: 2, why: '49,8% ≈ ½ dan 1.205 ≈ 1.200 → ≈ 600 → pilih 602.' },
-      { t: 'tip', b: 'Lihat opsi dulu: beda di satuan → hitung satuannya saja. Opsi berjauhan → estimasi. Opsi berdekatan → baru hitung serius.' }
-    ]
-  },
-  {
-    id: 'tiu-pecahan', unit: 'tiu', icon: '🍕', title: 'Pecahan Pivot & Tukar Persen',
-    soal: { q: '37,5% dari 64 + 16% dari 25 = …', opts: ['26', '27', '28', '30', '32'], ans: 2 },
-    steps: [
-      { t: 'say', b: 'Hafal pecahan pivot: <b>12,5% = 1/8 · 37,5% = 3/8 · 62,5% = 5/8 · 16,67% = 1/6 · 33,3% = 1/3 · 20% = 1/5</b>.<br>Jurus tukar: <b>a% dari b = b% dari a</b>.' },
-      { t: 'tap', b: 'Ketuk dua bagian yang bisa “disulap”.', targets: ['37,5% dari 64', '16% dari 25'] },
-      { t: 'say', b: '37,5% = <b>3/8</b> → 3/8 × 64 = <b>24</b><br>16% dari 25 = 25% dari 16 = ¼ × 16 = <b>4</b><br>24 + 4 = <b>28</b>' },
-      { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Tanpa perkalian desimal. ±10 detik.' },
-      { t: 'tip', b: '37,5% = 3/8, 12,5% = 1/8, 16,67% = 1/6. a% dari b = b% dari a (16% dari 25 = 25% dari 16).' }
-    ]
-  },
-  {
-    id: 'tiu-induktif', unit: 'tiu', icon: '🔍', title: 'Penalaran Induktif: Filter Mutlak',
+    id: 'tiu-induktif', unit: 'tiu', speed: 'sedang', icon: '🔍', title: 'Penalaran Induktif: Filter Mutlak',
     soal: {
       q: 'Survei di 30 puskesmas menunjukkan bahwa puskesmas yang menerapkan pendaftaran daring memiliki rata-rata waktu tunggu pasien 25 menit lebih singkat. Puskesmas tersebut tersebar di wilayah perkotaan dan perdesaan. Di puskesmas yang belum menerapkannya, waktu tunggu tidak banyak berubah dalam dua tahun terakhir.\n\nSimpulan yang paling mungkin benar adalah…',
       opts: [
@@ -635,7 +749,7 @@ window.LESSONS = [
     ]
   },
   {
-    id: 'tiu-analitis', unit: 'tiu', icon: '🗓️', title: 'Analitis: Kotak Pasti Dulu',
+    id: 'tiu-analitis', unit: 'tiu', speed: 'lama', icon: '🗓️', title: 'Analitis: Kotak Pasti Dulu',
     soal: {
       q: 'Lima pegawai (P, Q, R, S, T) dijadwalkan piket Senin sampai Jumat, masing-masing satu hari.\n• R piket hari Rabu.\n• P piket sehari sebelum Q.\n• T tidak piket hari Senin maupun Jumat.\n• S piket setelah Q.\n\nSiapa yang piket hari Senin?',
       opts: ['P', 'Q', 'S', 'T', 'Tidak dapat ditentukan'],
@@ -651,34 +765,17 @@ window.LESSONS = [
     ]
   },
   {
-    id: 'tiu-deret', unit: 'tiu', icon: '📈', title: 'Deret: Arah → Selisih → Rasio → Lompat',
-    soal: { q: '4, 9, 7, 12, 10, 15, 13, …', opts: ['16', '17', '18', '19', '20'], ans: 2 },
+    id: 'tiu-tebak', unit: 'tiu', speed: 'akhir', icon: '🎲', title: 'Tebak Cerdas: Persempit Sebelum Waktu Habis',
+    soal: { q: 'Sebuah pekerjaan dapat diselesaikan A dalam 6 hari dan B dalam 12 hari. Jika dikerjakan bersama, pekerjaan itu selesai dalam…', opts: ['3 hari', '4 hari', '6 hari', '8 hari', '9 hari'], ans: 1 },
     steps: [
-      { t: 'say', b: 'Algoritma deret 20 detik:<br>1️⃣ <b>ARAH</b>: naik pelan → tambah; meledak → kali/pangkat; naik-turun → lompat/bergantian<br>2️⃣ <b>SELISIH</b><br>3️⃣ <b>RASIO</b><br>4️⃣ <b>LOMPAT</b> (pisahkan posisi ganjil-genap)' },
-      { t: 'pick', withSoal: true, q: 'Langkah 1 — lihat ARAH-nya: naik, turun, naik, turun… Artinya?', opts: ['Deret kali/pangkat', 'Deret lompat atau operasi bergantian', 'Deret aritmetika biasa'], ans: 1, why: 'Naik-turun hampir selalu deret lompat atau operasi bergantian.' },
-      { t: 'say', b: 'Tulis selisihnya:<br>4 <b>+5</b> 9 <b>−2</b> 7 <b>+5</b> 12 <b>−2</b> 10 <b>+5</b> 15 <b>−2</b> 13 <b>+5</b> → <b>18</b>' },
-      { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Cek silang dengan cara lompat: posisi ganjil 4, 7, 10, 13 (+3); posisi genap 9, 12, 15, <b>18</b> (+3). Cocok.' },
-      { t: 'pick', q: 'Kilat: 2, 6, 12, 20, 30, …', opts: ['40', '42', '44', '48'], ans: 1, why: 'Selisih 4, 6, 8, 10 → berikutnya 12 → 42. (Atau n × (n+1): 1×2, 2×3, … 6×7.)' },
-      { t: 'tip', b: 'Deret: arah → selisih → rasio → lompat. Selisih ganjil berurutan = kuadrat. Huruf: E5 J10 O15 T20 Y25.' }
-    ]
-  },
-  {
-    id: 'tiu-matriks', unit: 'tiu', icon: '🧩', title: 'Matriks Figural: Satu Atribut per Kali',
-    soal: {
-      q: 'Tentukan gambar yang tepat untuk mengisi tanda tanya.',
-      qhtml: 'MATRIX1',
-      optsHtml: true,
-      opts: ['SQ_EMPTY', 'SQ_FULL', 'TR_EMPTY', 'CI_EMPTY', 'SQ_DOT'],
-      ans: 0
-    },
-    steps: [
-      { t: 'say', b: '<b>Jangan melihat semuanya sekaligus.</b> Cek <b>satu atribut per kali</b> (bentuk → isian → posisi → rotasi → jumlah), dan setiap kali satu atribut ketemu, langsung coret opsi.' },
-      { t: 'pick', withSoal: true, q: 'Langkah 1 — cek BENTUK di baris 3. Bentuk apa yang belum ada?', opts: ['Lingkaran', 'Persegi', 'Segitiga'], ans: 1, why: 'Baris 3 sudah punya segitiga & lingkaran → yang hilang persegi.' },
-      { t: 'elim', b: 'Coret opsi yang bukan persegi.', bad: [2, 3], why: { 2: 'segitiga', 3: 'lingkaran' } },
-      { t: 'pick', withSoal: true, q: 'Langkah 2 — cek ISIAN di baris 3. Isian apa yang belum ada?', opts: ['Kosong', 'Titik', 'Penuh'], ans: 0, why: 'Baris 3 sudah punya titik & penuh → yang hilang kosong.' },
-      { t: 'elim', b: 'Coret persegi yang isiannya salah.', bad: [1, 4], why: { 1: 'isian penuh', 4: 'isian titik' } },
-      { t: 'pick', b: 'Jawabanmu?', ans: 0, why: 'Pola “Sudoku”: tiap baris & kolom memuat tiap bentuk dan tiap isian tepat sekali.' },
-      { t: 'tip', b: 'Figural/matriks: satu atribut per kali (bentuk → isian → posisi → rotasi → jumlah), coret setiap kali ketemu. Cek baris → kolom → diagonal.' }
+      { t: 'say', b: 'Waktu mepet? Jangan tebak buta. <b>Coret yang tidak masuk akal</b> dulu — sering tinggal 1–2 opsi tanpa menghitung.<br>Cek berurutan: <b>batas logis</b> (pasti lebih besar/kecil dari apa?) → <b>harus bulat</b> (orang, barang) → <b>kelipatan</b> (perbandingan) → <b>besaran</b> (estimasi).' },
+      { t: 'show', b: 'Datanya cuma dua angka. Yang ditanya: kerja <b>bersama</b>.', marks: [['q', 'dikerjakan bersama', 'ask'], ['q', 'A dalam 6 hari', 'kw'], ['q', 'B dalam 12 hari', 'kw']] },
+      { t: 'elim', b: '<b>Batas atas:</b> dibantu B, pasti <b>lebih cepat</b> dari A sendirian (6 hari).', bad: [2, 3, 4], why: { 2: 'Sama dengan A sendirian — bantuan B sia-sia?', 3: 'Lebih lama dari A sendirian', 4: 'Lebih lama dari A sendirian' } },
+      { t: 'elim', b: '<b>Batas bawah:</b> kalau B secepat A, bersama = 6 ÷ 2 = 3 hari. B lebih lambat → hasilnya <b>pasti lebih dari 3</b>.', bad: [0], why: { 0: 'Hanya mungkin kalau B secepat A' } },
+      { t: 'pick', b: 'Jawabanmu?', ans: 1, why: 'Ketemu tanpa menghitung pecahan. (Cek: 1/6 + 1/12 = 3/12 = 1/4 → 4 hari.)' },
+      { t: 'pick', q: 'Kilat kelipatan: siswa laki-laki : perempuan = 3 : 5. Jumlah siswa yang <b>mungkin</b> adalah…', opts: ['30', '36', '40', '42'], ans: 2, why: 'Total harus kelipatan 3 + 5 = 8 → hanya 40.' },
+      { t: 'say', b: '<b>Masih tersisa 2–3 opsi dan waktu habis?</b> Pilih salah satu tanpa ragu — peluangmu sudah naik dari 1/5 ke 1/3 atau 1/2.<br>Benar-benar buta (belum sempat dibaca)? Isi <b>satu huruf yang sama</b> untuk semuanya supaya tidak buang detik memilih.' },
+      { t: 'tip', b: 'Tebak cerdas: batas logis → harus bulat → kelipatan perbandingan → estimasi besaran. Sisa 2 opsi = peluang 50%. Jangan pernah ada soal kosong.' }
     ]
   }
 ];

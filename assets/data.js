@@ -173,6 +173,18 @@
 
   /* ---------- RUMUS & ATURAN TIU ---------- */
   const TIU = [
+    ['Strategi', 'Silogisme · kontraposisi · negasi', '⚡ KILAT ≤30 dtk — kerjakan langsung (coret kata kembar)'],
+    ['Strategi', 'Analogi kata', '⚡ KILAT — kalimat penghubung, uji ke tiap opsi'],
+    ['Strategi', 'Deret angka/huruf', '⚡ KILAT — arah → selisih → rasio → lompat. 45 dtk buntu → tebak + tandai'],
+    ['Strategi', 'Figural (analogi, serial, ketidaksamaan)', '⚡ KILAT — satu atribut per kali, coret setiap ketemu'],
+    ['Strategi', 'Hitungan dengan opsi rapat', '⚡ KILAT — cek angka satuan / sisa 9, tanpa hitung tuntas'],
+    ['Strategi', 'Perbandingan kuantitatif (P vs Q)', '🟡 SEDANG ≤90 dtk — banding, jangan hitung'],
+    ['Strategi', 'Soal cerita (untung, umur, perbandingan)', '🟡 SEDANG — baca pertanyaan dulu, lalu masukkan opsi'],
+    ['Strategi', 'Penalaran induktif (bacaan + simpulan)', '🟡 SEDANG — coret mutlak → lewat data → bertentangan'],
+    ['Strategi', 'Analitis posisi/jadwal, banyak syarat', '🐢 LAMA — isi tebakan, tandai ragu, kerjakan di putaran 2'],
+    ['Strategi', '60 detik tanpa arah?', 'Isi tebakan terbaik → tandai ragu-ragu → lanjut. Jangan pernah kosong'],
+    ['Strategi', 'Waktu hampir habis, masih ada soal tertunda', 'Tebak cerdas: batas logis → harus bulat → kelipatan → estimasi'],
+    ['Strategi', 'Nilai TIU: benar / salah / kosong', '5 / 0 / 0 → tidak ada minus, semua soal wajib terisi'],
     ['Silogisme', 'Jurus inti silogisme', 'Coret kata yang muncul di KEDUA premis, sambung sisanya'],
     ['Silogisme', '“Sebagian” di premis?', 'Menular → kesimpulan “sebagian”. Dua “sebagian” → tidak dapat disimpulkan'],
     ['Silogisme', 'Kata “tidak/bukan” di premis?', 'Menular ke kesimpulan. Dua premis negatif → tidak dapat disimpulkan'],
@@ -198,10 +210,16 @@
     ['Hitung', 'Puluhan sama, satuan jumlah 10 (43×47)', 'depan 4×5=20, belakang 3×7=21 → 2021'],
     ['Hitung', 'Dekat 100 (97×94)', '97−6 = 91, 3×6 = 18 → 9118'],
     ['Hitung', 'Opsi beda di angka terakhir', 'Hitung angka satuannya saja'],
+    ['Hitung', 'Opsi berakhiran sama & rapat', 'Cek sisa 9: jumlahkan digit. sisa(a×b) = sisa(a) × sisa(b)'],
+    ['Hitung', 'P vs Q berbentuk pecahan a/b vs c/d', 'Kali silang: a·d vs c·b'],
+    ['Hitung', 'P vs Q ada x² atau variabel tanpa batas', 'Curigai “tidak dapat ditentukan” (x bisa negatif)'],
     ['Cerita', '% untung/rugi dibagi…', 'MODAL (harga beli), bukan harga jual'],
     ['Cerita', 'Kecepatan rata-rata bolak-balik', '2·v1·v2 / (v1+v2), bukan rata-rata biasa'],
     ['Cerita', 'Kerja bersama (A selesai a hari, B b hari)', 'a·b / (a+b) hari'],
     ['Cerita', 'Diskon bertingkat 20% + 10%', '0,8 × 0,9 = 0,72 → total 28%, bukan 30%'],
+    ['Cerita', 'Jawaban 1 angka, opsi bulat', 'Masukkan opsi ke soal, mulai dari opsi tengah'],
+    ['Cerita', 'Perbandingan a : b → total yang mungkin', 'Harus kelipatan (a + b)'],
+    ['Cerita', 'Kerja bersama tanpa hitung', 'Pasti < yang tercepat sendirian, dan > (tercepat ÷ 2)'],
     ['Kuadrat', '13² 14² 15² 16² 17² 18² 19²', '169 196 225 256 289 324 361'],
     ['Kuadrat', '21² 22² 23² 24² 25²', '441 484 529 576 625'],
     ['Pangkat 3', '6³ 7³ 8³ 9³ 11³ 12³', '216 343 512 729 1331 1728']
@@ -230,8 +248,8 @@
     Object.keys(by).forEach(c => decks.push({ id: prefix + c.toLowerCase().replace(/[^a-z0-9]+/g, ''), group, icon: ICON[c] || '📘', name: c, cards: by[c] }));
   }
   groupDecks(HAFALAN, 'TWK hafalan', 'h-');
-  const TIU_GROUP = { Silogisme: 'Logika', Logika: 'Logika', Induktif: 'Logika', Analitis: 'Logika', Figural: 'Logika', Deret: 'Deret', Pecahan: 'Pecahan & persen', Hitung: 'Hitung kilat', Kuadrat: 'Hitung kilat', 'Pangkat 3': 'Hitung kilat', Cerita: 'Soal cerita' };
-  Object.assign(ICON, { 'Pecahan & persen': '🍕', 'Hitung kilat': '🧮', 'Soal cerita': '🧾' });
+  const TIU_GROUP = { Strategi: 'Strategi TIU', Silogisme: 'Logika', Logika: 'Logika', Induktif: 'Logika', Analitis: 'Logika', Figural: 'Logika', Deret: 'Deret', Pecahan: 'Pecahan & persen', Hitung: 'Hitung kilat', Kuadrat: 'Hitung kilat', 'Pangkat 3': 'Hitung kilat', Cerita: 'Soal cerita' };
+  Object.assign(ICON, { 'Strategi TIU': '🧭', 'Pecahan & persen': '🍕', 'Hitung kilat': '🧮', 'Soal cerita': '🧾' });
   groupDecks(TIU.map(([c, f, b]) => [TIU_GROUP[c], f, b]), 'TIU rumus', 'r-');
   window.DECKS = decks;
 

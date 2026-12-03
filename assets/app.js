@@ -125,6 +125,7 @@
   }
 
   /* ================= LAYAR: JALUR BELAJAR ================= */
+  const SPEED = { kilat: '⚡ kilat', sedang: '🟡 sedang', lama: '🐢 tunda dulu', akhir: '🎲 putaran akhir' };
   function viewPath() {
     focusMode(false); tabs('belajar');
     const prog = Store.get('lessons', {});
@@ -136,14 +137,14 @@
     UNITS.forEach(u => {
       const ls = LESSONS.filter(l => l.unit === u.id);
       const doneN = ls.filter(l => prog[l.id]).length;
-      h += `<section class="unit c-${u.color}"><div class="ubanner"><div><b>${u.title}</b><span>${u.sub}</span></div><small>${doneN}/${ls.length}</small></div><div class="nodes">`;
+      h += `<section class="unit c-${u.color}"><div class="ubanner"><div><b>${u.title}</b><span>${u.sub}</span></div><small>${doneN}/${ls.length}</small></div>${u.strat ? `<div class="ustrat">${u.strat}</div>` : ''}<div class="nodes">`;
       ls.forEach((l, i) => {
         const p = prog[l.id], isNext = next && next.id === l.id;
         const stars = p ? '★★★'.slice(0, p.s) + '☆☆☆'.slice(0, 3 - p.s) : '';
         h += `<div class="node-wrap" style="--x:${OFF[i % OFF.length]}px">
           ${isNext ? '<div class="start-tag">MULAI</div>' : ''}
           <a href="#/lesson/${l.id}" class="node ${p ? 'done' : ''} ${p && p.s === 3 ? 'gold' : ''} ${isNext ? 'next' : ''}" aria-label="${esc(l.title)}"><span>${l.icon}</span></a>
-          <div class="node-label">${esc(l.title)}${stars ? `<em>${stars}</em>` : ''}</div></div>`;
+          <div class="node-label">${esc(l.title)}${l.speed ? `<span class="spd ${l.speed}">${SPEED[l.speed]}</span>` : ''}${stars ? `<em>${stars}</em>` : ''}</div></div>`;
       });
       h += '</div></section>';
     });

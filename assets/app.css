@@ -416,3 +416,18 @@ body.focus #view { padding-bottom: 0; }
 .rules-card .rules { margin: 8px 0 12px; }
 .chipbtn small.rec { color: var(--blue); }
 .game.duelcard { box-shadow: 0 5px 0 var(--gd), 0 0 0 3px var(--yellow); }
+
+/* strategi unit + label kecepatan */
+.ustrat { margin-top: 14px; border: 2px solid var(--line); border-radius: var(--r); padding: 12px 14px; background: var(--card); font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 8px; }
+.ustrat > b { font-size: 16px; }
+.ustrat small { color: var(--muted); font-weight: 700; font-size: 13px; }
+.spd { display: inline-block; border-radius: 8px; padding: 1px 7px; font-size: 12px; font-weight: 800; white-space: nowrap; margin-right: 2px; }
+.spd.kilat { background: rgba(88, 204, 2, .16); color: #46a302; }
+.spd.sedang { background: rgba(255, 200, 0, .22); color: #b07d00; }
+.spd.lama { background: rgba(255, 75, 75, .15); color: #e03131; }
+.spd.akhir { background: rgba(28, 176, 246, .15); color: #1490d0; }
+[data-theme="dark"] .spd.kilat { color: #7ee03a; }
+[data-theme="dark"] .spd.sedang { color: #ffd24a; }
+[data-theme="dark"] .spd.lama { color: #ff7b7b; }
+[data-theme="dark"] .spd.akhir { color: #5cc8ff; }
+.node-label .spd { display: block; width: fit-content; margin: 4px auto 0; }

@@ -3,7 +3,7 @@
 Aplikasi belajar SKD CPNS bergaya game (ala aplikasi belajar bahasa): **jurus jawab super cepat**, bukan bank soal.
 
 ## Isi
-- **Belajar** — 20 jurus dalam 3 unit (TKP → TWK → TIU). Tiap jurus membedah 1 contoh soal step by step:
+- **Belajar** — 38 jurus dalam 3 unit (TKP → TWK → TIU; unit TIU dibuka dengan peta kerja 2 putaran dan materinya diurutkan ⚡ kilat → 🟡 sedang → 🐢 tunda → 🎲 tebak cerdas). Tiap jurus membedah 1 contoh soal step by step:
   kamu sendiri yang **mengetuk kata kunci**, **mencoret opsi jebakan**, lalu memilih jawaban. Teks soal ditandai warna:
   kuning = kata kunci soal, biru = yang ditanya, hijau = kata kunci jawaban, merah = jebakan, ungu = konteks, coret = abaikan.
 - **Kartu** — kartu hafalan dengan pengulangan berjarak (Lupa/Ragu/Hafal): keyword skor 5 vs hindari per aspek TKP,
