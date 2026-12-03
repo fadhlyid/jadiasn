@@ -431,3 +431,22 @@ body.focus #view { padding-bottom: 0; }
 [data-theme="dark"] .spd.lama { color: #ff7b7b; }
 [data-theme="dark"] .spd.akhir { color: #5cc8ff; }
 .node-label .spd { display: block; width: fit-content; margin: 4px auto 0; }
+
+/* simulasi 5 opsi */
+.sim .duel-ctx .sim-q { font-size: 16.5px; font-weight: 700; line-height: 1.45; }
+.sim .duel-opts { gap: 8px; margin-top: 12px; }
+.sim .duel-opt { min-height: 0; padding: 10px 12px; font-size: 15.5px; position: relative; }
+.sim .duel-opt:disabled { padding-right: 44px; }
+.duel-opt.meh { border-color: var(--orange, #ff9600); background: rgba(255, 150, 0, .12); box-shadow: 0 4px 0 var(--orange, #ff9600); }
+.duel-fb.meh { background: rgba(255, 150, 0, .14); }
+.duel-fb.meh .fb-h b { color: #d97c00; }
+.sc { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; font-weight: 800; color: #fff; }
+.sc.s5 { background: var(--green); } .sc.s4 { background: #8bc34a; } .sc.s3 { background: #ffb020; } .sc.s2 { background: #ff7a45; } .sc.s1 { background: var(--red); }
+.game.simcard { box-shadow: 0 5px 0 var(--gd), 0 0 0 3px var(--blue); }
+.g-body > .card-note { margin-top: 16px; }
+
+/* estimasi pilihan ganda */
+.hq-q.est { font-size: 30px; }
+.est-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; width: 100%; }
+.est-opt { display: flex; align-items: center; gap: 10px; justify-content: flex-start; padding: 14px 12px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 4px 0 var(--line); font-size: 20px; font-weight: 800; color: inherit; }
+.est-opt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }

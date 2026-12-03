@@ -532,7 +532,11 @@
       <small>${m === 'tkp' ? `60 detik, keyword ${KEYWORDS.tkp.length} aspek TKP.` : m === 'twk' ? `60 detik, keyword ${KEYWORDS.twk.length} nilai TWK (integritas, nasionalisme, demokrasi, dll).` : 'Semua keyword diacak.'}${rawanCount(m) ? ` <b>${rawanCount(m)} kata rawan</b> akan muncul lebih sering.` : ''}</small>
       <em>Rekor: ${b['kata_' + m] || 0}</em></div></a>`;
     view.innerHTML = `<div class="page"><h2 class="h">Main Kilat</h2>
-      <h3 class="gh">⭐ Latih memilih opsi (seperti ujian asli)</h3>
+      <h3 class="gh">⭐ Simulasi seperti ujian (5 opsi)</h3>
+      ${['tkp', 'twk'].map(m => `<a class="game simcard c-${m === 'tkp' ? 'green' : 'red'}" href="#/main/sim/${m}"><span class="gi">🎯</span><div><b>Simulasi 5 Opsi · ${m.toUpperCase()}</b>
+        <small>${m === 'tkp' ? 'Skor 1–5 per opsi, seperti TKP asli.' : 'Satu jawaban benar, sisanya jebakan.'} Batas 15 detik per soal.</small>
+        <em>${simBestText(m, 15) ? 'Rekor 15 dtk: ' + simBestText(m, 15) : SIMS[m].length + ' soal'}</em></div></a>`).join('')}
+      <h3 class="gh">⚔️ Latih aturan penentu (2 opsi mirip)</h3>
       ${['tkp', 'twk'].map(m => `<a class="game duelcard c-${m === 'tkp' ? 'green' : 'red'}" href="#/main/duel/${m}"><span class="gi">⚔️</span><div><b>Duel Opsi · ${m.toUpperCase()}</b>
         <small>Dua opsi yang sama-sama terdengar baik — pilih yang skornya lebih tinggi sebelum waktu habis.${duelRawan(m) ? ` <b>${duelRawan(m)} duel rawan.</b>` : ''}</small>
         <em>${duelBestText(m, 5) ? 'Rekor 5 dtk: ' + duelBestText(m, 5) : DUELS.filter(d => d.s === m).length + ' duel'}</em></div></a>`).join('')}
@@ -646,6 +650,105 @@
     setup();
   }
 
+
+
+  /* ================= SIMULASI 5 OPSI ================= */
+  function simBestText(mode, lim) {
+    const r = Store.get('best', {})['sim_' + mode + '_' + lim];
+    return r ? `${r.p}/${r.max} poin · ${r.t.toFixed(1)} dtk` : '';
+  }
+  function gameSim(mode) {
+    mode = mode === 'twk' ? 'twk' : 'tkp';
+    focusMode(true);
+    const ROUND = 10, MU = mode.toUpperCase(), pool = SIMS[mode];
+    let q = [], i = 0, pts = 0, t0 = 0, state = 'idle', cur = null, lim = Store.get('simLimit', 15);
+    const res = [];
+    view.innerHTML = `<div class="game-play duel sim">
+      <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar time"><i></i></div><span class="l-icon" id="gs"></span></div>
+      <div class="g-body" id="gb"></div><div class="l-foot" id="gf"></div></div>`;
+    $('.x', view).onclick = () => go('#/main');
+    const gb = $('#gb');
+    function setup() {
+      lim = Store.get('simLimit', 15);
+      gb.innerHTML = mascotRow(`<b>Simulasi ${MU} · 5 opsi</b> seperti ujian asli. ${mode === 'tkp' ? 'Semua opsi punya skor <b>1–5</b>: kejar yang paling tinggi.' : 'Hanya <b>satu</b> jawaban benar (skor 5), sisanya 0.'}
+          <div class="note">Cara cepat: baca kalimat terakhir (yang ditanya) → pindai <b>kata pertama</b> tiap opsi → coret yang ${mode === 'tkp' ? 'pasif/menolak/menunda' : 'ekstrem/apatis/melanggar hukum'} → pilih yang paling lengkap.</div>`) +
+        `<h3 class="gh">Batas waktu per soal</h3><div class="chips">${[[20, 'Pemanasan'], [15, 'Target ujian'], [10, 'Kilat']].map(([v, l]) =>
+          `<button class="chipbtn ${lim === v ? 'on' : ''}" data-v="${v}">${v} detik<small>${l}</small><small class="rec">${simBestText(mode, v) ? '🏆 ' + simBestText(mode, v) : ''}</small></button>`).join('')}</div>
+        <div class="card-note">⏱️ <b>Berapa idealnya?</b> SKD rata-rata ±54 dtk/soal, tapi TIU butuh waktu lebih. Target realistis TKP & TWK <b>15–20 dtk</b> per soal. Soal asli lebih panjang dari soal di sini — kalau di sini stabil ≤10 dtk, di ujian 15 dtk akan terasa longgar.</div>`;
+      $$('.chipbtn', gb).forEach(b => b.onclick = () => { Store.set('simLimit', +b.dataset.v); setup(); });
+      $('#gf').innerHTML = `<div class="foot-row"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="go">MULAI ${ROUND} SOAL</button></div>`;
+      $('#go').onclick = () => { deal(); $('#gf').innerHTML = ''; countdown(gb, begin); };
+    }
+    function deal() {
+      const miss = Store.get('smiss', {});
+      q = shuffle(pool.map(d => ({ d, k: (miss[d.id] || 0) * 2 + Math.random() * 3 })).sort((a, b) => b.k - a.k).slice(0, ROUND).map(x => x.d));
+      i = 0;
+    }
+    function begin() { every(50, tick); next(); }
+    function next() {
+      if (i >= q.length) return finish();
+      const d = q[i];
+      cur = { d, opts: shuffle(d.o.slice()) };
+      $('#gs').textContent = `${i + 1}/${q.length}`;
+      gb.innerHTML = `<div class="duel-ctx"><small>${aspekName(mode, d.a)}</small><div class="sim-q">${esc(d.q)}</div></div>
+        <div class="duel-opts">${cur.opts.map((o, k) => `<button class="duel-opt" data-k="${k}"><span class="ol">${'ABCDE'[k]}</span><span class="dt">${esc(o.t)}</span></button>`).join('')}</div><div id="dfb"></div>`;
+      $$('.duel-opt', gb).forEach(b => b.onclick = () => answer(+b.dataset.k));
+      $('#gf').innerHTML = '';
+      gb.scrollTop = 0; window.scrollTo(0, 0);
+      t0 = Date.now(); state = 'play';
+    }
+    function tick() {
+      if (state !== 'play') return;
+      const el = (Date.now() - t0) / 1000;
+      const bar = $('.pbar i', view); if (bar) bar.style.width = Math.max(0, 100 - el / lim * 100) + '%';
+      if (el >= lim) answer(-1);
+    }
+    function answer(k) {
+      if (state !== 'play') return;
+      state = 'fb';
+      const el = Math.min((Date.now() - t0) / 1000, lim), d = cur.d, v = k < 0 ? 0 : cur.opts[k].v;
+      pts += v; res.push({ d, v, el, timeout: k < 0 });
+      const miss = Store.get('smiss', {});
+      if (v === 5) { if (miss[d.id]) { miss[d.id]--; if (!miss[d.id]) delete miss[d.id]; } }
+      else miss[d.id] = Math.min(4, (miss[d.id] || 0) + (v >= 4 ? 1 : 2));
+      Store.set('smiss', miss);
+      $$('.duel-opt', gb).forEach((b, j) => {
+        const o = cur.opts[j]; b.disabled = true;
+        if (o.v === 5) b.classList.add('right'); else if (j === k) b.classList.add(mode === 'tkp' && o.v >= 3 ? 'meh' : 'wrong');
+        if (mode === 'tkp') b.insertAdjacentHTML('beforeend', `<span class="sc s${o.v}">${o.v}</span>`);
+      });
+      const head = v === 5 ? (el <= lim / 2 ? '⚡ Skor 5, kilat!' : '✓ Skor 5') : k < 0 ? '⏰ Waktu habis · 0' : mode === 'tkp' ? `Skor ${v}` : '✗ Skor 0';
+      $('#dfb').innerHTML = `<div class="duel-fb ${v === 5 ? 'ok' : v >= 3 && mode === 'tkp' ? 'meh' : 'bad'}"><div class="fb-h"><b>${head}</b><span>${el.toFixed(1)} dtk</span></div><div class="fb-y">🔑 ${esc(d.k)}</div></div>`;
+      sfx(v === 5 ? 'ok' : 'bad');
+      $('#gf').innerHTML = `<div class="foot-row"><button class="btn big ${v === 5 ? 'green' : v >= 3 && mode === 'tkp' ? 'orange' : 'red'}" id="nx">LANJUT</button></div>`;
+      $('#nx').onclick = () => { i++; next(); };
+      $('#dfb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    setKeys(e => {
+      if (state === 'play') { const n = '12345'.indexOf(e.key) + 1 || 'abcde'.indexOf(e.key.toLowerCase()) + 1; if (n) answer(n - 1); }
+      else if (state === 'fb' && e.key === 'Enter') { const n = $('#nx'); if (n) n.click(); }
+    });
+    function finish() {
+      state = 'end';
+      const n = res.length, max = n * 5, avg = res.reduce((a, r) => a + r.el, 0) / (n || 1);
+      const five = res.filter(r => r.v === 5).length;
+      const bk = 'sim_' + mode + '_' + lim, best = Store.get('best', {}), prev = best[bk];
+      const rec = !prev || pts > prev.p || (pts === prev.p && avg < prev.t);
+      if (rec) { best[bk] = { p: pts, max, t: avg }; Store.set('best', best); }
+      const xp = Math.min(15, five + 2); addXP(xp);
+      sfx('win');
+      const miss = res.filter(r => r.v < 5);
+      const pct = Math.round(pts / max * 100);
+      view.innerHTML = `<div class="finish">${MASCOT(pct >= 80 ? 'happy' : 'calm')}<h1>${rec ? '🏆 Rekor baru!' : 'Simulasi selesai!'}</h1>
+        <div class="tiles"><div class="tile g"><small>POIN</small><b>${pts}/${max}</b></div><div class="tile b"><small>RATA-RATA</small><b>${avg.toFixed(1)}s</b></div><div class="tile y"><small>SKOR 5</small><b>${five}/${n}</b></div></div>
+        <p class="muted small">${MU} · batas ${lim} detik · ${pct}% · +${xp} XP${pct >= 85 && lim > 10 ? ' · Siap turun ke ' + (lim === 20 ? 15 : 10) + ' detik!' : ''}</p>
+        ${mode === 'tkp' ? `<div class="card-note">📊 Setara ±${Math.round(pts / n * 45)} poin TKP dari 45 soal (passing grade TKP terakhir: 166).</div>` : `<div class="card-note">📊 Setara ±${Math.round(five / n * 30) * 5} poin TWK dari 30 soal (passing grade TWK terakhir: 65).</div>`}
+        ${miss.length ? `<div class="wrongs list"><b>Yang belum skor 5:</b>${miss.map(r => `<div><small>${esc(r.d.q)}</small><br>✓ ${esc(r.d.o[0].t)}${mode === 'tkp' ? ` <small>· kamu dapat ${r.v}</small>` : ''}</div>`).join('')}</div>` : '<p class="muted">Sempurna! Coba batas waktu lebih ketat.</p>'}
+        <div class="finish-btns"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="again">SIMULASI LAGI</button><a class="btn ghost" href="#/main">SELESAI</a></div></div>`;
+      $('#again').onclick = () => { cleanups.forEach(f => f()); cleanups = []; gameSim(mode); };
+    }
+    setup();
+  }
 
   /* ================= DUEL OPSI ================= */
   const aspekName = (s, id) => { const a = KEYWORDS[s].find(x => x.id === id); return a ? a.icon + ' ' + a.name : id; };
@@ -769,7 +872,7 @@
     setup();
   }
 
-  let hitType = 'campur';
+  let hitType = 'estimasi';
   function gameHitung() {
     focusMode(true);
     view.innerHTML = `<div class="game-play">
@@ -778,8 +881,13 @@
     $('.x', view).onclick = () => go('#/main');
     const gb = $('#gb'), best = Store.get('best', {});
     function setup() {
-      gb.innerHTML = mascotRow('Pilih jenis soal. Jawaban <b>otomatis diterima</b> begitu angkanya benar — langsung lanjut.') +
-        `<div class="chips">${Object.keys(GEN).map(k => `<button class="chipbtn ${k === hitType ? 'on' : ''}" data-k="${k}">${GEN[k].label}<small>${best['h_' + k] ? '🏆 ' + best['h_' + k] : ''}</small></button>`).join('')}</div>`;
+      const chip = k => `<button class="chipbtn ${k === hitType ? 'on' : ''}" data-k="${k}">${GEN[k].label}<small>${best['h_' + k] ? '🏆 ' + best['h_' + k] : ''}</small></button>`;
+      const grp = g => Object.keys(GEN).filter(k => GEN[k].grp === g).map(chip).join('');
+      gb.innerHTML = mascotRow('Di SKD kamu <b>tidak perlu</b> menghitung tuntas. <b>Bulatkan</b> ke angka cantik, hitung kasar, lalu pilih opsi terdekat. Contoh: 24,8% dari 1.603 ≈ 25% dari 1.600 = <b>1.600 ÷ 4</b> = 400.') +
+        `<h3 class="gh">🎯 Paling penting</h3><div class="chips">${grp('est')}</div>
+        <h3 class="gh">📌 Angka wajib hafal (bahan estimasi)</h3><div class="chips">${grp('wajib')}</div>
+        <h3 class="gh">Lainnya</h3><div class="chips">${grp('lain')}</div>
+        <p class="muted small">Rumus & tabel lengkapnya ada di tab Kartu → dek <b>Angka wajib hafal</b> dan <b>Rumus penting</b>.</p>`;
       $$('.chipbtn', gb).forEach(b => b.onclick = () => { hitType = b.dataset.k; setup(); });
       $('#gf').innerHTML = '<div class="foot-row"><button class="btn big blue" id="go">MULAI 60 DETIK</button></div>';
       $('#go').onclick = () => { $('#gf').innerHTML = ''; countdown(gb, begin); };
@@ -788,7 +896,8 @@
     const log = [];
     function begin() {
       running = true; end = Date.now() + 60000;
-      $('#gf').innerHTML = `<div class="pad">${['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', ',', '0', 'LEWATI', 'OK'].map(k => `<button class="key ${k === 'OK' ? 'ok' : ''} ${k === 'LEWATI' ? 'skip' : ''} ${k === '0' ? 'zero' : ''}" data-k="${k}">${k}</button>`).join('')}</div>`;
+      if (GEN[hitType].choice) $('#gf').innerHTML = '';
+      else $('#gf').innerHTML = `<div class="pad">${['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', ',', '0', 'LEWATI', 'OK'].map(k => `<button class="key ${k === 'OK' ? 'ok' : ''} ${k === 'LEWATI' ? 'skip' : ''} ${k === '0' ? 'zero' : ''}" data-k="${k}">${k}</button>`).join('')}</div>`;
       $$('#gf .key').forEach(b => b.onclick = () => press(b.dataset.k));
       every(100, () => {
         if (!running) return;
@@ -800,7 +909,21 @@
     }
     function next() { cur = GEN[hitType].make(); inp = ''; draw(''); }
     function draw(fb) {
+      if (cur.opts) {
+        gb.innerHTML = `<div class="hq"><div class="hq-q est">${esc(cur.q)}</div><div class="est-opts">${cur.opts.map((o, i) => `<button class="est-opt" data-i="${i}"><span class="ol">${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div><div class="kfb">${fb}</div></div>`;
+        $$('.est-opt', gb).forEach(b => b.onclick = () => choose(+b.dataset.i));
+        return;
+      }
       gb.innerHTML = `<div class="hq"><div class="hq-q">${esc(cur.q)}</div><div class="hq-a">${esc(inp) || '<span class="ph">?</span>'}</div><div class="kfb">${fb}</div></div>`;
+    }
+    function choose(i) {
+      if (!running) return;
+      tries++;
+      if (i === cur.ans) { score++; sfx('ok'); $('#gs').textContent = score; next(); draw('<span class="okf">✓</span>'); return; }
+      sfx('bad');
+      log.push(`${esc(cur.q)} → <b>${esc(cur.a)}</b> <small>(${esc(cur.hint)})</small>`);
+      const q0 = cur.q, a0 = cur.a, h0 = cur.hint; next();
+      draw(`<span class="badf">✗ ${esc(q0.replace(' ≈ …', ''))} ≈ ${esc(a0)}</span><div class="hint0">💡 ${esc(h0)}</div>`);
     }
     const val = () => Number(inp.replace('−', '-').replace(',', '.'));
     const near = () => inp !== '' && inp !== '−' && Math.abs(val() - cur.a) <= (cur.tol || 1e-9);
@@ -825,6 +948,7 @@
     }
     setKeys(e => {
       if (!running) return;
+      if (cur && cur.opts) { const n = '1234'.indexOf(e.key) + 1 || 'abcd'.indexOf(e.key.toLowerCase()) + 1; if (n) choose(n - 1); return; }
       if (/^[0-9]$/.test(e.key)) press(e.key);
       else if (e.key === 'Backspace') press('⌫');
       else if (e.key === ',' || e.key === '.') press(',');
@@ -910,7 +1034,7 @@
   const routes = [
     [/^#?\/?$/, viewPath], [/^#\/lesson\/([\w-]+)$/, viewLesson],
     [/^#\/kartu$/, viewDecks], [/^#\/kartu\/([\w-]+)$/, viewReview],
-    [/^#\/main$/, viewGames], [/^#\/main\/kata(?:\/(tkp|twk|mix))?$/, gameKata], [/^#\/main\/hitung$/, gameHitung], [/^#\/main\/duel\/(tkp|twk)$/, gameDuel],
+    [/^#\/main$/, viewGames], [/^#\/main\/kata(?:\/(tkp|twk|mix))?$/, gameKata], [/^#\/main\/hitung$/, gameHitung], [/^#\/main\/duel\/(tkp|twk)$/, gameDuel], [/^#\/main\/sim\/(tkp|twk)$/, gameSim],
     [/^#\/kamus$/, viewKamus], [/^#\/profil$/, viewProfil]
   ];
   function route() {

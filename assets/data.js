@@ -173,6 +173,32 @@
 
   /* ---------- RUMUS & ATURAN TIU ---------- */
   const TIU = [
+    ['Wajib', 'Estimasi: 49,7 × 81,2 ≈ ?', '≈ 50 × 80 = 4.000 → langsung pilih opsi yang paling dekat'],
+    ['Wajib', 'Desimal cantik 0,5 · 0,25 · 0,333 · 0,125 · 0,2 · 0,75', '½ · ¼ · ⅓ · ⅛ · ⅕ · ¾'],
+    ['Wajib', 'Kapan boleh estimasi?', 'Opsi berjauhan (beda ≥ 10–20%). Opsi rapat → cek angka satuan / sisa 9'],
+    ['Wajib', '25% dari 1.600 = ?', '1.600 ÷ 4 = 400 (25% = ÷ 4)'],
+    ['Wajib', '50% · 25% · 20% · 10% · 5% dari x', '÷ 2 · ÷ 4 · ÷ 5 · ÷ 10 · ÷ 20'],
+    ['Wajib', '12,5% · 6,25% · 4% · 2,5% dari x', '÷ 8 · ÷ 16 · ÷ 25 · ÷ 40'],
+    ['Wajib', '33⅓% · 16⅔% · 11,1% · 14,3% · 8⅓%', '÷ 3 · ÷ 6 · ÷ 9 · ÷ 7 · ÷ 12'],
+    ['Wajib', '75% · 40% · 60% · 80% · 150% dari x', '¾ · ⅖ · ⅗ · ⅘ · 1½ (bagi dulu, lalu kali)'],
+    ['Wajib', 'Bagi 5 · bagi 25 · bagi 125', '×2 ÷10 · ×4 ÷100 · ×8 ÷1000'],
+    ['Wajib', 'Kali 5 · kali 25 · kali 50', '×10 ÷2 · ×100 ÷4 · ×100 ÷2'],
+    ['Wajib', 'Kali 9 · kali 99', '×10 lalu kurangi sekali · ×100 lalu kurangi sekali'],
+    ['Wajib', 'Angka satuan bilangan kuadrat', 'Hanya 0, 1, 4, 5, 6, 9 (berakhiran 2, 3, 7, 8 pasti bukan kuadrat)'],
+    ['Wajib', '√ bilangan 3–4 digit (mis. √576)', 'Satuan 6 → akarnya berakhiran 4 atau 6. 576 < 625 (= 25²) → pilih yang lebih kecil: 24'],
+    ['Wajib', '∛ bilangan 4–6 digit (mis. ∛39.304)', 'Satuan: 2↔8, 3↔7, lainnya sama → 4. Depan: 27 ≤ 39 < 64 → 3. Jadi 34'],
+    ['Rumus', 'Jarak · kecepatan · waktu', 'J = K × W → K = J ÷ W, W = J ÷ K'],
+    ['Rumus', 'Berpapasan · menyusul', 'Berpapasan: jarak ÷ (v₁ + v₂) · Menyusul: jarak awal ÷ (v₂ − v₁)'],
+    ['Rumus', 'Bunga tunggal', 'Modal × bunga% per tahun × lama (bulan ÷ 12)'],
+    ['Rumus', 'Harga jual untung p%', 'Modal × (100 + p)% · rugi p%: modal × (100 − p)%'],
+    ['Rumus', 'Naik a% lalu turun a%', 'Selalu turun (a²/100)% → naik 20% turun 20% = turun 4%'],
+    ['Rumus', 'Perbandingan a : b dari total T', 'Bagian a = a ÷ (a + b) × T'],
+    ['Rumus', 'Rata-rata gabungan', '(n₁·x̄₁ + n₂·x̄₂) ÷ (n₁ + n₂)'],
+    ['Rumus', 'Rata-rata baru setelah 1 data masuk', 'Data baru = rata-rata baru × n baru − rata-rata lama × n lama'],
+    ['Rumus', 'Jumlah 1 + 2 + … + n', 'n × (n + 1) ÷ 2'],
+    ['Rumus', 'Suku ke-n deret aritmetika', 'Uₙ = a + (n − 1)·b'],
+    ['Rumus', 'Luas & keliling lingkaran', 'πr² dan 2πr (pakai 22/7 bila r kelipatan 7)'],
+    ['Rumus', 'Peluang', 'Banyak kejadian ÷ banyak semua kemungkinan'],
     ['Strategi', 'Silogisme · kontraposisi · negasi', '⚡ KILAT ≤30 dtk — kerjakan langsung (coret kata kembar)'],
     ['Strategi', 'Analogi kata', '⚡ KILAT — kalimat penghubung, uji ke tiap opsi'],
     ['Strategi', 'Deret angka/huruf', '⚡ KILAT — arah → selisih → rasio → lompat. 45 dtk buntu → tebak + tandai'],
@@ -205,10 +231,6 @@
     ['Pecahan', '1/7 · 1/9 · 1/11 · 1/12', '14,29% · 11,1% · 9,09% · 8,33%'],
     ['Pecahan', '1/16 · 1/20 · 1/25 · 1/40', '6,25% · 5% · 4% · 2,5%'],
     ['Hitung', 'a% dari b', '= b% dari a (16% dari 25 = 25% dari 16 = 4)'],
-    ['Hitung', 'ab × 11', 'a | a+b | b (simpan 1 kalau ≥10)'],
-    ['Hitung', 'n5²', 'n × (n+1) lalu tempel 25 → 65² = 42|25'],
-    ['Hitung', 'Puluhan sama, satuan jumlah 10 (43×47)', 'depan 4×5=20, belakang 3×7=21 → 2021'],
-    ['Hitung', 'Dekat 100 (97×94)', '97−6 = 91, 3×6 = 18 → 9118'],
     ['Hitung', 'Opsi beda di angka terakhir', 'Hitung angka satuannya saja'],
     ['Hitung', 'Opsi berakhiran sama & rapat', 'Cek sisa 9: jumlahkan digit. sisa(a×b) = sisa(a) × sisa(b)'],
     ['Hitung', 'P vs Q berbentuk pecahan a/b vs c/d', 'Kali silang: a·d vs c·b'],
@@ -248,8 +270,8 @@
     Object.keys(by).forEach(c => decks.push({ id: prefix + c.toLowerCase().replace(/[^a-z0-9]+/g, ''), group, icon: ICON[c] || '📘', name: c, cards: by[c] }));
   }
   groupDecks(HAFALAN, 'TWK hafalan', 'h-');
-  const TIU_GROUP = { Strategi: 'Strategi TIU', Silogisme: 'Logika', Logika: 'Logika', Induktif: 'Logika', Analitis: 'Logika', Figural: 'Logika', Deret: 'Deret', Pecahan: 'Pecahan & persen', Hitung: 'Hitung kilat', Kuadrat: 'Hitung kilat', 'Pangkat 3': 'Hitung kilat', Cerita: 'Soal cerita' };
-  Object.assign(ICON, { 'Strategi TIU': '🧭', 'Pecahan & persen': '🍕', 'Hitung kilat': '🧮', 'Soal cerita': '🧾' });
+  const TIU_GROUP = { Wajib: 'Angka wajib hafal', Rumus: 'Rumus penting', Strategi: 'Strategi TIU', Silogisme: 'Logika', Logika: 'Logika', Induktif: 'Logika', Analitis: 'Logika', Figural: 'Logika', Deret: 'Deret', Pecahan: 'Pecahan & persen', Hitung: 'Hitung kilat', Kuadrat: 'Hitung kilat', 'Pangkat 3': 'Hitung kilat', Cerita: 'Soal cerita' };
+  Object.assign(ICON, { 'Angka wajib hafal': '📌', 'Rumus penting': '📐', 'Strategi TIU': '🧭', 'Pecahan & persen': '🍕', 'Hitung kilat': '🧮', 'Soal cerita': '🧾' });
   groupDecks(TIU.map(([c, f, b]) => [TIU_GROUP[c], f, b]), 'TIU rumus', 'r-');
   window.DECKS = decks;
 
@@ -274,19 +296,53 @@
 
   /* ---------- GENERATOR HITUNG KILAT ---------- */
   const FRACS = [[1, 8], [3, 8], [5, 8], [1, 6], [5, 6], [1, 4], [3, 4], [1, 5], [2, 5], [1, 20], [1, 25], [1, 40], [1, 16]];
+  const fmt = n => n.toLocaleString('id-ID');
+  const PCT = [['50', 1, 2, '÷ 2'], ['25', 1, 4, '÷ 4'], ['20', 1, 5, '÷ 5'], ['10', 1, 10, '÷ 10'], ['5', 1, 20, '÷ 20'],
+    ['12,5', 1, 8, '÷ 8'], ['33⅓', 1, 3, '÷ 3'], ['16⅔', 1, 6, '÷ 6'], ['2,5', 1, 40, '÷ 40'], ['4', 1, 25, '÷ 25 (= ×4 ÷100)'],
+    ['75', 3, 4, '÷ 4 lalu × 3'], ['40', 2, 5, '÷ 5 lalu × 2'], ['60', 3, 5, '÷ 5 lalu × 3'], ['37,5', 3, 8, '÷ 8 lalu × 3'], ['150', 3, 2, 'ditambah setengahnya']];
+  const CONV = [['50%', 2], ['25%', 4], ['20%', 5], ['12,5%', 8], ['10%', 10], ['6,25%', 16], ['5%', 20], ['4%', 25], ['2,5%', 40],
+    ['33⅓%', 3], ['16⅔%', 6], ['11,1%', 9], ['14,3%', 7], ['8⅓%', 12]];
+  /* ---- estimasi: opsi pilihan ganda, cukup bulatkan ---- */
+  const fmtE = v => (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString('id-ID');
+  const wig = (v, lo, hi) => v * (1 + (Math.random() < 0.5 ? -1 : 1) * (lo + Math.random() * (hi - lo)));
+  const dec1 = v => Math.round(v * 10) / 10;
+  const EST = [
+    () => { const a = pick([20, 25, 40, 50, 100, 200, 250, 500]), b = pick([4, 8, 12, 20, 30, 40, 60, 80]);
+      const x = dec1(wig(a, 0.005, 0.03)), y = dec1(wig(b, 0.005, 0.03));
+      return { q: `${fmtE(x)} × ${fmtE(y)} ≈ …`, x: x * y, hint: `≈ ${a} × ${b} = ${fmtE(a * b)}` }; },
+    () => { const [p, d] = pick([[25, 4], [50, 2], [20, 5], [10, 10], [75, 4], [12.5, 8]]), N = d * rand(3, 30) * 10;
+      const pp = dec1(wig(p, 0.01, 0.03)), n = Math.round(wig(N, 0.003, 0.02));
+      return { q: `${String(pp).replace('.', ',')}% dari ${fmtE(n)} ≈ …`, x: pp * n / 100, hint: `≈ ${String(p).replace('.', ',')}% dari ${fmtE(N)} = ${fmtE(p * N / 100)}` }; },
+    () => { const d = pick([8, 12, 20, 25, 40, 50]), q = rand(12, 60);
+      const num = Math.round(wig(q * d, 0.005, 0.025)), div = dec1(wig(d, 0.005, 0.03));
+      return { q: `${fmtE(num)} ÷ ${fmtE(div)} ≈ …`, x: num / div, hint: `≈ ${fmtE(q * d)} ÷ ${d} = ${q}` }; },
+    () => { const [k, f, den] = pick([[0.5, '½', 2], [0.25, '¼', 4], [1 / 3, '⅓', 3], [0.125, '⅛', 8], [0.2, '⅕', 5], [0.75, '¾', 4]]);
+      const kk = Math.round(wig(k, 0.003, 0.012) * 1000) / 1000, n = Math.round(wig(den * rand(20, 300), 0.002, 0.01));
+      return { q: `${String(kk).replace('.', ',')} × ${fmtE(n)} ≈ …`, x: kk * n, hint: `${String(kk).replace('.', ',')} ≈ ${f} → ${fmtE(n)} × ${f} ≈ ${fmtE(k * n)}` }; },
+    () => { const r = [rand(1, 9) * 100, rand(1, 9) * 100, rand(1, 9) * 100], v = r.map(x => x + pick([-3, -2, -1, 1, 2, 3, 4])), sum = v.reduce((a, b) => a + b, 0);
+      return { q: `${v.map(fmtE).join(' + ')} ≈ …`, x: sum, near: true, hint: `≈ ${r.map(fmtE).join(' + ')} = ${fmtE(r.reduce((a, b) => a + b, 0))}` }; },
+    () => { const n = rand(6, 30), v = n * n + rand(1, Math.max(2, n - 2)) * (Math.random() < 0.5 ? -1 : 1);
+      return { q: `√${fmtE(v)} ≈ …`, x: Math.sqrt(v), hint: `≈ √${n * n} = ${n}` }; }
+  ];
+  function estimasi() {
+    const e = pick(EST)(), f = e.near ? [0.9, 0.85, 1.1, 1.15, 1.2] : [0.55, 0.72, 1.35, 1.6, 2.1];
+    const fs = shuffleA(f).slice(0, 3);
+    const raw = [e.x, ...fs.map(m => e.x * m)].sort((a, b) => a - b);
+    return { q: e.q, opts: raw.map(fmtE), ans: raw.indexOf(e.x), a: fmtE(e.x), hint: e.hint };
+  }
+  function shuffleA(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   window.GEN = {
-    kali11: { label: '× 11', make() { const n = rand(12, 99); return { q: `${n} × 11`, a: n * 11, hint: `${Math.floor(n / 10)} | ${Math.floor(n / 10)}+${n % 10} | ${n % 10}` }; } },
-    kuadrat5: { label: '…5²', make() { const d = rand(1, 9), n = d * 10 + 5; return { q: `${n}²`, a: n * n, hint: `${d}×${d + 1} = ${d * (d + 1)} → tempel 25` }; } },
-    dekat100: { label: 'Dekat 100', make() { const a = rand(1, 12), b = rand(1, 12); return { q: `${100 - a} × ${100 - b}`, a: (100 - a) * (100 - b), hint: `${100 - a}−${b} = ${100 - a - b} | ${a}×${b} = ${String(a * b).padStart(2, '0')}` }; } },
-    satuan10: { label: 'Satuan =10', make() { const t = rand(1, 9), u = rand(1, 9); const x = 10 * t + u, y = 10 * t + 10 - u; return { q: `${x} × ${y}`, a: x * y, hint: `${t}×${t + 1} = ${t * (t + 1)} | ${u}×${10 - u} = ${String(u * (10 - u)).padStart(2, '0')}` }; } },
-    persen: { label: 'Persen', make() { const p = pick([5, 10, 12.5, 15, 20, 25, 37.5, 40, 75]), n = 40 * rand(1, 25); return { q: `${String(p).replace('.', ',')}% dari ${n}`, a: p * n / 100, hint: { 12.5: '1/8', 37.5: '3/8', 25: '1/4', 75: '3/4', 5: '10% ÷ 2', 15: '10% + 5%', 20: '1/5', 40: '2/5', 10: 'geser koma' }[p] }; } },
-    tukar: { label: 'Tukar %', make() { const a = pick([4, 8, 12, 16, 24, 28, 32, 36, 44, 48]), b = pick([25, 50]); return { q: `${a}% dari ${b}`, a: a * b / 100, hint: `= ${b}% dari ${a}` }; } },
-    pecahan: { label: 'Pecahan→%', make() { const [a, b] = pick(FRACS); const v = Math.round(a / b * 10000) / 100; return { q: `${a}/${b} = …%`, a: v, tol: 0.06, hint: `${String(v).replace('.', ',')}%` }; } },
-    kuadrat: { label: 'Kuadrat', make() { const n = rand(11, 25); return { q: `${n}²`, a: n * n, hint: `${n}² = ${n * n}` }; } },
-    pangkat3: { label: 'Pangkat 3', make() { const n = rand(2, 12); return { q: `${n}³`, a: n ** 3, hint: `${n}³ = ${n ** 3}` }; } },
-    deret: { label: 'Deret', make() { return pick(SEQ)(); } }
+    estimasi: { grp: 'est', choice: true, label: '🎯 Estimasi', make: estimasi },
+    persen: { grp: 'wajib', label: '% dari → bagi', make() { const [p, a, b, h] = pick(PCT), k = rand(3, 40) * pick([1, 1, 10]), n = b * k; return { q: `${p}% dari ${fmt(n)}`, a: a * k, hint: `${p}% = ${h} → ${fmt(a * k)}` }; } },
+    konversi: { grp: 'wajib', label: '% = ÷ berapa?', make() { const [p, d] = pick(CONV); return { q: `${p} dari x = x ÷ …`, a: d, hint: `${p} = 1/${d}` }; } },
+    pecahan: { grp: 'wajib', label: 'Pecahan → %', make() { const [a, b] = pick(FRACS); const v = Math.round(a / b * 10000) / 100; return { q: `${a}/${b} = …%`, a: v, tol: 0.06, hint: `${String(v).replace('.', ',')}%` }; } },
+    tukar: { grp: 'wajib', label: 'Tukar %', make() { const a = pick([4, 8, 12, 16, 24, 28, 32, 36, 44, 48]), b = pick([25, 50]); return { q: `${a}% dari ${b}`, a: a * b / 100, hint: `= ${b}% dari ${a}` }; } },
+    kuadrat: { grp: 'wajib', label: 'Kuadrat 11–25', make() { const n = rand(11, 25); return { q: `${n}²`, a: n * n, hint: `${n}² = ${n * n}` }; } },
+    akar: { grp: 'wajib', label: '√ dan ∛', make() { if (Math.random() < 0.6) { const n = rand(11, 25); return { q: `√${n * n}`, a: n, hint: `${n}² = ${n * n}` }; } const n = rand(2, 10); return { q: `∛${n ** 3}`, a: n, hint: `${n}³ = ${n ** 3}` }; } },
+    pangkat3: { grp: 'wajib', label: 'Pangkat 3 (2–10)', make() { const n = rand(2, 10); return { q: `${n}³`, a: n ** 3, hint: `${n}³ = ${n ** 3}` }; } },
+    deret: { grp: 'lain', label: 'Deret', make() { return pick(SEQ)(); } },
   };
-  window.GEN.campur = { label: '🎲 Campur', make() { const k = Object.keys(window.GEN).filter(x => x !== 'campur'); return window.GEN[pick(k)].make(); } };
+  window.GEN.campur = { grp: 'wajib', label: '🎲 Campur hafalan', make() { const k = Object.keys(window.GEN).filter(x => x !== 'campur' && window.GEN[x].grp === 'wajib'); return window.GEN[pick(k)].make(); } };
 
   const SEQ = [
     () => { const a = rand(2, 40), d = pick([-7, -5, -4, 3, 4, 5, 6, 7, 8, 9, 11, 12]); const s = [0, 1, 2, 3, 4].map(i => a + d * i); return { q: s.join(', ') + ', …', a: a + d * 5, hint: `selalu ${d > 0 ? '+' : ''}${d}` }; },
