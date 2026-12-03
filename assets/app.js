@@ -392,33 +392,68 @@
       view.innerHTML = `<div class="finish">${MASCOT('happy')}<h1>Semua beres!</h1><p class="muted">Tidak ada kartu jatuh tempo. Coba buka dek tertentu atau main game di tab Main.</p><div class="finish-btns"><a class="btn big green" href="#/kartu">KEMBALI</a></div></div>`;
       return;
     }
-    let i = 0, flipped = false, done = 0, ok = 0;
+    let i = 0, flipped = false, done = 0, ok = 0, mode = 'flip';
     const total = q.length;
     view.innerHTML = `<div class="review">
       <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar"><i></i></div><span class="l-icon">${esc(String(total))}</span></div>
       <div class="r-body"><div class="fc" id="fc" tabindex="0"><div class="fc-in"><div class="fc-front"></div><div class="fc-back"></div></div></div></div>
       <div class="l-foot" id="rf"></div></div>`;
     $('.x', view).onclick = () => go('#/kartu');
-    const PROMPT = { TKP: 'Skor 5 atau skor 1–2?', 'TWK nilai': 'Skor 5 atau skor 0?', Jurusku: 'Apa jurusnya?' };
+    const PROMPT = { TKP: 'Opsi dengan kata ini dapat skor berapa?', 'TWK nilai': 'Opsi dengan kata ini dapat skor berapa?', Jurusku: 'Apa jurusnya?' };
+    // kartu keyword: dua pilihan [kiri = buruk, kanan = baik], urutan sama dengan game
+    const CHOICE = { TKP: ['❌ SKOR 1–2', '✅ SKOR 5'], 'TWK nilai': ['❌ SKOR 0', '✅ SKOR 5'] };
+    const isChoice = it => !!CHOICE[it.d.group] && (it.c.kind === 'good' || it.c.kind === 'bad');
     function show() {
-      const it = q[i]; flipped = false;
+      const it = q[i]; flipped = false; mode = 'flip';
       $('.pbar i', view).style.width = (done / (done + q.length - i) * 100) + '%';
       $('.l-icon', view).textContent = (q.length - i);
-      const fc = $('#fc'); fc.classList.remove('flip'); fc.className = 'fc ' + (it.c.kind || '');
-      $('.fc-front', fc).innerHTML = `<small>${it.d.icon} ${esc(it.d.name)}</small><div class="fc-t">${esc(it.c.f)}</div>${PROMPT[it.d.group] ? `<div class="fc-p">${PROMPT[it.d.group]}</div>` : ''}<span class="fc-hint">ketuk untuk membalik</span>`;
+      const fc = $('#fc'); fc.classList.remove('flip'); fc.className = 'fc ' + (it.c.kind || '') + (isChoice(it) ? ' choice' : '');
+      const head = `<small>${it.d.icon} ${esc(it.d.name)}</small><div class="fc-t">${esc(it.c.f)}</div>`;
+      if (isChoice(it)) {
+        const [no, yes] = CHOICE[it.d.group];
+        $('.fc-front', fc).innerHTML = head + `<div class="fc-p">${PROMPT[it.d.group]}</div>
+          <div class="fc-choice"><button class="btn red" data-c="0">${no}</button><button class="btn green" data-c="1">${yes}</button></div>`;
+        $$('.fc-choice [data-c]', fc).forEach(b => b.onclick = e => { e.stopPropagation(); choose(b.dataset.c === '1'); });
+        $('#rf').innerHTML = `<div class="foot-row"><button class="btn ghost big" id="flip">Belum tahu — lihat jawaban</button></div>`;
+        $('#flip').onclick = () => reveal(null);
+      } else {
+        $('.fc-front', fc).innerHTML = head + `${PROMPT[it.d.group] ? `<div class="fc-p">${PROMPT[it.d.group]}</div>` : ''}<span class="fc-hint">ketuk untuk membalik</span>`;
+        $('#rf').innerHTML = `<div class="foot-row"><button class="btn big blue" id="flip">LIHAT JAWABAN</button></div>`;
+        $('#flip').onclick = flip;
+      }
       $('.fc-back', fc).innerHTML = `<small>${esc(it.c.f)}</small><div class="fc-a">${it.c.b}</div>`;
-      $('#rf').innerHTML = `<div class="foot-row"><button class="btn big blue" id="flip">LIHAT JAWABAN</button></div>`;
-      $('#flip').onclick = flip;
+    }
+    function choose(good) {
+      if (flipped) return;
+      reveal((q[i].c.kind === 'good') === good);
+    }
+    // right: true = tebakan benar, false = salah, null = belum tahu
+    function reveal(right) {
+      if (flipped) return; flipped = true;
+      const it = q[i], back = $('.fc-back');
+      const res = right === true ? '<div class="fc-res ok">✓ Benar!</div>' : right === false ? '<div class="fc-res no">✗ Kurang tepat</div>' : '<div class="fc-res">Jawabannya:</div>';
+      back.insertAdjacentHTML('afterbegin', res);
+      $('#fc').classList.add('flip');
+      sfx(right === true ? 'ok' : right === false ? 'bad' : 'flip');
+      if (right) {
+        mode = 'right';
+        $('#rf').innerHTML = `<div class="grade two"><button class="btn orange" data-g="1">Masih ragu<small>muncul besok</small></button><button class="btn green" data-g="2">Yakin hafal<small>muncul nanti</small></button></div>`;
+        $$('#rf [data-g]').forEach(b => b.onclick = () => rate(+b.dataset.g));
+      } else {
+        mode = 'wrong';
+        $('#rf').innerHTML = `<div class="foot-row"><button class="btn big red" id="nx">LANJUT<small>kartu ini diulang lagi</small></button></div>`;
+        $('#nx').onclick = () => rate(0, true);
+      }
     }
     function flip() {
-      if (flipped) return; flipped = true; sfx('flip');
+      if (flipped) return; flipped = true; sfx('flip'); mode = 'grade';
       $('#fc').classList.add('flip');
       $('#rf').innerHTML = `<div class="grade"><button class="btn red" data-g="0">Lupa<small>ulang lagi</small></button><button class="btn orange" data-g="1">Ragu<small>besok</small></button><button class="btn green" data-g="2">Hafal<small>nanti</small></button></div>`;
       $$('#rf [data-g]').forEach(b => b.onclick = () => rate(+b.dataset.g));
     }
-    function rate(g) {
+    function rate(g, quiet) {
       const it = q[i]; grade(it.k, g); done++;
-      if (g === 0) { sfx('bad'); it.rep = (it.rep || 0) + 1; if (it.rep <= 2) q.splice(Math.min(i + 4, q.length), 0, it); }
+      if (g === 0) { if (!quiet) sfx('bad'); it.rep = (it.rep || 0) + 1; if (it.rep <= 2) q.splice(Math.min(i + 4, q.length), 0, it); }
       else { ok++; sfx(g === 2 ? 'ok' : 'tick'); }
       i++;
       if (i >= q.length) end(); else show();
@@ -433,10 +468,17 @@
         <div class="finish-btns"><a class="btn big green" href="#/kartu">LANJUT</a><button class="btn ghost" id="more">SESI LAGI</button></div></div>`;
       $('#more').onclick = () => { cleanups.forEach(f => f()); cleanups = []; viewReview(id); };
     }
-    $('#fc').onclick = flip;
+    $('#fc').onclick = () => { if (!isChoice(q[i])) flip(); };
     setKeys(e => {
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!flipped) flip(); }
-      if (flipped && '123'.includes(e.key)) rate(+e.key - 1);
+      const it = q[i]; if (!it) return;
+      if (!flipped) {
+        if (isChoice(it)) { if (e.key === 'ArrowLeft') choose(false); if (e.key === 'ArrowRight') choose(true); }
+        else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+        return;
+      }
+      if (mode === 'grade' && '123'.includes(e.key)) rate(+e.key - 1);
+      if (mode === 'right' && '23'.includes(e.key)) rate(+e.key - 1);
+      if (mode === 'wrong' && e.key === 'Enter') { e.preventDefault(); rate(0, true); }
     });
     show();
   }

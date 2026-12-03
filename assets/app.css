@@ -270,6 +270,16 @@ body.focus #view { padding-bottom: 0; }
 .fc.jurus .fc-back { border-color: var(--yellow); background: var(--yellow-l); box-shadow: 0 5px 0 var(--yellow-d); }
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 14px calc(12px + var(--safe-b)); }
 .grade .btn { min-height: 58px; padding: 6px; }
+.grade.two { grid-template-columns: 1fr 1fr; }
+.fc.choice .fc-front { justify-content: center; gap: 14px; }
+.fc-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 6px; }
+.fc-choice .btn { min-height: 64px; font-size: 16px; padding: 8px; }
+.fc-res { font-size: 22px; font-weight: 800; color: var(--muted); }
+.fc-res.ok { color: var(--green-d); }
+.fc-res.no { color: var(--red-d); }
+[data-theme="dark"] .fc-res.ok { color: var(--green); }
+[data-theme="dark"] .fc-res.no { color: var(--red); }
+.foot-row .btn.ghost.big { width: 100%; flex: 1; }
 
 /* kamus */
 .seg { display: flex; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
