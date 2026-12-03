@@ -188,15 +188,15 @@
   KEYWORDS.tkp.forEach(a => decks.push({
     id: 'tkp-' + a.id, group: 'TKP', icon: a.icon, name: a.name,
     cards: [
-      ...a.good.map(w => ({ f: w, b: '✅ <b>SKOR 5</b> — ' + a.name, kind: 'good' })),
-      ...a.bad.map(w => ({ f: w, b: '❌ <b>HINDARI</b> — ' + a.name, kind: 'bad' }))
+      ...a.good.map(w => ({ f: w, b: '✅ <b>SKOR 5</b><br><small>' + a.name + '</small>', kind: 'good' })),
+      ...a.bad.map(w => ({ f: w, b: '❌ <b>SKOR 1–2</b> (hindari)<br><small>' + a.name + '</small>', kind: 'bad' }))
     ]
   }));
   KEYWORDS.twk.forEach(a => decks.push({
     id: 'twk-' + a.id, group: 'TWK nilai', icon: a.icon, name: a.name,
     cards: [
-      ...a.good.map(w => ({ f: w, b: '✅ <b>JAWABAN KUAT</b> — ' + a.name, kind: 'good' })),
-      ...a.bad.map(w => ({ f: w, b: '❌ <b>JEBAKAN</b> — ' + a.name, kind: 'bad' }))
+      ...a.good.map(w => ({ f: w, b: '✅ <b>SKOR 5</b> (jawaban benar)<br><small>' + a.name + '</small>', kind: 'good' })),
+      ...a.bad.map(w => ({ f: w, b: '❌ <b>SKOR 0</b> (jebakan)<br><small>' + a.name + '</small>', kind: 'bad' }))
     ]
   }));
   const ICON = { Sejarah: '📜', Pasal: '⚖️', Lembaga: '🏛️', Simbol: '🦅', ASN: '🎖️', Bahasa: '🔤', Silogisme: '🔗', Logika: '🔄', Induktif: '🔍', Analitis: '🗓️', Figural: '🧩', Deret: '📈', Pecahan: '🍕', Hitung: '🧮', Cerita: '🧾', Kuadrat: '²', 'Pangkat 3': '³' };

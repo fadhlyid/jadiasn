@@ -399,7 +399,7 @@
       <div class="r-body"><div class="fc" id="fc" tabindex="0"><div class="fc-in"><div class="fc-front"></div><div class="fc-back"></div></div></div></div>
       <div class="l-foot" id="rf"></div></div>`;
     $('.x', view).onclick = () => go('#/kartu');
-    const PROMPT = { TKP: 'Skor 5 atau hindari?', 'TWK nilai': 'Jawaban kuat atau jebakan?', Jurusku: 'Apa jurusnya?' };
+    const PROMPT = { TKP: 'Skor 5 atau skor 1–2?', 'TWK nilai': 'Skor 5 atau skor 0?', Jurusku: 'Apa jurusnya?' };
     function show() {
       const it = q[i]; flipped = false;
       $('.pbar i', view).style.width = (done / (done + q.length - i) * 100) + '%';
@@ -448,10 +448,11 @@
     view.innerHTML = `<div class="page"><h2 class="h">Kamus Keyword</h2>
       <div class="seg" id="kseg"><button data-k="tkp">TKP</button><button data-k="twk">TWK</button></div>
       <input class="search" id="ks" type="search" placeholder="Cari kata… (mis. menunggu, lapor)" autocomplete="off">
-      <div class="legend"><span class="kchip good">skor 5 / kuat</span><span class="kchip bad">hindari / jebakan</span></div>
+      <div class="legend" id="klegend"></div>
       <div id="klist"></div></div>`;
     function draw() {
       $$('#kseg button').forEach(b => b.classList.toggle('on', b.dataset.k === kamusTab));
+      $('#klegend').innerHTML = kamusTab === 'tkp' ? '<span class="kchip good">skor 5</span><span class="kchip bad">skor 1–2 (hindari)</span>' : '<span class="kchip good">skor 5 (benar)</span><span class="kchip bad">skor 0 (jebakan)</span>';
       const term = $('#ks').value.trim().toLowerCase();
       const hit = w => !term || w.toLowerCase().includes(term);
       $('#klist').innerHTML = KEYWORDS[kamusTab].map(a => {
@@ -467,12 +468,26 @@
   }
 
   /* ================= LAYAR: GAME ================= */
+  const KMODE = {
+    tkp: { name: 'TKP · Skor 5 atau Skor 1–2?', short: 'TKP', yes: '✅ SKOR 5', no: '❌ SKOR 1–2', color: 'green', icon: '⚖️' },
+    twk: { name: 'TWK · Skor 5 atau Skor 0?', short: 'TWK', yes: '✅ SKOR 5', no: '❌ SKOR 0', color: 'red', icon: '🛡️' },
+    mix: { name: 'Campur TKP + TWK', short: 'Campur', yes: '✅ SKOR 5', no: '❌ SKOR RENDAH', color: 'purple', icon: '🎲' }
+  };
+  const kwKey = (s, w) => s + '|' + w;
+  function rawanCount(mode) {
+    const miss = Store.get('miss', {});
+    return Object.keys(miss).filter(k => miss[k] > 0 && (mode === 'mix' || k.startsWith(mode + '|'))).length;
+  }
   function viewGames() {
     focusMode(false); tabs('main');
     const b = Store.get('best', {});
     const hb = Object.keys(GEN).map(k => b['h_' + k] || 0);
+    const card = m => `<a class="game c-${KMODE[m].color}" href="#/main/kata/${m}"><span class="gi">${KMODE[m].icon}</span><div><b>${KMODE[m].name}</b>
+      <small>${m === 'tkp' ? '60 detik, keyword 7 aspek TKP.' : m === 'twk' ? '60 detik, keyword nilai TWK (integritas, nasionalisme, dll).' : 'Semua keyword diacak.'}${rawanCount(m) ? ` <b>${rawanCount(m)} kata rawan</b> akan muncul lebih sering.` : ''}</small>
+      <em>Rekor: ${b['kata_' + m] || 0}</em></div></a>`;
     view.innerHTML = `<div class="page"><h2 class="h">Main Kilat</h2>
-      <a class="game c-green" href="#/main/kata"><span class="gi">⚖️</span><div><b>Skor 5 atau Hindari?</b><small>60 detik, tebak keyword TKP/TWK. Combo = poin berlipat.</small><em>Rekor: ${b.kata || 0}</em></div></a>
+      <h3 class="gh">Latih keyword</h3>${card('tkp')}${card('twk')}${card('mix')}
+      <h3 class="gh">Latih hitung</h3>
       <a class="game c-blue" href="#/main/hitung"><span class="gi">🧮</span><div><b>Hitung Kilat</b><small>× 11, kuadrat, persen, pecahan, deret — pakai keypad besar.</small><em>Rekor terbaik: ${Math.max(0, ...hb)}</em></div></a>
       <p class="muted center small">Main 2–3 ronde tiap hari. Targetnya refleks: lihat keyword → langsung tahu skornya.</p></div>`;
   }
@@ -483,63 +498,102 @@
     onCleanup(() => clearInterval(t)); sfx('tick');
   }
 
-  function gameKata() {
+  const kataAspek = { tkp: 'all', twk: 'all', mix: 'all' };
+  function gameKata(mode) {
+    mode = KMODE[mode] ? mode : 'mix';
+    const M = KMODE[mode];
     focusMode(true);
-    const pool = [];
-    ['tkp', 'twk'].forEach(s => KEYWORDS[s].forEach(a => {
-      a.good.forEach(w => pool.push({ w, g: true, a: a.name, s }));
-      a.bad.forEach(w => pool.push({ w, g: false, a: a.name, s }));
-    }));
-    let q = shuffle(pool), i = 0, score = 0, combo = 0, right = 0, tries = 0, end = 0, running = false;
+    const sides = mode === 'mix' ? ['tkp', 'twk'] : [mode];
+    const aspects = sides.flatMap(s => KEYWORDS[s].map(a => ({ s, a })));
+    let q = [], i = 0, score = 0, combo = 0, right = 0, tries = 0, end = 0, running = false, base = [];
     const wrong = [];
     view.innerHTML = `<div class="game-play">
       <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar time"><i></i></div><span class="l-icon" id="gs">0</span></div>
       <div class="g-body" id="gb"></div><div class="l-foot" id="gf"></div></div>`;
     $('.x', view).onclick = () => go('#/main');
     const gb = $('#gb');
-    gb.innerHTML = `${mascotRow('Keyword muncul → putuskan: <b>skor 5</b> atau <b>hindari</b>? Benar beruntun = combo ×2, ×3…')}`;
-    $('#gf').innerHTML = '<div class="foot-row"><button class="btn big green" id="go">MULAI</button></div>';
-    $('#go').onclick = () => { $('#gf').innerHTML = ''; countdown(gb, begin); };
+    function buildPool() {
+      const sel = kataAspek[mode];
+      base = [];
+      aspects.forEach(({ s, a }) => {
+        if (sel !== 'all' && sel !== s + ':' + a.id) return;
+        a.good.forEach(w => base.push({ w, g: true, a: a.name, note: a.note, s }));
+        a.bad.forEach(w => base.push({ w, g: false, a: a.name, note: a.note, s }));
+      });
+    }
+    function deal() {
+      // kata yang sering salah dimasukkan beberapa kali → muncul lebih sering
+      const miss = Store.get('miss', {});
+      const deck = [];
+      base.forEach(it => { const n = Math.min(3, miss[kwKey(it.s, it.w)] || 0); for (let k = 0; k <= n; k++) deck.push(it); });
+      q = shuffle(deck);
+      for (let k = 1; k < q.length; k++) if (q[k] === q[k - 1]) { const j = (k + 2) % q.length; [q[k], q[j]] = [q[j], q[k]]; }
+      i = 0;
+    }
+    function setup() {
+      buildPool();
+      const sel = kataAspek[mode], rawan = rawanCount(mode);
+      gb.innerHTML = mascotRow(`Keyword muncul → putuskan: <b>${M.yes.slice(2)}</b> atau <b>${M.no.slice(2)}</b>?${mode === 'twk' ? ' (TWK: hanya 1 jawaban benar = 5, sisanya 0.)' : ' (TKP: keyword buruk menjatuhkan opsi ke skor 1–2.)'} Benar beruntun = combo ×2, ×3…` +
+          (rawan ? `<div class="note">🎯 ${rawan} kata yang pernah salah akan muncul lebih sering.</div>` : '')) +
+        `<h3 class="gh">Fokus aspek</h3><div class="chips">
+          <button class="chipbtn ${sel === 'all' ? 'on' : ''}" data-a="all">Semua<small>${mode === 'mix' ? 'TKP + TWK' : M.short}</small></button>
+          ${aspects.map(({ s, a }) => `<button class="chipbtn ${sel === s + ':' + a.id ? 'on' : ''}" data-a="${s}:${a.id}">${a.icon} ${esc(a.name)}<small>${mode === 'mix' ? s.toUpperCase() : ''}</small></button>`).join('')}
+        </div><p class="muted small center">Rekor hanya dicatat untuk mode “Semua”.</p>`;
+      $$('.chipbtn', gb).forEach(b => b.onclick = () => { kataAspek[mode] = b.dataset.a; setup(); });
+      $('#gf').innerHTML = `<div class="foot-row"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="go">MULAI 60 DETIK</button></div>`;
+      $('#go').onclick = () => { $('#gf').innerHTML = ''; deal(); countdown(gb, begin); };
+    }
     function begin() {
       running = true; end = Date.now() + 60000;
-      $('#gf').innerHTML = `<div class="ab"><button class="btn big red" data-a="0">❌ HINDARI</button><button class="btn big green" data-a="1">✅ SKOR 5</button></div>`;
+      $('#gf').innerHTML = `<div class="ab ${mode === 'mix' ? 'two' : ''}"><button class="btn big red" data-a="0">${M.no}</button><button class="btn big green" data-a="1">${M.yes}</button></div>`;
       $$('#gf [data-a]').forEach(b => b.onclick = () => answer(b.dataset.a === '1'));
       every(100, () => {
+        if (!running) return;
         const left = Math.max(0, end - Date.now());
         $('.pbar i', view).style.width = (left / 600) + '%';
         if (!left && running) finish();
       });
       show();
     }
-    function show() {
-      if (i >= q.length) { q = shuffle(pool); i = 0; }
+    function show(fb) {
+      if (i >= q.length) deal();
       const it = q[i];
-      gb.innerHTML = `<div class="kword"><small>${it.s.toUpperCase()} · ${esc(it.a)}</small><div class="kw-t">${esc(it.w)}</div>${combo >= 3 ? `<div class="combo">🔥 Combo ×${1 + Math.floor(combo / 3)}</div>` : ''}</div><div class="kfb" id="kfb"></div>`;
+      gb.innerHTML = `<div class="kword k-${it.s}"><small>${it.s.toUpperCase()} · ${esc(it.a)}</small><div class="kw-t">${esc(it.w)}</div>${combo >= 3 ? `<div class="combo">🔥 Combo ×${1 + Math.floor(combo / 3)}</div>` : ''}</div><div class="kfb">${fb || ''}</div>`;
     }
     function answer(g) {
       if (!running) return;
-      const it = q[i]; tries++;
-      const fb = () => $('#kfb');
-      if (it.g === g) { combo++; right++; score += 10 * (1 + Math.floor(combo / 3)); sfx('ok'); i++; show(); fb().innerHTML = '<span class="okf">✓</span>'; }
-      else {
-        combo = 0; sfx('bad'); wrong.push(it); i++; show();
-        fb().innerHTML = `<span class="badf">✗ “${esc(it.w)}” = ${it.g ? (it.s === 'tkp' ? 'SKOR 5' : 'KUAT') : 'HINDARI'}</span>`;
+      const it = q[i], miss = Store.get('miss', {}), k = kwKey(it.s, it.w);
+      tries++; i++;
+      if (it.g === g) {
+        combo++; right++; score += 10 * (1 + Math.floor(combo / 3)); sfx('ok');
+        if (miss[k]) { miss[k]--; if (!miss[k]) delete miss[k]; }
+        show('<span class="okf">✓</span>');
+      } else {
+        combo = 0; sfx('bad'); wrong.push(it);
+        miss[k] = Math.min(5, (miss[k] || 0) + 2);
+        const lbl = it.g ? 'SKOR 5' : (it.s === 'tkp' ? 'SKOR 1–2 (hindari)' : 'SKOR 0 (jebakan)');
+        show(`<span class="badf">Tadi ✗ “${esc(it.w)}” = ${lbl}</span><div class="hint0">💡 ${esc(it.note)}</div>`);
       }
+      Store.set('miss', miss);
       $('#gs').textContent = score;
     }
-    setKeys(e => { if (e.key === 'ArrowLeft') answer(false); if (e.key === 'ArrowRight') answer(true); });
+    setKeys(e => { if (!running) return; if (e.key === 'ArrowLeft') answer(false); if (e.key === 'ArrowRight') answer(true); });
     function finish() {
       running = false;
-      const best = Store.get('best', {}), rec = score > (best.kata || 0);
-      if (rec) { best.kata = score; Store.set('best', best); }
+      const full = kataAspek[mode] === 'all';
+      const best = Store.get('best', {}), bk = 'kata_' + mode, rec = full && score > (best[bk] || 0);
+      if (rec) { best[bk] = score; Store.set('best', best); }
       const xp = Math.min(15, Math.round(right / 3)); if (xp) addXP(xp);
       sfx('win');
+      const uniq = [...new Map(wrong.map(w => [w.s + w.w, w])).values()];
       view.innerHTML = `<div class="finish">${MASCOT('happy')}<h1>${rec ? '🏆 Rekor baru!' : 'Waktu habis!'}</h1>
         <div class="tiles"><div class="tile y"><small>SKOR</small><b>${score}</b></div><div class="tile g"><small>BENAR</small><b>${right}/${tries}</b></div><div class="tile b"><small>XP</small><b>+${xp}</b></div></div>
-        ${wrong.length ? `<div class="wrongs"><b>Perlu diingat:</b>${wrong.map(w => `<span class="kchip ${w.g ? 'good' : 'bad'}">${esc(w.w)}</span>`).join('')}</div>` : '<p class="muted">Tanpa salah. Refleksmu sudah tajam!</p>'}
-        <div class="finish-btns"><button class="btn big green" id="again">MAIN LAGI</button><a class="btn ghost" href="#/main">SELESAI</a></div></div>`;
-      $('#again').onclick = () => { cleanups.forEach(f => f()); cleanups = []; gameKata(); };
+        <p class="muted small">${M.short}${full ? '' : ' · latihan fokus'} · rekor: ${best[bk] || 0}</p>
+        ${uniq.length ? `<div class="wrongs"><b>Perlu diingat (akan muncul lebih sering):</b>${uniq.map(w => `<span class="kchip ${w.g ? 'good' : 'bad'}">${esc(w.w)}</span>`).join('')}</div>` : '<p class="muted">Tanpa salah. Refleksmu sudah tajam!</p>'}
+        <div class="finish-btns"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="again">MAIN LAGI</button><a class="btn ghost" href="#/main">SELESAI</a></div></div>`;
+      $('#again').onclick = () => { cleanups.forEach(f => f()); cleanups = []; gameKata(mode); };
     }
+    setup();
   }
 
   let hitType = 'campur';
@@ -564,6 +618,7 @@
       $('#gf').innerHTML = `<div class="pad">${['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', ',', '0', 'LEWATI', 'OK'].map(k => `<button class="key ${k === 'OK' ? 'ok' : ''} ${k === 'LEWATI' ? 'skip' : ''} ${k === '0' ? 'zero' : ''}" data-k="${k}">${k}</button>`).join('')}</div>`;
       $$('#gf .key').forEach(b => b.onclick = () => press(b.dataset.k));
       every(100, () => {
+        if (!running) return;
         const left = Math.max(0, end - Date.now());
         $('.pbar i', view).style.width = (left / 600) + '%';
         if (!left && running) finish();
@@ -682,7 +737,7 @@
   const routes = [
     [/^#?\/?$/, viewPath], [/^#\/lesson\/([\w-]+)$/, viewLesson],
     [/^#\/kartu$/, viewDecks], [/^#\/kartu\/([\w-]+)$/, viewReview],
-    [/^#\/main$/, viewGames], [/^#\/main\/kata$/, gameKata], [/^#\/main\/hitung$/, gameHitung],
+    [/^#\/main$/, viewGames], [/^#\/main\/kata(?:\/(tkp|twk|mix))?$/, gameKata], [/^#\/main\/hitung$/, gameHitung],
     [/^#\/kamus$/, viewKamus], [/^#\/profil$/, viewProfil]
   ];
   function route() {
@@ -693,6 +748,7 @@
   }
   window.addEventListener('hashchange', route);
   if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+  (function migrate() { const b = Store.get('best', {}); if (b.kata && !b.kata_mix) { b.kata_mix = b.kata; delete b.kata; Store.set('best', b); } })();
   applyTheme(); route();
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

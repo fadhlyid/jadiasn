@@ -8,7 +8,7 @@ Aplikasi belajar SKD CPNS bergaya game (ala aplikasi belajar bahasa): **jurus ja
   kuning = kata kunci soal, biru = yang ditanya, hijau = kata kunci jawaban, merah = jebakan, ungu = konteks, coret = abaikan.
 - **Kartu** — kartu hafalan dengan pengulangan berjarak (Lupa/Ragu/Hafal): keyword skor 5 vs hindari per aspek TKP,
   nilai TWK, hafalan TWK (sejarah, pasal, lembaga, simbol, bahasa), rumus & aturan TIU, plus dek *Jurusku* dari pelajaran yang selesai.
-- **Main** — “Skor 5 atau Hindari?” (60 detik, combo) dan **Hitung Kilat** (keypad besar: ×11, kuadrat, persen, pecahan, deret…).
+- **Main** — game keyword 60 detik per mode: TKP (skor 5 vs 1–2), TWK (skor 5 vs 0), campur; bisa fokus per aspek, kata yang sering salah muncul lebih sering dan **Hitung Kilat** (keypad besar: ×11, kuadrat, persen, pecahan, deret…).
 - **Kamus** — daftar keyword skor 5 & yang harus dihindari untuk TKP dan TWK, bisa dicari.
 - **Profil** — streak, XP, target harian, tema gelap, ekspor/impor progres.
 
