@@ -6,7 +6,7 @@
   const SEC_PER_Q = (100 * 60) / 110; // ≈ 54,5 detik/soal seperti ujian asli
   const TARGET_SEC = { twk: 40, tiu: 75, tkp: 30 };
 
-  const cfg = { mode: 'campur', count: 20, feedback: 'langsung', timer: false };
+  const cfg = { mode: 'campur', count: 20, feedback: 'langsung', timer: false, kilat: false };
   let S = null; // state kuis aktif
   let tick = null;
 
@@ -24,7 +24,7 @@
         b.addEventListener('click', () => {
           $$('button', seg).forEach(x => x.classList.remove('on'));
           b.classList.add('on');
-          cfg[key] = key === 'count' ? (val === 'all' ? 'all' : Number(val)) : key === 'timer' ? val === 'true' : val;
+          cfg[key] = key === 'count' ? (val === 'all' ? 'all' : Number(val)) : (key === 'timer' || key === 'kilat') ? val === 'true' : val;
           syncSetup();
         });
       });
@@ -74,6 +74,7 @@
       sim,
       feedback: sim ? 'akhir' : cfg.feedback,
       timed: sim || cfg.timer,
+      kilat: cfg.kilat && !sim,
       answers: new Array(list.length).fill(null),
       // urutan opsi diacak untuk TKP agar tidak hafal posisi
       order: list.map(q => q.sub === 'tkp' ? shuffle([0, 1, 2, 3, 4]) : [0, 1, 2, 3, 4]),
@@ -137,7 +138,13 @@
     $('#progress').innerHTML =
       `<span class="tag ${q.sub}">${q.sub.toUpperCase()}</span> <strong>Soal ${S.cur + 1}/${S.list.length}</strong> ` +
       `<span class="muted small">· ${esc(q.topic)} · terjawab ${answered}</span>`;
-    $('#qtext').textContent = q.q;
+    const hideStem = S.kilat && !q.qhtml && !reveal;
+    if (hideStem) {
+      $('#qtext').innerHTML = '<span class="muted">🙈 <strong>Mode Kilat:</strong> teks soal disembunyikan — pilih hanya berdasarkan opsi. Soal akan terlihat setelah kamu menjawab' +
+        (S.feedback === 'langsung' ? '.' : ' (di pembahasan akhir).') + '</span>';
+    } else {
+      $('#qtext').textContent = q.q;
+    }
     $('#qextra').innerHTML = q.qhtml || '';
 
     const optsEl = $('#opts');
@@ -243,6 +250,14 @@
     Store.set('wrong', Array.from(wrong));
     Store.set('topicStats', topicStats);
 
+    // Bandingkan skor TKP mode kilat (tanpa baca soal) vs mode normal
+    if (per.tkp.n) {
+      const key = S.kilat ? 'tkpKilat' : 'tkpNormal';
+      const acc = Store.get(key, [0, 0]);
+      acc[0] += per.tkp.got; acc[1] += per.tkp.n;
+      Store.set(key, acc);
+    }
+
     // Proyeksi ke skala SKD penuh
     const proj = {};
     let projTotal = 0;
@@ -258,7 +273,7 @@
 
     const hist = Store.get('history', []);
     hist.push({
-      d: new Date().toISOString(), mode: cfg.mode, n: S.list.length,
+      d: new Date().toISOString(), mode: cfg.mode, kilat: !!S.kilat, n: S.list.length,
       pct: Math.round(gotAll / maxAll * 100), dur: Math.round(dur),
       proj: allThree ? { ...proj, total: projTotal } : null
     });
@@ -289,6 +304,18 @@
           projTotal >= 450 ? 'Sudah di target minimal 450. Dorong ke 470+ agar aman di formasi ramai.' :
           'Belum 450. Fokus ke subtes dengan bar terpendek & ulangi soal yang salah.'}
         <br><span class="small muted">Proyeksi dari sampel kecil — gunakan sebagai arah, bukan kepastian.</span></div>`;
+    }
+
+    if (S.kilat) {
+      const k = Store.get('tkpKilat', [0, 0]), nrm = Store.get('tkpNormal', [0, 0]);
+      const avgK = k[1] ? k[0] / k[1] : 0, avgN = nrm[1] ? nrm[0] / nrm[1] : 0;
+      let msg = `<strong>Mode Kilat (tanpa baca soal):</strong> `;
+      if (per.tkp.n) msg += `rata-rata TKP sesi ini ${(per.tkp.got / per.tkp.n).toFixed(2)}/5; kumulatif ${avgK.toFixed(2)}/5 dari ${k[1]} soal`;
+      else msg += 'mode ini paling berguna untuk soal TKP.';
+      if (nrm[1]) msg += ` — bandingkan dengan mode normal ${avgN.toFixed(2)}/5.`;
+      if (k[1] >= 20) msg += avgK >= 4.3 ? ' ✅ Kamu andal membaca pola opsi — "scan opsi dulu" aman jadi jurus utama.' : avgK >= 4 ? ' ⚠️ Cukup baik, tapi tetap baca kalimat terakhir situasi.' : ' 🚨 Jangan andalkan menebak dari opsi; pakai hanya saat waktu darurat.';
+      else if (per.tkp.n) msg += ' Kumpulkan ≥ 20 soal TKP di mode ini untuk penilaian yang bisa dipercaya.';
+      html += `<div class="callout">${msg} <a href="jurus.html#tanpa-baca">Kenapa ini penting?</a></div>`;
     }
 
     html += '<div class="btn-row"><button class="btn" id="againBtn">Latihan lagi</button>' +

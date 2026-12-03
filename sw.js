@@ -1,7 +1,7 @@
 /* Service worker sederhana: network-first, fallback ke cache agar bisa dibuka offline. */
-const CACHE = 'jadiasn-v1';
+const CACHE = 'jadiasn-v2';
 const ASSETS = [
-  './', 'index.html', 'strategi.html', 'twk.html', 'tiu.html', 'tkp.html',
+  './', 'index.html', 'strategi.html', 'jurus.html', 'twk.html', 'tiu.html', 'tkp.html',
   'latihan.html', 'hitung.html', 'rencana.html',
   'assets/style.css', 'assets/common.js', 'assets/questions.js',
   'assets/quiz.js', 'assets/drill.js', 'assets/planner.js', 'assets/flashcards.js',

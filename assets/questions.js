@@ -383,106 +383,141 @@ window.BANK = [
   {
     id: 'tkp01', sub: 'tkp', topic: 'Pelayanan Publik',
     q: 'Anda bertugas di loket pelayanan. Menjelang jam tutup, seorang warga lansia datang dengan berkas yang belum lengkap dan tampak kebingungan. Sikap Anda…',
-    opts: ['Menolak karena jam pelayanan hampir habis', 'Meminta rekan lain yang melayani karena Anda sudah lelah', 'Memintanya kembali besok dengan membawa berkas lengkap', 'Menjelaskan kekurangan berkas dan memintanya melengkapi', 'Menjelaskan dengan sabar kekurangan berkas, memberi daftar persyaratan tertulis, dan membantu memproses bagian yang sudah bisa diproses hari itu'],
+    opts: ['Menolak melayani karena jam pelayanan hampir berakhir dan berkasnya belum memenuhi persyaratan', 'Meminta rekan lain yang melayaninya karena Anda sudah lelah', 'Memintanya kembali besok pagi dengan membawa seluruh berkas yang sudah dilengkapi sesuai daftar persyaratan', 'Menjelaskan kekurangan berkas dan memintanya melengkapi', 'Menjelaskan kekurangannya dengan sabar dan memproses bagian yang sudah bisa diproses'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Skor 5 = melayani + memberi SOLUSI KONKRET + tetap sesuai aturan. Menolak/melempar ke orang lain = skor rendah.'
   },
   {
     id: 'tkp02', sub: 'tkp', topic: 'Jejaring Kerja',
     q: 'Anda pegawai baru dan ditugaskan dalam proyek lintas unit. Anda belum mengenal anggota tim dari unit lain. Sikap Anda…',
-    opts: ['Mengerjakan bagian sendiri tanpa perlu berkoordinasi', 'Menunggu anggota tim lain menghubungi Anda terlebih dahulu', 'Berkomunikasi seperlunya hanya jika ada kebutuhan pekerjaan', 'Memperkenalkan diri kepada anggota tim saat rapat pertama', 'Proaktif memperkenalkan diri, membuat grup komunikasi, dan mengajak koordinasi awal pembagian tugas'],
+    opts: ['Mengerjakan bagian sendiri karena pembagian tugas sudah jelas sehingga tidak perlu banyak berkoordinasi', 'Menunggu anggota tim lain menghubungi Anda', 'Berkomunikasi dengan anggota tim lain hanya ketika ada kebutuhan pekerjaan yang mendesak', 'Memperkenalkan diri kepada seluruh anggota tim saat rapat pertama nanti diselenggarakan', 'Proaktif berkenalan dan mengajak koordinasi awal pembagian tugas'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Jejaring kerja: skor 5 = PROAKTIF membangun relasi + mengarah ke KOLABORASI kerja. "Menunggu" = pasif = skor rendah.'
   },
   {
     id: 'tkp03', sub: 'tkp', topic: 'Sosial Budaya',
     q: 'Anda ditempatkan di daerah dengan budaya yang sangat berbeda dari daerah asal Anda. Sikap Anda…',
-    opts: ['Mengajukan mutasi karena tidak nyaman', 'Bergaul hanya dengan sesama pendatang dari daerah asal', 'Menghormati budaya setempat namun tetap menjaga jarak', 'Berusaha beradaptasi perlahan seiring waktu', 'Mempelajari adat setempat, menghormati kebiasaan warga, dan aktif berbaur dalam kegiatan masyarakat'],
+    opts: ['Mengajukan mutasi kembali ke daerah asal', 'Bergaul dengan sesama pendatang agar tetap nyaman', 'Menghormati budaya setempat namun tetap menjaga jarak', 'Berusaha beradaptasi perlahan seiring waktu', 'Mempelajari adat setempat, menghormati kebiasaan warga, dan aktif berbaur dalam kegiatan masyarakat'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Sosial budaya: skor 5 = ADAPTIF + MENGHARGAI + AKTIF BERBAUR. Menghindar / eksklusif = skor rendah.'
   },
   {
     id: 'tkp04', sub: 'tkp', topic: 'Adaptasi terhadap Perkembangan TIK',
     q: 'Kantor Anda menerapkan aplikasi persuratan elektronik baru, padahal Anda sudah terbiasa dengan sistem manual. Sikap Anda…',
-    opts: ['Tetap menggunakan cara manual karena lebih praktis', 'Meminta rekan yang paham untuk mengerjakan bagian elektronik Anda', 'Mempelajarinya jika diwajibkan oleh atasan', 'Mempelajarinya sesuai kebutuhan pekerjaan', 'Antusias mempelajarinya, mengikuti pelatihan, dan membantu rekan yang masih kesulitan'],
+    opts: ['Tetap memakai cara manual karena lebih praktis', 'Meminta rekan yang sudah paham untuk mengerjakan bagian persuratan elektronik Anda sementara Anda mengerjakan tugas lain', 'Mempelajarinya apabila sudah ada instruksi resmi dari atasan untuk menggunakan aplikasi tersebut', 'Mempelajarinya sesuai kebutuhan pekerjaan', 'Antusias mempelajarinya dan membantu rekan yang kesulitan'],
     scores: [1, 2, 3, 4, 5],
     trik: 'TIK: skor 5 = ANTUSIAS belajar + memanfaatkan untuk kerja + BERBAGI ke rekan. Menolak teknologi = skor 1.'
   },
   {
     id: 'tkp05', sub: 'tkp', topic: 'Profesionalisme',
     q: 'Atasan memberi tugas mendesak dengan tenggat besok, padahal Anda sedang menyelesaikan pekerjaan lain yang juga penting. Sikap Anda…',
-    opts: ['Menolak tugas baru karena pekerjaan sedang banyak', 'Meminta tugas baru diberikan kepada rekan lain', 'Mengerjakan tugas baru dan menunda pekerjaan lama', 'Lembur untuk menyelesaikan kedua tugas tersebut', 'Menyusun prioritas, mengomunikasikan beban kerja kepada atasan, lalu menyelesaikan keduanya secara optimal'],
+    opts: ['Menolak tugas baru karena pekerjaan yang ada saat ini juga penting dan belum selesai dikerjakan', 'Meminta tugas itu dialihkan ke rekan lain', 'Mengerjakan tugas baru dan menunda pekerjaan lama', 'Lembur sendirian sampai larut malam agar kedua tugas selesai tanpa perlu merepotkan siapa pun', 'Menyusun prioritas, berkomunikasi dengan atasan, lalu menuntaskan keduanya'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Profesionalisme: skor 5 = menerima tanggung jawab + MANAJEMEN PRIORITAS + KOMUNIKASI. Menolak/melempar = rendah.'
   },
   {
     id: 'tkp06', sub: 'tkp', topic: 'Anti Radikalisme',
     q: 'Di grup percakapan kantor, seorang rekan membagikan konten yang mengajak membenci kelompok agama tertentu dan menolak Pancasila. Sikap Anda…',
-    opts: ['Membiarkan saja karena bukan urusan Anda', 'Tidak menanggapi dan keluar dari grup', 'Melaporkan ke admin grup tanpa mengonfirmasi', 'Menegur rekan tersebut secara pribadi', 'Mengingatkan bahwa konten itu bertentangan dengan Pancasila, meminta dihapus, dan melaporkannya ke atasan/pihak berwenang bila berlanjut'],
+    opts: ['Membiarkan saja karena itu bukan urusan Anda', 'Tidak menanggapi dan keluar dari grup percakapan tersebut agar tidak ikut terseret dalam masalah yang mungkin timbul', 'Melaporkannya ke admin grup tanpa mengonfirmasi', 'Menegur rekan tersebut secara pribadi', 'Meluruskan bahwa konten itu bertentangan dengan Pancasila dan melaporkannya bila berlanjut'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Anti radikalisme: skor 5 = TEGAS menolak + MELURUSKAN + JALUR RESMI. Diam/membiarkan = skor 1.'
   },
   {
     id: 'tkp07', sub: 'tkp', topic: 'Pelayanan Publik',
     q: 'Seorang warga marah-marah di kantor karena layanannya lambat, padahal keterlambatan disebabkan gangguan sistem. Sikap Anda…',
-    opts: ['Membalas bahwa itu bukan kesalahan Anda', 'Meminta petugas keamanan menenangkan warga', 'Menjelaskan bahwa keterlambatan karena gangguan sistem', 'Meminta maaf dan meminta warga menunggu', 'Mendengarkan dengan tenang, meminta maaf atas ketidaknyamanan, menjelaskan penyebabnya, dan memberi alternatif atau estimasi waktu penyelesaian'],
+    opts: ['Menegaskan bahwa keterlambatan itu bukan kesalahan Anda', 'Meminta petugas keamanan menenangkan warga tersebut supaya antrean lain tidak terganggu dan suasana kantor kembali kondusif', 'Menjelaskan bahwa keterlambatan terjadi karena gangguan sistem', 'Meminta maaf dan meminta warga menunggu', 'Mendengarkan dengan tenang, meminta maaf, dan memberi alternatif penyelesaian'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Pola komplain: DENGAR → MAAF → JELASKAN → SOLUSI. Opsi yang memuat keempatnya = skor 5. Defensif = skor 1.'
   },
   {
     id: 'tkp08', sub: 'tkp', topic: 'Profesionalisme — Konflik Kepentingan',
     q: 'Anda menjadi panitia seleksi penyedia barang. Salah satu peserta adalah perusahaan milik saudara Anda. Sikap Anda…',
-    opts: ['Membantu saudara agar lolos karena kualitasnya memang bagus', 'Menilai perusahaan saudara dengan lebih ketat', 'Tetap menilai secara objektif tanpa memberi tahu siapa pun', 'Menghindari komunikasi dengan saudara selama proses seleksi', 'Menyampaikan adanya konflik kepentingan kepada atasan dan tidak ikut menilai peserta tersebut'],
+    opts: ['Membantu saudara agar lolos karena kualitasnya memang bagus', 'Menilai perusahaan saudara dengan lebih ketat', 'Tetap menilai secara objektif tanpa memberi tahu siapa pun', 'Menghindari komunikasi dengan saudara selama seleksi', 'Menyampaikan adanya konflik kepentingan kepada atasan dan tidak ikut menilai peserta tersebut'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Konflik kepentingan → skor 5 selalu: TERBUKA/LAPOR + MUNDUR dari penilaian. "Objektif tapi diam-diam" tetap bukan yang terbaik.'
   },
   {
     id: 'tkp09', sub: 'tkp', topic: 'Jejaring Kerja',
     q: 'Unit lain meminta data dari unit Anda untuk kegiatan bersama, sementara atasan Anda sedang dinas luar. Data tersebut bukan data rahasia. Sikap Anda…',
-    opts: ['Menolak karena bukan wewenang Anda', 'Meminta unit tersebut menunggu sampai atasan kembali', 'Memberikan data tanpa pencatatan', 'Menghubungi atasan untuk meminta izin terlebih dahulu sebelum memberikan', 'Memberikan data sesuai prosedur, mencatatnya, dan melaporkannya kepada atasan'],
+    opts: ['Menolak karena bukan wewenang Anda', 'Meminta unit tersebut menunggu sampai atasan kembali dari dinas luar agar keputusan diambil langsung oleh atasan', 'Memberikan data tanpa pencatatan', 'Menghubungi atasan untuk meminta izin terlebih dahulu sebelum memberikan data yang diminta', 'Memberikan data sesuai prosedur, mencatat, dan melaporkannya'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Kata kunci skor 5: "SESUAI PROSEDUR" + tindakan tuntas + akuntabel (dicatat & dilaporkan). Menunda kolaborasi = skor rendah.'
   },
   {
     id: 'tkp10', sub: 'tkp', topic: 'Sosial Budaya',
     q: 'Rekan kerja Anda yang berbeda agama sedang menjalankan ibadah puasa ketika tim mengadakan makan siang bersama. Sikap Anda…',
-    opts: ['Mengajaknya tetap ikut makan karena kebersamaan tim penting', 'Makan siang seperti biasa tanpa memedulikannya', 'Bertanya apakah ia keberatan jika Anda makan di dekatnya', 'Makan di tempat terpisah agar tidak mengganggunya', 'Menghormatinya dan mengusulkan agar kegiatan kebersamaan tim disesuaikan sehingga ia tetap dapat ikut serta'],
+    opts: ['Tetap mengajaknya ikut makan siang karena kebersamaan tim sangat penting untuk menjaga keakraban', 'Makan siang seperti biasa tanpa memedulikannya', 'Bertanya apakah ia keberatan jika Anda makan di dekatnya', 'Makan di tempat terpisah agar tidak mengganggunya', 'Mengusulkan kegiatan tim disesuaikan agar ia tetap bisa ikut'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Toleransi skor 5 = menghormati + INKLUSIF (tetap melibatkan). Memaksa = skor 1.'
   },
   {
     id: 'tkp11', sub: 'tkp', topic: 'Adaptasi terhadap Perkembangan TIK',
     q: 'Anda menerima email yang mengatasnamakan bagian TI dan meminta kata sandi akun kantor Anda segera. Sikap Anda…',
-    opts: ['Memberikan kata sandi karena berasal dari bagian TI', 'Membalas email untuk menanyakan identitas pengirim', 'Mengabaikan dan menghapus email tersebut', 'Tidak membalas dan menanyakan langsung ke bagian TI', 'Tidak memberikan kata sandi, memverifikasi ke bagian TI melalui kanal resmi, dan melaporkannya sebagai dugaan phishing'],
+    opts: ['Memberikan kata sandi karena berasal dari bagian TI', 'Membalas email untuk menanyakan identitas pengirim dan alasan permintaan kata sandi sebelum memberikannya', 'Mengabaikan dan menghapus email tersebut', 'Tidak membalas dan menanyakannya ke bagian TI', 'Tidak memberikannya, memverifikasi ke bagian TI, dan melaporkannya sebagai phishing'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Keamanan data: skor 5 = TIDAK memberi + VERIFIKASI kanal resmi + LAPOR (melindungi orang lain juga).'
   },
   {
     id: 'tkp12', sub: 'tkp', topic: 'Profesionalisme',
     q: 'Anda menyadari ada kesalahan data dalam laporan yang sudah Anda serahkan kepada atasan. Sikap Anda…',
-    opts: ['Membiarkan karena kesalahannya kecil', 'Menunggu sampai atasan menyadarinya', 'Memperbaiki laporan dan menyerahkannya ulang tanpa penjelasan', 'Memberi tahu atasan dan menunggu instruksinya', 'Segera memberi tahu atasan, mengakui kesalahan, dan menyerahkan laporan yang sudah diperbaiki'],
+    opts: ['Membiarkan karena kesalahannya kecil', 'Menunggu sampai atasan menyadarinya', 'Memperbaiki laporan dan menyerahkannya ulang', 'Memberi tahu atasan dan menunggu instruksinya', 'Segera memberi tahu atasan, mengakui kesalahan, dan menyerahkan laporan yang sudah diperbaiki'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Skor 5 = JUJUR mengakui + SEGERA + sudah membawa PERBAIKAN. "Menunggu instruksi" kalah dari langsung membawa solusi.'
   },
   {
     id: 'tkp13', sub: 'tkp', topic: 'Anti Radikalisme — Hoaks',
     q: 'Anda menerima pesan berantai berisi informasi provokatif tentang kebijakan pemerintah yang belum jelas sumbernya. Sikap Anda…',
-    opts: ['Langsung meneruskannya karena informasinya penting', 'Meneruskannya dengan catatan "belum tentu benar"', 'Tidak menyebarkannya', 'Memeriksa kebenarannya sebelum memutuskan untuk membagikan', 'Memeriksa kebenarannya melalui sumber resmi, tidak menyebarkannya, dan mengingatkan pengirim bila terbukti hoaks'],
+    opts: ['Langsung meneruskannya karena informasinya penting', 'Meneruskannya ke grup lain dengan catatan bahwa informasi tersebut belum tentu benar agar orang lain tetap waspada', 'Tidak menyebarkannya', 'Memeriksa kebenarannya sebelum memutuskan untuk membagikan', 'Mengecek sumber resmi, tidak menyebarkan, dan mengingatkan pengirim'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Hoaks: skor 5 = CEK sumber resmi + STOP penyebaran + EDUKASI pengirim. Meneruskan (dengan catatan apa pun) tetap menyebarkan.'
   },
   {
     id: 'tkp14', sub: 'tkp', topic: 'Pelayanan Publik — Integritas',
     q: 'Seorang kerabat meminta didahulukan dalam antrean layanan di kantor Anda. Sikap Anda…',
-    opts: ['Mendahulukannya secara diam-diam', 'Mendahulukannya jika antrean sedang sepi', 'Meminta rekan lain yang melayani kerabat Anda', 'Menolak dan memintanya mengantre', 'Menolak dengan sopan, menjelaskan bahwa semua warga dilayani sesuai antrean, dan membantu memberi informasi persyaratan agar prosesnya lancar'],
+    opts: ['Mendahulukannya secara diam-diam', 'Mendahulukannya hanya jika antrean sedang sepi sehingga warga lain tidak merasa dirugikan oleh tindakan tersebut', 'Meminta rekan lain yang melayani kerabat Anda agar tidak timbul kesan bahwa Anda berpihak', 'Menolak dan memintanya mengantre', 'Menolak dengan sopan dan membantu menjelaskan persyaratannya'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Non-diskriminatif: skor 5 = menolak dengan SOPAN + tetap MEMBANTU sesuai aturan. Menolak tanpa solusi = 4.'
   },
   {
     id: 'tkp15', sub: 'tkp', topic: 'Jejaring Kerja — Konflik Tim',
     q: 'Dua rekan dalam tim Anda berselisih sehingga pekerjaan tim terhambat. Sikap Anda…',
-    opts: ['Memihak rekan yang lebih dekat dengan Anda', 'Tidak ikut campur karena itu urusan pribadi mereka', 'Melaporkannya kepada atasan agar diselesaikan', 'Menasihati masing-masing secara terpisah', 'Mengajak keduanya berdiskusi untuk mencari akar masalah dan solusi bersama demi kelancaran pekerjaan'],
+    opts: ['Memihak rekan yang lebih dekat dengan Anda', 'Tidak ikut campur karena perselisihan itu urusan pribadi mereka berdua yang sebaiknya diselesaikan sendiri', 'Melaporkannya kepada atasan agar perselisihan tersebut segera diselesaikan secara resmi', 'Menasihati masing-masing secara terpisah', 'Mengajak keduanya berdiskusi mencari solusi demi kelancaran kerja'],
     scores: [1, 2, 3, 4, 5],
     trik: 'Skor 5 = MENJEMBATANI + fokus pada SOLUSI & TUJUAN TIM. Langsung lapor atasan untuk masalah yang bisa diselesaikan sendiri = skor menengah.'
+  },
+  {
+    id: 'tkp16', sub: 'tkp', topic: 'Adaptasi terhadap Perkembangan TIK',
+    q: 'Kantor Anda mendorong pemanfaatan aplikasi kecerdasan buatan (AI) untuk membantu menyusun draf laporan. Sikap Anda…',
+    opts: ['Menolak memakainya karena khawatir pekerjaan manusia tergantikan', 'Memakainya untuk membuat seluruh laporan agar cepat selesai tanpa perlu memeriksa ulang hasil yang dibuat aplikasi', 'Menggunakannya hanya jika diminta atasan', 'Mempelajari dan memakainya untuk menyusun draf', 'Memakainya secara bijak dengan memeriksa akurasi dan menjaga kerahasiaan data'],
+    scores: [1, 2, 3, 4, 5],
+    trik: 'Adaptasi TIK 2026: skor 5 = MAU belajar teknologi baru + memakai dengan BIJAK (cek akurasi, lindungi data) + BERBAGI. Menolak total = 1, memakai tanpa kontrol = 2.'
+  },
+  {
+    id: 'tkp17', sub: 'tkp', topic: 'Pelayanan Publik',
+    q: 'Seorang warga lansia kesulitan menggunakan layanan pendaftaran daring yang kini diwajibkan di kantor Anda. Sikap Anda…',
+    opts: ['Menyarankannya memakai jasa perantara di luar kantor', 'Memintanya datang lagi bersama anggota keluarga yang lebih paham teknologi agar proses pendaftaran berjalan lebih cepat', 'Memberikan brosur panduan pendaftaran daring agar ia bisa mempelajarinya sendiri di rumah', 'Menjelaskan langkah pendaftarannya secara lisan', 'Mendampingi langsung pendaftarannya sambil menjelaskan langkahnya'],
+    scores: [1, 2, 3, 4, 5],
+    trik: 'Pelayanan + TIK: skor 5 = turun tangan LANGSUNG + memberdayakan (warga jadi bisa sendiri). Menyuruh pulang/ke pihak luar = rendah.'
+  },
+  {
+    id: 'tkp18', sub: 'tkp', topic: 'Profesionalisme',
+    q: 'Atasan mengkritik hasil kerja Anda di depan rekan-rekan saat rapat. Sikap Anda…',
+    opts: ['Membalas dengan menunjukkan kesalahan atasan', 'Menceritakan ketidakpuasan kepada rekan', 'Menerima kritik tersebut dengan diam', 'Menerima kritik dan memperbaiki hasil kerja', 'Menerima kritik dengan terbuka, meminta masukan yang lebih rinci, lalu memperbaiki hasil kerja'],
+    scores: [1, 2, 3, 4, 5],
+    trik: 'Kritik: skor 5 = TERBUKA + aktif minta masukan + PERBAIKI + LAPORKAN. "Diam menerima" = pasif (3).'
+  },
+  {
+    id: 'tkp19', sub: 'tkp', topic: 'Jejaring Kerja',
+    q: 'Anda baru mengikuti pelatihan yang sangat bermanfaat, sementara rekan-rekan di unit Anda tidak ikut. Sikap Anda…',
+    opts: ['Menyimpan materinya sebagai keunggulan pribadi', 'Membagikan materi pelatihan hanya kepada rekan yang secara khusus bertanya dan meminta materi tersebut kepada Anda', 'Mengirimkan file materi ke grup unit', 'Menjelaskan materi kepada rekan yang membutuhkan', 'Mengadakan sesi berbagi dan mengusulkan penerapannya di unit'],
+    scores: [1, 2, 3, 4, 5],
+    trik: 'Berbagi pengetahuan: skor 5 = PROAKTIF berbagi ke semua + diarahkan ke MANFAAT ORGANISASI. "Jika ditanya" = pasif.'
+  },
+  {
+    id: 'tkp20', sub: 'tkp', topic: 'Sosial Budaya',
+    q: 'Dalam rapat lintas daerah, beberapa rekan sering bercakap dengan bahasa daerah yang tidak dipahami peserta lain. Sikap Anda…',
+    opts: ['Ikut menggunakan bahasa daerah tersebut agar lebih akrab dengan rekan-rekan yang berasal dari daerah yang sama', 'Membiarkannya karena sudah menjadi kebiasaan', 'Mengeluhkan hal itu kepada atasan', 'Meminta mereka menggunakan bahasa Indonesia', 'Mengusulkan dengan santun agar rapat memakai bahasa Indonesia'],
+    scores: [1, 2, 3, 4, 5],
+    trik: 'Inklusif: skor 5 = SANTUN + alasan demi KEBERSAMAAN semua peserta. Mengeluh ke atasan untuk hal kecil = 3.'
   }
 ];

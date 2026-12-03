@@ -10,10 +10,11 @@ Materi mengikuti kisi-kisi **KepmenPANRB No. 674 Tahun 2026** sebagaimana diberi
 |---|---|
 | `index.html` | Beranda, ringkasan perubahan 2026, 10 aturan emas, ringkasan progres |
 | `strategi.html` | Format & jadwal, target nilai, urutan pengerjaan & anggaran waktu, teknik "baca dari belakang", sistem 2 putaran, eliminasi, cara belajar berbasis riset, strategi memilih formasi, protokol hari-H |
+| `jurus.html` | 27 "jurus dewa" gabungan trik komunitas + analisis (tangga skor TKP, silogisme coret-kembar, dll.), uji trik "tanpa baca soal", rekomendasi sumber, contekan belajar 1 halaman siap cetak |
 | `twk.html` | Kisi-kisi, pola studi kasus, hafalan prioritas, kata baku, kartu hafalan interaktif |
 | `tiu.html` | Prioritas pengerjaan, silogisme/negasi/ekuivalensi, penalaran induktif, analitis, figural & matriks |
 | `tkp.html` | Pola jawaban skor 5, kata kunci 6 aspek, red flag, teknik ranking 25 detik, jebakan klasik |
-| `latihan.html` | Bank soal dengan trik cepat per soal: mode belajar/ujian, timer, simulasi mini, "ulangi yang salah" |
+| `latihan.html` | Bank soal (69) dengan trik cepat per soal: mode belajar/ujian, timer, simulasi mini, "ulangi yang salah", Mode Kilat (sembunyikan soal) |
 | `hitung.html` | Drill hitung cepat berwaktu (11 jenis), generator deret tak terbatas, tabel hafalan, rumus kilat |
 | `rencana.html` | Hitung mundur, kalkulator target, rutinitas harian, rencana 8 minggu, pelacak tryout + grafik, topik terlemah, ekspor/impor progres |
 

@@ -48,6 +48,7 @@
   const PAGES = [
     ['index.html', 'Beranda'],
     ['strategi.html', 'Strategi Ujian'],
+    ['jurus.html', '⚡ Jurus Dewa'],
     ['twk.html', 'TWK'],
     ['tiu.html', 'TIU'],
     ['tkp.html', 'TKP'],
