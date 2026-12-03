@@ -528,7 +528,7 @@
       <small>${m === 'tkp' ? `60 detik, keyword ${KEYWORDS.tkp.length} aspek TKP.` : m === 'twk' ? `60 detik, keyword ${KEYWORDS.twk.length} nilai TWK (integritas, nasionalisme, demokrasi, dll).` : 'Semua keyword diacak.'}${rawanCount(m) ? ` <b>${rawanCount(m)} kata rawan</b> akan muncul lebih sering.` : ''}</small>
       <em>Rekor: ${b['kata_' + m] || 0}</em></div></a>`;
     view.innerHTML = `<div class="page"><h2 class="h">Main Kilat</h2>
-      <h3 class="gh">Latih keyword</h3>${card('tkp')}${card('twk')}${card('mix')}
+      <h3 class="gh">Latih keyword</h3>${card('tkp')}${card('twk')}
       <h3 class="gh">Latih hitung</h3>
       <a class="game c-blue" href="#/main/hitung"><span class="gi">🧮</span><div><b>Hitung Kilat</b><small>× 11, kuadrat, persen, pecahan, deret — pakai keypad besar.</small><em>Rekor terbaik: ${Math.max(0, ...hb)}</em></div></a>
       <p class="muted center small">Main 2–3 ronde tiap hari. Targetnya refleks: lihat keyword → langsung tahu skornya.</p></div>`;
