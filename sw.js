@@ -1,11 +1,9 @@
-/* Service worker sederhana: network-first, fallback ke cache agar bisa dibuka offline. */
-const CACHE = 'jadiasn-v2';
+/* Service worker: network-first, fallback ke cache agar tetap bisa dibuka offline. */
+const CACHE = 'kilat-skd-v1';
 const ASSETS = [
-  './', 'index.html', 'strategi.html', 'jurus.html', 'twk.html', 'tiu.html', 'tkp.html',
-  'latihan.html', 'hitung.html', 'rencana.html',
-  'assets/style.css', 'assets/common.js', 'assets/questions.js',
-  'assets/quiz.js', 'assets/drill.js', 'assets/planner.js', 'assets/flashcards.js',
-  'manifest.webmanifest', 'assets/icon.svg'
+  './', 'index.html', 'manifest.webmanifest',
+  'assets/app.css', 'assets/app.js', 'assets/lessons.js', 'assets/data.js',
+  'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png'
 ];
 
 self.addEventListener('install', e => {
@@ -21,14 +19,16 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  const font = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
+  if (url.origin !== location.origin && !font) return;
   e.respondWith(
     fetch(e.request)
       .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
+        if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
         return res;
       })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }))
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || (e.request.mode === 'navigate' ? caches.match('index.html') : undefined)))
   );
 });

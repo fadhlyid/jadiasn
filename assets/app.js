@@ -1,0 +1,699 @@
+/* Kilat SKD — aplikasi belajar gaya "jalur + kartu + game" */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const LET = 'ABCDE';
+
+  /* ================= STORAGE & STATE ================= */
+  const P = 'ks_';
+  const Store = {
+    get(k, d) { try { const v = localStorage.getItem(P + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) { /* penuh / mode privat */ } },
+    dump() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(P)) o[k.slice(P.length)] = JSON.parse(localStorage.getItem(k)); } return o; },
+    load(o) { Object.keys(o).forEach(k => this.set(k, o[k])); },
+    wipe() { Object.keys(this.dump()).forEach(k => localStorage.removeItem(P + k)); }
+  };
+  const dayNum = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+  const today = () => dayNum();
+
+  function xpLog() { return Store.get('xp', {}); }
+  function xpToday() { return xpLog()[today()] || 0; }
+  function xpTotal() { return Object.values(xpLog()).reduce((a, b) => a + b, 0); }
+  function goal() { return Store.get('goal', 30); }
+  function streak() {
+    const log = xpLog(); let d = today(); if (!log[d]) d--;
+    let n = 0; while (log[d] > 0) { n++; d--; }
+    if (n > Store.get('bestStreak', 0)) Store.set('bestStreak', n);
+    return n;
+  }
+  function addXP(n) {
+    const log = xpLog(), t = today(), before = log[t] || 0;
+    log[t] = before + n; Store.set('xp', log);
+    if (before < goal() && log[t] >= goal()) setTimeout(() => { toast('🎯 Target harian tercapai! Streak aman 🔥'); sfx('win'); }, 600);
+    topbar();
+  }
+
+  /* ================= SUARA & GETAR ================= */
+  let AC = null;
+  function sfx(kind) {
+    if (!Store.get('sound', true)) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      const seq = { ok: [[660, 0], [880, 0.09]], bad: [[220, 0], [170, 0.12]], tick: [[520, 0]], win: [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.3]], flip: [[400, 0]] }[kind] || [];
+      seq.forEach(([f, t]) => {
+        const o = AC.createOscillator(), g = AC.createGain();
+        o.type = kind === 'bad' ? 'square' : 'sine'; o.frequency.value = f;
+        const s = AC.currentTime + t;
+        g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(kind === 'bad' ? 0.06 : 0.16, s + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.16);
+        o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s + 0.18);
+      });
+    } catch (e) { /* audio tidak tersedia */ }
+    if (kind === 'bad' && navigator.vibrate) navigator.vibrate(60);
+  }
+
+  /* ================= UI DASAR ================= */
+  const view = $('#view');
+  let cleanups = [];
+  const onCleanup = f => cleanups.push(f);
+  function setKeys(fn) { document.addEventListener('keydown', fn); onCleanup(() => document.removeEventListener('keydown', fn)); }
+  function every(ms, fn) { const t = setInterval(fn, ms); onCleanup(() => clearInterval(t)); return t; }
+  function focusMode(on) { document.body.classList.toggle('focus', on); }
+  function go(h) { if (location.hash === h) route(); else location.hash = h; }
+  function toast(msg) {
+    const t = $('#toast'); t.innerHTML = msg; t.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  const MASCOT = mood => `<svg class="mascot ${mood || ''}" viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse cx="50" cy="62" rx="38" ry="33" fill="#58cc02"/><ellipse cx="50" cy="70" rx="25" ry="18" fill="#89e219"/>
+    <path d="M29 33 L31 19 Q50 12 69 19 L71 33 Q50 28 29 33Z" fill="#2b2b2b" stroke="#6b6b6b" stroke-width="1.5"/><path d="M31 22 Q50 16 69 22" stroke="#444" stroke-width="2" fill="none"/>
+    ${mood === 'happy'
+      ? '<path d="M30 54 q7 -9 14 0 M56 54 q7 -9 14 0" stroke="#1d3b00" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      : '<circle cx="37" cy="52" r="10" fill="#fff"/><circle cx="63" cy="52" r="10" fill="#fff"/><circle cx="39" cy="54" r="5" fill="#1d1d1d"/><circle cx="65" cy="54" r="5" fill="#1d1d1d"/>'}
+    <path d="M42 68 q8 8 16 0" stroke="#1d3b00" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M84 30 l-9 14 h6 l-4 12 l11 -17 h-6 l4 -9z" fill="#ffc800" stroke="#e5a000" stroke-width="1"/></svg>`;
+  const mascotRow = (html, mood) => `<div class="say">${MASCOT(mood)}<div class="bubble">${html}</div></div>`;
+
+  function topbar() {
+    const s = streak(), x = xpToday(), g = goal();
+    $('#top').innerHTML = `
+      <a href="#/profil" class="chip fire ${xpToday() ? 'on' : ''}" aria-label="Streak">🔥 ${s}</a>
+      <a href="#/profil" class="goal" aria-label="Target harian"><span>⚡ ${x}/${g} XP</span><i style="width:${Math.min(100, x / g * 100)}%"></i></a>
+      <a href="#/kartu" class="chip due" aria-label="Kartu jatuh tempo">🃏 ${dueCount()}</a>`;
+  }
+  function tabs(active) {
+    $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === active));
+    const n = dueCount(); const b = $('#tabs [data-tab=kartu] .badge');
+    b.textContent = n > 99 ? '99+' : n; b.hidden = !n;
+  }
+
+  /* ================= KARTU (SRS) ================= */
+  const IV = [0, 1, 3, 7, 16, 35];
+  function allDecks() {
+    const done = Store.get('lessons', {});
+    const jur = LESSONS.filter(l => done[l.id]).map(l => ({ f: l.icon + ' ' + l.title, b: l.steps.find(s => s.t === 'tip').b, kind: 'jurus' }));
+    return (jur.length ? [{ id: 'jurusku', group: 'Jurusku', icon: '🔑', name: 'Jurus yang sudah kamu pelajari', cards: jur }] : []).concat(DECKS);
+  }
+  const keyOf = (d, c) => d.id + '|' + c.f;
+  function dueCount() {
+    const srs = Store.get('srs', {}), t = today(); let n = 0;
+    allDecks().forEach(d => d.cards.forEach(c => { const r = srs[keyOf(d, c)]; if (r && r.d <= t) n++; }));
+    return n;
+  }
+  function deckStat(d) {
+    const srs = Store.get('srs', {}), t = today(); let due = 0, mast = 0, seen = 0;
+    d.cards.forEach(c => { const r = srs[keyOf(d, c)]; if (r) { seen++; if (r.d <= t) due++; if (r.b >= 3) mast++; } });
+    return { due, mast, seen, total: d.cards.length };
+  }
+  function grade(k, g) {
+    const srs = Store.get('srs', {}), r = srs[k] || { b: 0, d: 0 }, t = today();
+    if (g === 0) { r.b = 0; r.d = t; } else if (g === 1) { r.d = t + 1; } else { r.b = Math.min(r.b + 1, 5); r.d = t + IV[r.b]; }
+    srs[k] = r; Store.set('srs', srs);
+  }
+  function buildSession(id) {
+    const decks = allDecks(), srs = Store.get('srs', {}), t = today();
+    const src = id === 'harian' ? decks : decks.filter(d => d.id === id);
+    const pool = src.flatMap(d => d.cards.map(c => ({ d, c, k: keyOf(d, c) })));
+    const due = [], fresh = [];
+    pool.forEach(x => { const r = srs[x.k]; if (!r) fresh.push(x); else if (r.d <= t) due.push(x); });
+    let q = shuffle(due).slice(0, 20);
+    if (q.length < 20) q = q.concat((id === 'harian' ? shuffle(fresh) : fresh).slice(0, Math.min(10, 20 - q.length)));
+    if (!q.length && id !== 'harian') q = shuffle(pool).slice(0, 15);
+    return shuffle(q);
+  }
+
+  /* ================= LAYAR: JALUR BELAJAR ================= */
+  function viewPath() {
+    focusMode(false); tabs('belajar');
+    const prog = Store.get('lessons', {});
+    const next = LESSONS.find(l => !prog[l.id]);
+    const due = dueCount();
+    const OFF = [0, 52, 78, 52, 0, -52, -78, -52];
+    let h = '';
+    if (due) h += `<a class="banner-due" href="#/kartu/harian"><span>🃏</span><div><b>${due} kartu menunggu diulang</b><small>5 menit sekarang = hafal di hari H</small></div><i>›</i></a>`;
+    UNITS.forEach(u => {
+      const ls = LESSONS.filter(l => l.unit === u.id);
+      const doneN = ls.filter(l => prog[l.id]).length;
+      h += `<section class="unit c-${u.color}"><div class="ubanner"><div><b>${u.title}</b><span>${u.sub}</span></div><small>${doneN}/${ls.length}</small></div><div class="nodes">`;
+      ls.forEach((l, i) => {
+        const p = prog[l.id], isNext = next && next.id === l.id;
+        const stars = p ? '★★★'.slice(0, p.s) + '☆☆☆'.slice(0, 3 - p.s) : '';
+        h += `<div class="node-wrap" style="--x:${OFF[i % OFF.length]}px">
+          ${isNext ? '<div class="start-tag">MULAI</div>' : ''}
+          <a href="#/lesson/${l.id}" class="node ${p ? 'done' : ''} ${p && p.s === 3 ? 'gold' : ''} ${isNext ? 'next' : ''}" aria-label="${esc(l.title)}"><span>${l.icon}</span></a>
+          <div class="node-label">${esc(l.title)}${stars ? `<em>${stars}</em>` : ''}</div></div>`;
+      });
+      h += '</div></section>';
+    });
+    h += `<div class="path-end">${MASCOT('happy')}<p>Semua jurus selesai? Ulangi node yang belum ★★★ dan rajin buka tab <b>Kartu</b>.</p></div>`;
+    view.innerHTML = `<div class="path">${h}</div>`;
+    const n = $('.node.next');
+    if (n && Store.get('lessons', null)) n.scrollIntoView({ block: 'center' });
+  }
+
+  /* ================= LAYAR: PELAJARAN ================= */
+  function viewLesson(id) {
+    const L = LESSONS.find(l => l.id === id);
+    if (!L) return go('#/');
+    focusMode(true);
+    const soal = L.soal;
+    const S = { i: 0, mistakes: 0, marks: [], struck: new Set(), whys: {}, shown: false, t0: Date.now() };
+    const words = soal ? [...soal.q.matchAll(/\S+/g)].map(m => ({ s: m.index, e: m.index + m[0].length })) : [];
+    let st;
+    view.innerHTML = `<div class="lesson">
+      <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar"><i></i></div><span class="l-icon">${L.icon}</span></div>
+      <div class="l-body" id="lb"></div><div class="l-foot" id="lf"></div></div>`;
+    $('.x', view).onclick = () => { if (S.i === 0 || confirm('Keluar dari pelajaran ini?')) go('#/'); };
+
+    const step = () => L.steps[S.i];
+    const isCustom = s => s.t === 'pick' && s.q;
+    function textOf(o) { return o === 'q' ? soal.q : soal.opts[o]; }
+    function resolve(list) {
+      const cnt = {}, out = [];
+      list.forEach(([o, txt, c]) => {
+        const k = o + '|' + txt, nth = cnt[k] = (cnt[k] || 0) + 1, t = textOf(o);
+        let pos = -1; for (let n = 0; n < nth; n++) { pos = t.indexOf(txt, pos + 1); if (pos < 0) break; }
+        if (pos < 0) { console.warn('tanda tidak ketemu', L.id, txt); return; }
+        out.push({ o, s: pos, e: pos + txt.length, c });
+      });
+      return out;
+    }
+    function rich(text, o, tap) {
+      const ms = S.marks.filter(m => m.o === o);
+      const ws = o === 'q' ? words : [...text.matchAll(/\S+/g)].map(m => ({ s: m.index, e: m.index + m[0].length }));
+      const cuts = new Set([0, text.length]);
+      ws.forEach(w => { cuts.add(w.s); cuts.add(w.e); });
+      ms.forEach(m => { cuts.add(m.s); cuts.add(m.e); });
+      const pts = [...cuts].sort((a, b) => a - b);
+      const segs = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        let m = null; ms.forEach(x => { if (x.s <= a && x.e >= b) m = x; });
+        const wi = tap ? ws.findIndex(w => w.s <= a && w.e >= b) : -1;
+        const last = segs[segs.length - 1];
+        // gabungkan potongan berurutan dengan tanda yang sama → satu stabilo utuh
+        if (last && last.m === m && wi < 0 && last.wi < 0) last.t += text.slice(a, b);
+        else segs.push({ t: text.slice(a, b), m, wi });
+      }
+      return segs.map(({ t, m, wi }) => {
+        const cls = ((m ? 'mk mk-' + m.c + (m.fresh ? ' fresh' : '') : '') + (wi >= 0 ? ' tw' : '')).trim();
+        return cls ? `<span class="${cls}"${wi >= 0 ? ` data-w="${wi}"` : ''}>${esc(t)}</span>` : esc(t);
+      }).join('');
+    }
+    function optBody(o, i) { return soal.optsHtml ? FIGS[o] : rich(o, i, false); }
+
+    function start() {
+      const s = step();
+      st = { done: false, wrong: 0, sel: null, checked: false, ok: false, note: '', targets: [], found: new Set(), bad: new Set() };
+      if (soal && !(s.t === 'say' || s.t === 'tip' || (isCustom(s) && !s.withSoal))) S.shown = true;
+      if (s.t === 'show') { resolve(s.marks).forEach(m => { m.fresh = true; S.marks.push(m); }); st.done = true; }
+      if (s.t === 'tap') st.targets = resolve(s.targets.map(t => ['q', t, s.c || 'kw']));
+      if (s.t === 'elim') st.bad = new Set(s.bad.filter(i => !S.struck.has(i)));
+      if (s.t === 'say' || s.t === 'tip') st.done = true;
+      paint();
+      $('#lb').scrollTop = 0; window.scrollTo(0, 0);
+    }
+
+    function paint() {
+      const s = step(), lb = $('#lb');
+      $('.pbar i', view).style.width = (S.i / L.steps.length * 100) + '%';
+      let h = '';
+      if (s.t === 'tip') {
+        h = `<div class="tipcard"><div class="tip-h">🔑 JURUS KILAT</div><div class="tip-b">${s.b}</div><div class="tip-f">Otomatis masuk dek kartu <b>Jurusku</b> setelah pelajaran selesai.</div></div>`;
+      } else {
+        let b = s.b || (isCustom(s) ? 'Pilih jawaban yang tepat.' : '');
+        if (s.t === 'tap') b += `<div class="count">${st.found.size}/${st.targets.length} ditemukan</div>`;
+        if (s.t === 'elim') b += `<div class="count">${s.bad.length - st.bad.size}/${s.bad.length} dicoret</div>`;
+        if (st.note) b += `<div class="note">${st.note}</div>`;
+        h = mascotRow(b);
+        if (soal && S.shown && !(isCustom(s) && !s.withSoal)) h += soalHTML(s);
+        if (isCustom(s)) h += `<div class="qcard"><div class="qq">${s.q}</div><div class="opts">${s.opts.map((o, i) => optBtn(i, o, st.sel === i, false)).join('')}</div></div>`;
+      }
+      lb.innerHTML = h;
+      S.marks.forEach(m => { m.fresh = false; });
+
+      // tombol bawah
+      const f = $('#lf');
+      if (st.checked) {
+        f.innerHTML = `<div class="sheet ${st.ok ? 'ok' : 'bad'}"><div class="sh-h">${st.ok ? '✅ Mantap!' : '❌ Kurang tepat'}</div>
+          ${st.ok ? '' : `<div class="sh-a">Jawaban: <b>${answerText(s)}</b></div>`}<div class="sh-b">${s.why || ''}</div>
+          <button class="btn big ${st.ok ? 'green' : 'red'}" id="cta">LANJUT</button></div>`;
+      } else {
+        const label = s.t === 'pick' ? 'PERIKSA' : 'LANJUT';
+        const dis = s.t === 'pick' ? st.sel === null : !st.done;
+        const hint = (s.t === 'tap' || s.t === 'elim') && !st.done && st.wrong >= 2 ? '<button class="btn ghost" id="hint">💡 Tunjukkan</button>' : '';
+        f.innerHTML = `<div class="foot-row">${hint}<button class="btn big green" id="cta" ${dis ? 'disabled' : ''}>${label}</button></div>`;
+      }
+      bind();
+    }
+    function answerText(s) {
+      if (isCustom(s)) return esc(s.opts[s.ans]);
+      return LET[s.ans] + (soal.optsHtml ? '' : '. ' + esc(soal.opts[s.ans]));
+    }
+    function optBtn(i, body, sel, struck, extra) {
+      const s = step();
+      let cls = 'opt';
+      if (struck) cls += ' struck';
+      if (sel) cls += ' sel';
+      if (st.checked && s.t === 'pick') { if (i === s.ans) cls += ' right'; else if (sel) cls += ' wrong'; }
+      return `<button class="${cls}" data-i="${i}"><span class="ol">${LET[i]}</span><span class="ot"><span class="otx">${body}</span>${extra || ''}</span></button>`;
+    }
+    function soalHTML(s) {
+      const tap = s.t === 'tap';
+      const live = s.t === 'elim' || (s.t === 'pick' && !isCustom(s));
+      const reveal = st.checked && soal.scores && s.t === 'pick' && !isCustom(s);
+      const fig = soal.qhtml ? FIGS[soal.qhtml] : '';
+      return `<div class="soal ${tap ? 'tapping' : ''} ${live ? 'live' : ''} ${reveal ? 'scored' : ''}">
+        <div class="qtext">${fig}${rich(soal.q, 'q', tap)}</div>
+        <div class="opts ${soal.optsHtml ? 'figs' : ''}">${soal.opts.map((o, i) => {
+          const extra = (S.struck.has(i) && S.whys[i] ? `<span class="why">✗ ${esc(S.whys[i])}</span>` : '') +
+            (reveal ? `<b class="score s${soal.scores[i]}">${soal.scores[i]}</b>` : '');
+          return optBtn(i, optBody(o, i), live && st.sel === i, S.struck.has(i), extra);
+        }).join('')}</div></div>`;
+    }
+    function bind() {
+      const s = step();
+      $$('.soal [data-w]', view).forEach(el => el.onclick = () => onTap(+el.dataset.w));
+      if (s.t === 'elim') $$('.soal .opt', view).forEach(el => el.onclick = () => onElim(+el.dataset.i));
+      if (s.t === 'pick') $$((isCustom(s) ? '.qcard' : '.soal') + ' .opt', view).forEach(el => el.onclick = () => onSel(+el.dataset.i));
+      $('#cta').onclick = onCta;
+      const hb = $('#hint'); if (hb) hb.onclick = onHint;
+    }
+    function onTap(w) {
+      if (st.done) return;
+      const W = words[w];
+      const ti = st.targets.findIndex((t, i) => !st.found.has(i) && t.s < W.e && t.e > W.s);
+      if (ti >= 0) {
+        st.found.add(ti); const m = Object.assign({}, st.targets[ti], { fresh: true }); S.marks.push(m);
+        if (st.found.size === st.targets.length) { st.done = true; st.note = '✓ Semua ketemu!'; sfx('ok'); } else { st.note = ''; sfx('tick'); }
+        paint();
+      } else if (!st.targets.some((t, i) => st.found.has(i) && t.s < W.e && t.e > W.s)) {
+        st.wrong++; st.note = 'Bukan itu — cari kata yang benar-benar inti.'; sfx('bad'); paint();
+        $$(`[data-w="${w}"]`, view).forEach(el => el.classList.add('miss'));
+      }
+    }
+    function onElim(i) {
+      if (S.struck.has(i) || st.done) return;
+      const s = step();
+      if (st.bad.has(i)) {
+        S.struck.add(i); S.whys[i] = (s.why && s.why[i]) || ''; st.bad.delete(i); st.note = '';
+        if (!st.bad.size) { st.done = true; st.note = '✓ Bersih! Sisa opsi makin sedikit.'; sfx('ok'); } else sfx('tick');
+        paint();
+      } else {
+        if (!st.wrong) S.mistakes++;
+        st.wrong++; st.note = 'Opsi <b>' + LET[i] + '</b> masih kuat — jangan dicoret.'; sfx('bad'); paint();
+        const el = $(`.soal .opt[data-i="${i}"]`, view); if (el) el.classList.add('shake');
+      }
+    }
+    function onSel(i) {
+      if (st.checked || S.struck.has(i) && !isCustom(step())) return;
+      st.sel = i; sfx('tick'); paint();
+    }
+    function onHint() {
+      const s = step();
+      if (s.t === 'tap') st.targets.forEach((t, i) => { if (!st.found.has(i)) { st.found.add(i); S.marks.push(Object.assign({}, t, { fresh: true })); } });
+      if (s.t === 'elim') st.bad.forEach(i => { S.struck.add(i); S.whys[i] = (s.why && s.why[i]) || ''; });
+      st.bad.clear(); st.done = true; st.note = 'Perhatikan polanya, lalu lanjut.'; paint();
+    }
+    function onCta() {
+      const s = step();
+      if (s.t === 'pick' && !st.checked) {
+        if (st.sel === null) return;
+        st.checked = true; st.ok = st.sel === s.ans;
+        if (!st.ok) S.mistakes++;
+        sfx(st.ok ? 'ok' : 'bad'); paint(); return;
+      }
+      if (!st.done && !st.checked) return;
+      S.i++;
+      if (S.i >= L.steps.length) finish(); else start();
+    }
+    setKeys(e => {
+      if (e.key === 'Enter') { const c = $('#cta'); if (c && !c.disabled) { e.preventDefault(); c.click(); } }
+      const n = '12345'.indexOf(e.key);
+      if (n >= 0) { const s = step(); if (s.t === 'pick') onSel(n); else if (s.t === 'elim') onElim(n); }
+    });
+
+    function finish() {
+      const stars = S.mistakes === 0 ? 3 : S.mistakes <= 2 ? 2 : 1;
+      const xp = 10 + (stars === 3 ? 5 : 0);
+      const prog = Store.get('lessons', {}), first = !prog[L.id];
+      prog[L.id] = { s: Math.max(prog[L.id] ? prog[L.id].s : 0, stars), n: (prog[L.id] ? prog[L.id].n : 0) + 1 };
+      Store.set('lessons', prog);
+      addXP(xp); sfx('win');
+      const secs = Math.round((Date.now() - S.t0) / 1000);
+      view.innerHTML = `<div class="finish">
+        <div class="confetti">${'🎉✨⚡⭐🎊'.repeat(3).split('').map((c, i) => `<i style="--d:${i * 0.07}s;--x:${(i * 37) % 100}%">${c}</i>`).join('')}</div>
+        ${MASCOT('happy')}
+        <h1>${stars === 3 ? 'Sempurna!' : 'Jurus dikuasai!'}</h1>
+        <div class="stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? 'on' : ''}" style="--d:${i * 0.15}s">★</span>`).join('')}</div>
+        <div class="tiles">
+          <div class="tile y"><small>XP</small><b>+${xp}</b></div>
+          <div class="tile g"><small>SALAH</small><b>${S.mistakes}</b></div>
+          <div class="tile b"><small>WAKTU</small><b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</b></div>
+        </div>
+        ${first ? '<p class="muted">🔑 Jurus ini sudah masuk dek <b>Jurusku</b> di tab Kartu.</p>' : ''}
+        <div class="finish-btns"><button class="btn big green" id="fNext">LANJUT</button><button class="btn ghost" id="fAgain">ULANGI</button></div></div>`;
+      $('#fNext').onclick = () => go('#/');
+      $('#fAgain').onclick = () => { cleanups.forEach(f => f()); cleanups = []; viewLesson(L.id); };
+    }
+    start();
+  }
+
+  /* ================= LAYAR: DEK KARTU ================= */
+  function viewDecks() {
+    focusMode(false); tabs('kartu');
+    const decks = allDecks(), due = dueCount();
+    const groups = [...new Set(decks.map(d => d.group))];
+    let h = `<h2 class="h">Kartu Hafalan</h2>
+      <a class="btn big green block" href="#/kartu/harian">${due ? `ULANGI ${due} KARTU HARI INI` : 'MULAI KARTU HARI INI'}</a>
+      <p class="muted center small">Ketuk kartu untuk membalik → nilai dirimu jujur. Kartu yang lupa muncul lagi besok, yang hafal muncul makin jarang.</p>`;
+    groups.forEach(g => {
+      h += `<h3 class="gh">${esc(g)}</h3><div class="decks">`;
+      decks.filter(d => d.group === g).forEach(d => {
+        const s = deckStat(d);
+        h += `<a class="deck" href="#/kartu/${d.id}"><span class="di">${d.icon}</span><div class="dm"><b>${esc(d.name)}</b>
+          <small>${s.mast}/${s.total} hafal${s.due ? ` · <em>${s.due} jatuh tempo</em>` : ''}</small>
+          <div class="mini"><i style="width:${s.mast / s.total * 100}%"></i><i class="seen" style="width:${(s.seen - s.mast) / s.total * 100}%"></i></div></div><span class="chev">›</span></a>`;
+      });
+      h += '</div>';
+    });
+    view.innerHTML = `<div class="page">${h}</div>`;
+  }
+
+  function viewReview(id) {
+    const decks = allDecks();
+    const deck = id === 'harian' ? { name: 'Kartu hari ini' } : decks.find(d => d.id === id);
+    if (!deck) return go('#/kartu');
+    focusMode(true);
+    const q = buildSession(id);
+    if (!q.length) {
+      view.innerHTML = `<div class="finish">${MASCOT('happy')}<h1>Semua beres!</h1><p class="muted">Tidak ada kartu jatuh tempo. Coba buka dek tertentu atau main game di tab Main.</p><div class="finish-btns"><a class="btn big green" href="#/kartu">KEMBALI</a></div></div>`;
+      return;
+    }
+    let i = 0, flipped = false, done = 0, ok = 0;
+    const total = q.length;
+    view.innerHTML = `<div class="review">
+      <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar"><i></i></div><span class="l-icon">${esc(String(total))}</span></div>
+      <div class="r-body"><div class="fc" id="fc" tabindex="0"><div class="fc-in"><div class="fc-front"></div><div class="fc-back"></div></div></div></div>
+      <div class="l-foot" id="rf"></div></div>`;
+    $('.x', view).onclick = () => go('#/kartu');
+    const PROMPT = { TKP: 'Skor 5 atau hindari?', 'TWK nilai': 'Jawaban kuat atau jebakan?', Jurusku: 'Apa jurusnya?' };
+    function show() {
+      const it = q[i]; flipped = false;
+      $('.pbar i', view).style.width = (done / (done + q.length - i) * 100) + '%';
+      $('.l-icon', view).textContent = (q.length - i);
+      const fc = $('#fc'); fc.classList.remove('flip'); fc.className = 'fc ' + (it.c.kind || '');
+      $('.fc-front', fc).innerHTML = `<small>${it.d.icon} ${esc(it.d.name)}</small><div class="fc-t">${esc(it.c.f)}</div>${PROMPT[it.d.group] ? `<div class="fc-p">${PROMPT[it.d.group]}</div>` : ''}<span class="fc-hint">ketuk untuk membalik</span>`;
+      $('.fc-back', fc).innerHTML = `<small>${esc(it.c.f)}</small><div class="fc-a">${it.c.b}</div>`;
+      $('#rf').innerHTML = `<div class="foot-row"><button class="btn big blue" id="flip">LIHAT JAWABAN</button></div>`;
+      $('#flip').onclick = flip;
+    }
+    function flip() {
+      if (flipped) return; flipped = true; sfx('flip');
+      $('#fc').classList.add('flip');
+      $('#rf').innerHTML = `<div class="grade"><button class="btn red" data-g="0">Lupa<small>ulang lagi</small></button><button class="btn orange" data-g="1">Ragu<small>besok</small></button><button class="btn green" data-g="2">Hafal<small>nanti</small></button></div>`;
+      $$('#rf [data-g]').forEach(b => b.onclick = () => rate(+b.dataset.g));
+    }
+    function rate(g) {
+      const it = q[i]; grade(it.k, g); done++;
+      if (g === 0) { sfx('bad'); it.rep = (it.rep || 0) + 1; if (it.rep <= 2) q.splice(Math.min(i + 4, q.length), 0, it); }
+      else { ok++; sfx(g === 2 ? 'ok' : 'tick'); }
+      i++;
+      if (i >= q.length) end(); else show();
+    }
+    function end() {
+      const xp = Math.min(20, ok);
+      if (xp) addXP(xp);
+      sfx('win');
+      view.innerHTML = `<div class="finish">${MASCOT('happy')}<h1>Sesi kartu selesai!</h1>
+        <div class="tiles"><div class="tile y"><small>XP</small><b>+${xp}</b></div><div class="tile g"><small>KARTU</small><b>${total}</b></div><div class="tile b"><small>JATUH TEMPO</small><b>${dueCount()}</b></div></div>
+        <p class="muted">Kartu “Lupa” akan muncul lagi hari ini, “Ragu” besok, “Hafal” makin jarang.</p>
+        <div class="finish-btns"><a class="btn big green" href="#/kartu">LANJUT</a><button class="btn ghost" id="more">SESI LAGI</button></div></div>`;
+      $('#more').onclick = () => { cleanups.forEach(f => f()); cleanups = []; viewReview(id); };
+    }
+    $('#fc').onclick = flip;
+    setKeys(e => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!flipped) flip(); }
+      if (flipped && '123'.includes(e.key)) rate(+e.key - 1);
+    });
+    show();
+  }
+
+  /* ================= LAYAR: KAMUS ================= */
+  let kamusTab = 'tkp';
+  function viewKamus() {
+    focusMode(false); tabs('kamus');
+    view.innerHTML = `<div class="page"><h2 class="h">Kamus Keyword</h2>
+      <div class="seg" id="kseg"><button data-k="tkp">TKP</button><button data-k="twk">TWK</button></div>
+      <input class="search" id="ks" type="search" placeholder="Cari kata… (mis. menunggu, lapor)" autocomplete="off">
+      <div class="legend"><span class="kchip good">skor 5 / kuat</span><span class="kchip bad">hindari / jebakan</span></div>
+      <div id="klist"></div></div>`;
+    function draw() {
+      $$('#kseg button').forEach(b => b.classList.toggle('on', b.dataset.k === kamusTab));
+      const term = $('#ks').value.trim().toLowerCase();
+      const hit = w => !term || w.toLowerCase().includes(term);
+      $('#klist').innerHTML = KEYWORDS[kamusTab].map(a => {
+        const g = a.good.filter(hit), b = a.bad.filter(hit);
+        if (term && !g.length && !b.length) return '';
+        return `<div class="kcard"><div class="kh"><span>${a.icon}</span><b>${esc(a.name)}</b></div><p class="kn">${esc(a.note)}</p>
+          <div class="kcols"><div>${g.map(w => `<span class="kchip good">${esc(w)}</span>`).join('')}</div><div>${b.map(w => `<span class="kchip bad">${esc(w)}</span>`).join('')}</div></div></div>`;
+      }).join('') || '<p class="muted center">Tidak ada yang cocok.</p>';
+    }
+    $$('#kseg button').forEach(b => b.onclick = () => { kamusTab = b.dataset.k; draw(); });
+    $('#ks').oninput = draw;
+    draw();
+  }
+
+  /* ================= LAYAR: GAME ================= */
+  function viewGames() {
+    focusMode(false); tabs('main');
+    const b = Store.get('best', {});
+    const hb = Object.keys(GEN).map(k => b['h_' + k] || 0);
+    view.innerHTML = `<div class="page"><h2 class="h">Main Kilat</h2>
+      <a class="game c-green" href="#/main/kata"><span class="gi">⚖️</span><div><b>Skor 5 atau Hindari?</b><small>60 detik, tebak keyword TKP/TWK. Combo = poin berlipat.</small><em>Rekor: ${b.kata || 0}</em></div></a>
+      <a class="game c-blue" href="#/main/hitung"><span class="gi">🧮</span><div><b>Hitung Kilat</b><small>× 11, kuadrat, persen, pecahan, deret — pakai keypad besar.</small><em>Rekor terbaik: ${Math.max(0, ...hb)}</em></div></a>
+      <p class="muted center small">Main 2–3 ronde tiap hari. Targetnya refleks: lihat keyword → langsung tahu skornya.</p></div>`;
+  }
+
+  function countdown(el, then) {
+    let n = 3; el.innerHTML = `<div class="cd">${n}</div>`;
+    const t = setInterval(() => { n--; if (n <= 0) { clearInterval(t); then(); } else { el.innerHTML = `<div class="cd">${n}</div>`; sfx('tick'); } }, 600);
+    onCleanup(() => clearInterval(t)); sfx('tick');
+  }
+
+  function gameKata() {
+    focusMode(true);
+    const pool = [];
+    ['tkp', 'twk'].forEach(s => KEYWORDS[s].forEach(a => {
+      a.good.forEach(w => pool.push({ w, g: true, a: a.name, s }));
+      a.bad.forEach(w => pool.push({ w, g: false, a: a.name, s }));
+    }));
+    let q = shuffle(pool), i = 0, score = 0, combo = 0, right = 0, tries = 0, end = 0, running = false;
+    const wrong = [];
+    view.innerHTML = `<div class="game-play">
+      <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar time"><i></i></div><span class="l-icon" id="gs">0</span></div>
+      <div class="g-body" id="gb"></div><div class="l-foot" id="gf"></div></div>`;
+    $('.x', view).onclick = () => go('#/main');
+    const gb = $('#gb');
+    gb.innerHTML = `${mascotRow('Keyword muncul → putuskan: <b>skor 5</b> atau <b>hindari</b>? Benar beruntun = combo ×2, ×3…')}`;
+    $('#gf').innerHTML = '<div class="foot-row"><button class="btn big green" id="go">MULAI</button></div>';
+    $('#go').onclick = () => { $('#gf').innerHTML = ''; countdown(gb, begin); };
+    function begin() {
+      running = true; end = Date.now() + 60000;
+      $('#gf').innerHTML = `<div class="ab"><button class="btn big red" data-a="0">❌ HINDARI</button><button class="btn big green" data-a="1">✅ SKOR 5</button></div>`;
+      $$('#gf [data-a]').forEach(b => b.onclick = () => answer(b.dataset.a === '1'));
+      every(100, () => {
+        const left = Math.max(0, end - Date.now());
+        $('.pbar i', view).style.width = (left / 600) + '%';
+        if (!left && running) finish();
+      });
+      show();
+    }
+    function show() {
+      if (i >= q.length) { q = shuffle(pool); i = 0; }
+      const it = q[i];
+      gb.innerHTML = `<div class="kword"><small>${it.s.toUpperCase()} · ${esc(it.a)}</small><div class="kw-t">${esc(it.w)}</div>${combo >= 3 ? `<div class="combo">🔥 Combo ×${1 + Math.floor(combo / 3)}</div>` : ''}</div><div class="kfb" id="kfb"></div>`;
+    }
+    function answer(g) {
+      if (!running) return;
+      const it = q[i]; tries++;
+      const fb = () => $('#kfb');
+      if (it.g === g) { combo++; right++; score += 10 * (1 + Math.floor(combo / 3)); sfx('ok'); i++; show(); fb().innerHTML = '<span class="okf">✓</span>'; }
+      else {
+        combo = 0; sfx('bad'); wrong.push(it); i++; show();
+        fb().innerHTML = `<span class="badf">✗ “${esc(it.w)}” = ${it.g ? (it.s === 'tkp' ? 'SKOR 5' : 'KUAT') : 'HINDARI'}</span>`;
+      }
+      $('#gs').textContent = score;
+    }
+    setKeys(e => { if (e.key === 'ArrowLeft') answer(false); if (e.key === 'ArrowRight') answer(true); });
+    function finish() {
+      running = false;
+      const best = Store.get('best', {}), rec = score > (best.kata || 0);
+      if (rec) { best.kata = score; Store.set('best', best); }
+      const xp = Math.min(15, Math.round(right / 3)); if (xp) addXP(xp);
+      sfx('win');
+      view.innerHTML = `<div class="finish">${MASCOT('happy')}<h1>${rec ? '🏆 Rekor baru!' : 'Waktu habis!'}</h1>
+        <div class="tiles"><div class="tile y"><small>SKOR</small><b>${score}</b></div><div class="tile g"><small>BENAR</small><b>${right}/${tries}</b></div><div class="tile b"><small>XP</small><b>+${xp}</b></div></div>
+        ${wrong.length ? `<div class="wrongs"><b>Perlu diingat:</b>${wrong.map(w => `<span class="kchip ${w.g ? 'good' : 'bad'}">${esc(w.w)}</span>`).join('')}</div>` : '<p class="muted">Tanpa salah. Refleksmu sudah tajam!</p>'}
+        <div class="finish-btns"><button class="btn big green" id="again">MAIN LAGI</button><a class="btn ghost" href="#/main">SELESAI</a></div></div>`;
+      $('#again').onclick = () => { cleanups.forEach(f => f()); cleanups = []; gameKata(); };
+    }
+  }
+
+  let hitType = 'campur';
+  function gameHitung() {
+    focusMode(true);
+    view.innerHTML = `<div class="game-play">
+      <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar time"><i></i></div><span class="l-icon" id="gs">0</span></div>
+      <div class="g-body" id="gb"></div><div class="l-foot" id="gf"></div></div>`;
+    $('.x', view).onclick = () => go('#/main');
+    const gb = $('#gb'), best = Store.get('best', {});
+    function setup() {
+      gb.innerHTML = mascotRow('Pilih jenis soal. Jawaban <b>otomatis diterima</b> begitu angkanya benar — langsung lanjut.') +
+        `<div class="chips">${Object.keys(GEN).map(k => `<button class="chipbtn ${k === hitType ? 'on' : ''}" data-k="${k}">${GEN[k].label}<small>${best['h_' + k] ? '🏆 ' + best['h_' + k] : ''}</small></button>`).join('')}</div>`;
+      $$('.chipbtn', gb).forEach(b => b.onclick = () => { hitType = b.dataset.k; setup(); });
+      $('#gf').innerHTML = '<div class="foot-row"><button class="btn big blue" id="go">MULAI 60 DETIK</button></div>';
+      $('#go').onclick = () => { $('#gf').innerHTML = ''; countdown(gb, begin); };
+    }
+    let cur, inp = '', score = 0, tries = 0, end = 0, running = false;
+    const log = [];
+    function begin() {
+      running = true; end = Date.now() + 60000;
+      $('#gf').innerHTML = `<div class="pad">${['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', ',', '0', 'LEWATI', 'OK'].map(k => `<button class="key ${k === 'OK' ? 'ok' : ''} ${k === 'LEWATI' ? 'skip' : ''} ${k === '0' ? 'zero' : ''}" data-k="${k}">${k}</button>`).join('')}</div>`;
+      $$('#gf .key').forEach(b => b.onclick = () => press(b.dataset.k));
+      every(100, () => {
+        const left = Math.max(0, end - Date.now());
+        $('.pbar i', view).style.width = (left / 600) + '%';
+        if (!left && running) finish();
+      });
+      next();
+    }
+    function next() { cur = GEN[hitType].make(); inp = ''; draw(''); }
+    function draw(fb) {
+      gb.innerHTML = `<div class="hq"><div class="hq-q">${esc(cur.q)}</div><div class="hq-a">${esc(inp) || '<span class="ph">?</span>'}</div><div class="kfb">${fb}</div></div>`;
+    }
+    const val = () => Number(inp.replace('−', '-').replace(',', '.'));
+    const near = () => inp !== '' && inp !== '−' && Math.abs(val() - cur.a) <= (cur.tol || 1e-9);
+    function press(k) {
+      if (!running) return;
+      if (k === '⌫') inp = inp.slice(0, -1);
+      else if (k === '−') inp = inp.startsWith('−') ? inp.slice(1) : '−' + inp;
+      else if (k === ',') { if (!inp.includes(',')) inp += ','; }
+      else if (k === 'OK') return submit(false);
+      else if (k === 'LEWATI') return submit(true);
+      else if (inp.length < 9) inp += k;
+      if (near()) { score++; tries++; sfx('ok'); $('#gs').textContent = score; next(); draw('<span class="okf">✓</span>'); return; }
+      draw('');
+    }
+    function submit(skip) {
+      if (!skip && inp === '') return;
+      tries++; sfx('bad');
+      const ans = String(cur.a).replace('.', ',');
+      log.push(`${cur.q} = <b>${ans}</b> <small>(${esc(cur.hint || '')})</small>`);
+      const q0 = cur.q, h0 = cur.hint; next();
+      draw(`<span class="badf">✗ ${esc(q0)} = ${ans}</span>${h0 ? `<div class="hint0">💡 ${esc(h0)}</div>` : ''}`);
+    }
+    setKeys(e => {
+      if (!running) return;
+      if (/^[0-9]$/.test(e.key)) press(e.key);
+      else if (e.key === 'Backspace') press('⌫');
+      else if (e.key === ',' || e.key === '.') press(',');
+      else if (e.key === '-') press('−');
+      else if (e.key === 'Enter') press('OK');
+    });
+    function finish() {
+      running = false;
+      const k = 'h_' + hitType, b = Store.get('best', {}), rec = score > (b[k] || 0);
+      if (rec) { b[k] = score; Store.set('best', b); }
+      const xp = Math.min(15, score); if (xp) addXP(xp);
+      sfx('win');
+      view.innerHTML = `<div class="finish">${MASCOT('happy')}<h1>${rec ? '🏆 Rekor baru!' : 'Waktu habis!'}</h1>
+        <div class="tiles"><div class="tile y"><small>BENAR</small><b>${score}</b></div><div class="tile g"><small>AKURASI</small><b>${tries ? Math.round(score / tries * 100) : 0}%</b></div><div class="tile b"><small>XP</small><b>+${xp}</b></div></div>
+        ${log.length ? `<div class="wrongs list"><b>Yang meleset + triknya:</b>${log.slice(-8).map(l => `<div>${l}</div>`).join('')}</div>` : ''}
+        <div class="finish-btns"><button class="btn big blue" id="again">MAIN LAGI</button><a class="btn ghost" href="#/main">SELESAI</a></div></div>`;
+      $('#again').onclick = () => { cleanups.forEach(f => f()); cleanups = []; gameHitung(); };
+    }
+    setup();
+  }
+
+  /* ================= LAYAR: PROFIL ================= */
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+  function viewProfil() {
+    focusMode(false); tabs('profil');
+    const prog = Store.get('lessons', {}), srs = Store.get('srs', {});
+    const mast = Object.values(srs).filter(r => r.b >= 3).length;
+    const log = xpLog(), t = today();
+    const days = [6, 5, 4, 3, 2, 1, 0].map(k => ({ d: t - k, v: log[t - k] || 0 }));
+    const mx = Math.max(goal(), ...days.map(x => x.v));
+    const DN = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    const theme = Store.get('theme', 'auto');
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
+    view.innerHTML = `<div class="page">
+      <div class="prof-h">${MASCOT('happy')}<div><h2>Pejuang SKD</h2><small>Target: lolos passing grade dengan skor setinggi mungkin</small></div></div>
+      <div class="stats">
+        <div class="stat"><span>🔥</span><b>${streak()}</b><small>Streak hari</small></div>
+        <div class="stat"><span>🏆</span><b>${Store.get('bestStreak', 0)}</b><small>Streak terbaik</small></div>
+        <div class="stat"><span>⚡</span><b>${xpTotal()}</b><small>Total XP</small></div>
+        <div class="stat"><span>📘</span><b>${Object.keys(prog).length}/${LESSONS.length}</b><small>Jurus selesai</small></div>
+        <div class="stat"><span>⭐</span><b>${Object.values(prog).filter(p => p.s === 3).length}</b><small>Jurus ★★★</small></div>
+        <div class="stat"><span>🃏</span><b>${mast}</b><small>Kartu hafal</small></div>
+      </div>
+      <h3 class="gh">XP 7 hari terakhir</h3>
+      <div class="bars">${days.map(x => `<div class="barcol"><div class="bar ${x.v >= goal() ? 'met' : ''}" style="height:${Math.max(4, x.v / mx * 100)}%"><span>${x.v || ''}</span></div><small>${DN[new Date(x.d * 86400000).getUTCDay()]}</small></div>`).join('')}<div class="goal-line" style="bottom:${goal() / mx * 100}%"></div></div>
+      <h3 class="gh">Pengaturan</h3>
+      <div class="set"><label>Target harian</label><div class="seg sm" id="sGoal">${[10, 20, 30, 50].map(v => `<button data-v="${v}" class="${goal() === v ? 'on' : ''}">${v}</button>`).join('')}</div></div>
+      <div class="set"><label>Suara efek</label><div class="seg sm" id="sSound"><button data-v="1" class="${Store.get('sound', true) ? 'on' : ''}">Nyala</button><button data-v="0" class="${Store.get('sound', true) ? '' : 'on'}">Mati</button></div></div>
+      <div class="set"><label>Tema</label><div class="seg sm" id="sTheme">${[['auto', 'Otomatis'], ['light', 'Terang'], ['dark', 'Gelap']].map(([v, l]) => `<button data-v="${v}" class="${theme === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      <h3 class="gh">Pasang di HP</h3>
+      <div class="card-note">${installEvt ? '<button class="btn big green block" id="inst">PASANG APLIKASI</button>' : ios
+        ? 'iPhone: buka di <b>Safari</b> → tombol <b>Bagikan</b> → <b>Tambah ke Layar Utama</b>.'
+        : 'Android (Chrome): menu <b>⋮</b> → <b>Instal aplikasi</b> / <b>Tambahkan ke layar utama</b>. Setelah terpasang, bisa dibuka tanpa internet.'}</div>
+      <h3 class="gh">Data progres</h3>
+      <p class="muted small">Progres tersimpan di HP ini. Ekspor untuk pindah ke perangkat lain.</p>
+      <div class="row3"><button class="btn ghost" id="exp">Ekspor</button><label class="btn ghost">Impor<input type="file" id="imp" accept="application/json" hidden></label><button class="btn ghost danger" id="rst">Reset</button></div>
+      <p class="muted small center foot-note">Kilat SKD · alat belajar pribadi, bukan produk resmi BKN atau bimbel mana pun.</p></div>`;
+    $$('#sGoal button').forEach(b => b.onclick = () => { Store.set('goal', +b.dataset.v); topbar(); viewProfil(); });
+    $$('#sSound button').forEach(b => b.onclick = () => { Store.set('sound', b.dataset.v === '1'); sfx('ok'); viewProfil(); });
+    $$('#sTheme button').forEach(b => b.onclick = () => { Store.set('theme', b.dataset.v); applyTheme(); viewProfil(); });
+    const ib = $('#inst'); if (ib) ib.onclick = async () => { installEvt.prompt(); await installEvt.userChoice; installEvt = null; viewProfil(); };
+    $('#exp').onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(Store.dump())], { type: 'application/json' }));
+      a.download = `kilat-skd-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    };
+    $('#imp').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      f.text().then(t => { try { Store.load(JSON.parse(t)); toast('✓ Data berhasil diimpor'); applyTheme(); topbar(); viewProfil(); } catch (err) { toast('✗ File tidak valid'); } });
+    };
+    $('#rst').onclick = () => { if (confirm('Hapus SEMUA progres (XP, streak, kartu)?')) { Store.wipe(); topbar(); viewProfil(); } };
+  }
+
+  function applyTheme() {
+    const t = Store.get('theme', 'auto');
+    const dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const m = $('meta[name=theme-color]'); if (m) m.content = dark ? '#131f24' : '#ffffff';
+  }
+
+  /* ================= ROUTER ================= */
+  const routes = [
+    [/^#?\/?$/, viewPath], [/^#\/lesson\/([\w-]+)$/, viewLesson],
+    [/^#\/kartu$/, viewDecks], [/^#\/kartu\/([\w-]+)$/, viewReview],
+    [/^#\/main$/, viewGames], [/^#\/main\/kata$/, gameKata], [/^#\/main\/hitung$/, gameHitung],
+    [/^#\/kamus$/, viewKamus], [/^#\/profil$/, viewProfil]
+  ];
+  function route() {
+    cleanups.forEach(f => f()); cleanups = [];
+    const h = location.hash || '#/';
+    for (const [re, fn] of routes) { const m = h.match(re); if (m) { window.scrollTo(0, 0); fn(...m.slice(1)); topbar(); return; } }
+    go('#/');
+  }
+  window.addEventListener('hashchange', route);
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+  applyTheme(); route();
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
