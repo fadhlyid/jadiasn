@@ -308,6 +308,343 @@
       'Menggunakan bahasa gaul agar suasana tidak kaku'], 'UU 24/2009: bahasa Indonesia wajib dalam komunikasi resmi lingkungan kerja pemerintah.']
   ];
 
+  /* ---------- tambahan bank soal ---------- */
+  TKP.push(
+    ['pelayanan', 'Seorang warga lansia kesulitan menggunakan mesin antrean digital di kantor Anda. Pengunjung di belakangnya mulai mengeluh. Sikap Anda…', [
+      'Membantunya mengambil nomor antrean sambil menjelaskan caranya dengan sabar',
+      'Mengambilkan nomor antrean untuknya',
+      'Meminta petugas keamanan untuk membantunya',
+      'Menyarankannya meminta bantuan pengunjung lain yang lebih paham teknologi agar antrean tetap lancar',
+      'Membiarkannya karena itu bukan tugas Anda'], 'Bantu langsung + edukasi. Mengoper ke orang lain menurunkan skor.'],
+    ['pelayanan', 'Seorang warga meminta berkasnya didahulukan karena ia mengaku kenal dekat dengan kepala kantor. Sikap Anda…', [
+      'Menjelaskan dengan sopan bahwa semua berkas diproses sesuai urutan, lalu memprosesnya seperti biasa',
+      'Memproses berkasnya sesuai urutan antrean',
+      'Memintanya menunggu tanpa memberi penjelasan',
+      'Menanyakan kepada kepala kantor apakah berkasnya perlu didahulukan dari berkas warga lain yang sudah mengantre',
+      'Mendahulukan berkasnya agar tidak bermasalah dengan kepala kantor'], 'Pelayanan adil tanpa diskriminasi + dikomunikasikan dengan santun.'],
+    ['profesional', 'Anda mendapat tugas di luar bidang keahlian Anda, sementara tenggatnya cukup dekat. Sikap Anda…', [
+      'Menerima tugas, mempelajari hal yang diperlukan, dan berkonsultasi dengan rekan yang ahli',
+      'Menerima tugas dan mengerjakannya sebaik mungkin',
+      'Menerima tugas sambil meminta tambahan waktu kepada atasan agar hasilnya tidak terburu-buru',
+      'Meminta atasan mencarikan orang lain yang lebih sesuai dengan bidangnya agar hasilnya maksimal',
+      'Menolak karena bukan bidang Anda'], 'Terima + belajar + kolaborasi > sekadar menerima > menawar > menolak.'],
+    ['profesional', 'Atasan Anda sedang cuti, lalu ada keputusan mendesak yang masih berada dalam kewenangan Anda. Sikap Anda…', [
+      'Memutuskan sesuai kewenangan dan aturan, lalu melaporkannya kepada atasan',
+      'Mengambil keputusan sesuai kewenangan Anda',
+      'Menghubungi atasan dan menunggu jawabannya sebelum memutuskan apa pun',
+      'Menyerahkan keputusan kepada rekan yang lebih senior',
+      'Menunda keputusan sampai atasan kembali'], 'Aktif sekarang sesuai kewenangan + tetap melapor.'],
+    ['kendali', 'Rekan kerja sering melimpahkan pekerjaannya kepada Anda dengan alasan sibuk, padahal pekerjaan Anda sendiri banyak. Sikap Anda…', [
+      'Membicarakannya baik-baik dan menyepakati pembagian kerja yang jelas',
+      'Menolak dengan sopan sambil menjelaskan beban kerja Anda yang juga sedang menumpuk',
+      'Mengerjakannya setelah pekerjaan Anda sendiri selesai',
+      'Mengeluhkan sikapnya kepada rekan-rekan lain di kantor',
+      'Menerima semuanya walaupun pekerjaan Anda sendiri jadi terbengkalai dan terlambat'], 'Selesaikan lewat komunikasi langsung, bukan mengeluh atau mengorbankan tugas sendiri.'],
+    ['kendali', 'Anda gagal mendapat promosi jabatan, sementara rekan yang lebih junior justru terpilih. Sikap Anda…', [
+      'Menerima keputusan itu, mengevaluasi diri, dan terus meningkatkan kinerja',
+      'Menerima keputusan itu dan tetap bekerja seperti biasa',
+      'Menerima keputusan itu meskipun merasa kurang adil',
+      'Mengurangi semangat kerja karena merasa usaha Anda tidak dihargai oleh atasan',
+      'Menyebarkan dugaan bahwa promosi itu tidak objektif'], 'Kendali diri: terima + introspeksi + tetap berprestasi.'],
+    ['tim', 'Tim Anda harus menyelesaikan laporan besar dalam waktu singkat, tetapi pembagian tugas belum jelas. Sikap Anda…', [
+      'Mengusulkan pembagian tugas sesuai keahlian dan menyepakati jadwal bersama',
+      'Langsung mengerjakan bagian yang paling Anda kuasai',
+      'Menunggu ketua tim membagikan tugas kepada setiap anggota agar tidak terjadi tumpang tindih',
+      'Mengerjakan seluruh laporan sendiri agar cepat selesai',
+      'Mengerjakan bagian yang mudah saja dan menyerahkan sisanya kepada anggota lain'], 'Inisiatif mengatur kerja sama > bergerak sendiri > menunggu.'],
+    ['tim', 'Ide yang Anda usulkan ditolak dalam rapat tim, dan tim memilih ide rekan lain. Sikap Anda…', [
+      'Mendukung ide yang dipilih dan ikut melaksanakannya dengan sungguh-sungguh',
+      'Menerima keputusan tim',
+      'Menerima keputusan tim sambil tetap meyakini ide Anda lebih baik untuk dijalankan',
+      'Melaksanakan bagian Anda seadanya karena ide Anda tidak dipakai',
+      'Meminta keputusan ditinjau ulang sampai ide Anda dipilih'], 'Keputusan tim didukung penuh, bukan sekadar diterima.'],
+    ['jejaring', 'Unit Anda akan mengadakan pameran layanan publik, tetapi belum ada pihak luar yang diajak bekerja sama. Sikap Anda…', [
+      'Menghubungi instansi, komunitas, dan pelaku usaha setempat untuk berpartisipasi',
+      'Mengajak unit lain di kantor Anda untuk ikut terlibat dalam kepanitiaan pameran',
+      'Mengandalkan kontak yang sudah biasa bekerja sama dengan unit Anda selama beberapa tahun terakhir',
+      'Menjalankan pameran hanya dengan sumber daya unit sendiri',
+      'Mengusulkan agar pameran dibatalkan'], 'Jejaring: perluas kerja sama ke berbagai pihak.'],
+    ['jejaring', 'Anda diminta mewakili kantor dalam rapat koordinasi lintas instansi, padahal belum mengenal pesertanya. Sikap Anda…', [
+      'Mempelajari materi, berkenalan dengan peserta, dan aktif menyampaikan pandangan kantor',
+      'Mempelajari materi rapat dan menyampaikan pandangan bila diminta',
+      'Hadir dan mencatat hasil rapat untuk dilaporkan',
+      'Hadir tetapi lebih banyak diam karena belum mengenal satu pun peserta yang hadir di ruang rapat',
+      'Meminta rekan lain menggantikan Anda'], 'Proaktif membangun relasi + berkontribusi.'],
+    ['tik', 'Instansi Anda meluncurkan layanan daring, tetapi banyak warga desa belum bisa menggunakannya. Sikap Anda…', [
+      'Membuat panduan sederhana dan mendampingi warga mencoba layanan tersebut',
+      'Menyediakan petugas khusus di kantor untuk membantu warga yang kesulitan mendaftar',
+      'Tetap menyediakan layanan manual bagi warga yang tidak bisa menggunakan layanan daring',
+      'Meminta warga belajar sendiri dari anggota keluarganya',
+      'Mewajibkan semua warga memakai layanan daring'], 'Dorong pemanfaatan TIK sambil mendampingi pengguna.'],
+    ['tik', 'Anda diminta menyimpan dokumen kerja di penyimpanan awan kantor, padahal lebih terbiasa menyimpannya di laptop pribadi. Sikap Anda…', [
+      'Mempelajari caranya dan memindahkan dokumen sesuai aturan data kantor',
+      'Mengunggah dokumen ke penyimpanan awan kantor sesuai perintah atasan',
+      'Mengunggah sebagian dokumen yang dianggap penting saja',
+      'Tetap menyimpan di laptop pribadi sambil sesekali mengunggah salinannya kalau ingat',
+      'Tetap menyimpan dokumen di laptop pribadi karena lebih praktis'], 'Adaptif terhadap sistem baru + patuh tata kelola data.'],
+    ['radikal', 'Seorang rekan kerja mulai sering menyampaikan pandangan bahwa kekerasan dibenarkan untuk mengubah sistem negara. Sikap Anda…', [
+      'Mengingatkannya dengan bijak dan melaporkan hal itu kepada atasan atau pihak berwenang',
+      'Mengajaknya berdiskusi untuk meluruskan pandangannya',
+      'Menjaga jarak darinya agar tidak terpengaruh',
+      'Membicarakan pandangannya dengan rekan-rekan lain agar mereka juga waspada terhadapnya',
+      'Membiarkannya karena itu urusan pribadinya'], 'Paham kekerasan = serius → luruskan + laporkan.'],
+    ['radikal', 'Video ajakan bergabung dengan kelompok yang menolak Pancasila beredar di media sosial dan banyak teman Anda membagikannya. Sikap Anda…', [
+      'Melaporkan konten itu ke platform dan mengingatkan teman agar berhenti membagikannya',
+      'Melaporkan konten itu ke platform',
+      'Tidak ikut membagikan video tersebut',
+      'Menonton sampai habis untuk mengetahui isi ajakannya lebih jauh',
+      'Ikut membagikan agar orang lain bisa menilai sendiri isi video tersebut secara bijak dan kritis'], 'Hentikan penyebaran: laporkan + ajak orang lain berhenti.'],
+    ['sosbud', 'Anda menyosialisasikan program kesehatan di desa yang masyarakatnya masih memegang kepercayaan tradisional tentang pengobatan. Sikap Anda…', [
+      'Menggandeng tokoh adat dan menyampaikan program dengan cara yang menghargai budaya setempat',
+      'Menjelaskan manfaat program dengan sabar dan bahasa sederhana',
+      'Menyampaikan program sesuai materi yang sudah disiapkan',
+      'Menyampaikan bahwa kepercayaan tradisional mereka keliru',
+      'Membatalkan sosialisasi'], 'Sosial budaya: masuk lewat tokoh dan budaya lokal.'],
+    ['sosbud', 'Tetangga baru Anda berasal dari suku berbeda dan belum banyak bergaul dengan warga sekitar. Sikap Anda…', [
+      'Menyapanya, mengenalkannya kepada warga, dan mengajaknya ikut kegiatan lingkungan',
+      'Menyapanya dan menawarkan bantuan bila ia membutuhkan sesuatu selama menyesuaikan diri',
+      'Bersikap ramah ketika kebetulan bertemu',
+      'Menunggu ia yang lebih dulu memperkenalkan diri kepada warga sekitar sebagai pendatang baru',
+      'Menjaga jarak karena kebiasaannya berbeda'], 'Aktif merangkul > ramah pasif > menunggu > menjauh.'],
+    ['inovasi', 'Laporan bulanan di unit Anda selalu disusun ulang dari nol sehingga memakan waktu berhari-hari. Sikap Anda…', [
+      'Membuat templat laporan otomatis, mengujinya, lalu membagikannya kepada rekan',
+      'Membuat templat laporan untuk dipakai sendiri',
+      'Mengusulkan kepada atasan agar format laporan bulanan disederhanakan untuk semua unit',
+      'Mengerjakan laporan lebih awal agar tidak terburu-buru menjelang tenggat setiap bulannya',
+      'Tetap menyusun laporan seperti biasa'], 'Inovasi nyata yang diuji dan dibagikan.'],
+    ['inovasi', 'Atasan menolak usulan perbaikan layanan yang Anda ajukan karena dianggap belum matang. Sikap Anda…', [
+      'Meminta masukan atasan, memperbaiki usulan, lalu mengajukannya kembali',
+      'Memperbaiki usulan berdasarkan alasan penolakan',
+      'Menyimpan usulan itu untuk diajukan di lain waktu',
+      'Berhenti mengajukan usulan karena merasa tidak dihargai',
+      'Menjalankan usulan itu sendiri tanpa persetujuan atasan karena yakin hasilnya akan baik untuk warga'], 'Gigih memperbaiki lewat jalur yang benar, bukan menyerah atau jalan sendiri.'],
+    ['profesional', 'Anda melihat petugas lain meminta “uang pelicin” kepada warga agar urusannya cepat selesai. Sikap Anda…', [
+      'Mencegahnya, memastikan warga dilayani sesuai prosedur, dan melaporkannya kepada atasan',
+      'Melaporkan kejadian itu kepada atasan',
+      'Menegur petugas tersebut secara pribadi',
+      'Pura-pura tidak melihat agar tidak terlibat masalah',
+      'Ikut meminta imbalan karena sudah menjadi kebiasaan'], 'Pungli = pelanggaran serius → hentikan + lindungi warga + laporkan.'],
+    ['kendali', 'Pekerjaan Anda menumpuk dan atasan menambah tugas baru dengan tenggat yang sama. Sikap Anda…', [
+      'Menyusun prioritas dan mengomunikasikan jadwal yang realistis kepada atasan',
+      'Lembur untuk menyelesaikan semua tugas',
+      'Mengerjakan tugas baru lebih dulu karena berasal langsung dari atasan dan dianggap paling penting',
+      'Mengerjakan semuanya seadanya agar cepat selesai',
+      'Menolak tugas tambahan'], 'Kelola beban dengan prioritas + komunikasi.'],
+    ['tim', 'Anggota tim baru masih kesulitan memahami pekerjaannya dan sering bertanya kepada Anda. Sikap Anda…', [
+      'Membimbingnya dengan sabar dan memberinya catatan panduan kerja',
+      'Menjawab setiap pertanyaannya dengan sabar',
+      'Menyarankannya membaca SOP terlebih dahulu sebelum bertanya lagi kepada Anda atau rekan lain',
+      'Meminta rekan lain yang membimbingnya',
+      'Menjawab seperlunya agar pekerjaan Anda sendiri tidak terganggu dan tetap selesai tepat waktu'], 'Bimbing + bekali agar mandiri.'],
+    ['pelayanan', 'Seorang warga menyampaikan keluhan di media sosial instansi dengan bahasa kasar. Anda pengelola akun tersebut. Sikap Anda…', [
+      'Membalas dengan sopan, meminta detail masalahnya, dan memastikan keluhannya ditindaklanjuti',
+      'Membalas dengan sopan dan mengarahkannya ke kanal pengaduan resmi',
+      'Membalas dengan permintaan maaf singkat',
+      'Mengabaikan unggahan tersebut',
+      'Menghapus komentarnya dan memblokir akunnya'], 'Tanggapi santun dan tuntaskan masalahnya.'],
+    ['profesional', 'Anda menyadari target kinerja tahunan unit Anda kemungkinan tidak tercapai. Sikap Anda…', [
+      'Menganalisis penyebabnya, menyusun langkah percepatan, dan melaporkannya kepada atasan',
+      'Bekerja lebih keras untuk mengejar target',
+      'Melaporkan kepada atasan bahwa target kemungkinan tidak tercapai beserta alasan dan kendalanya',
+      'Menunggu evaluasi akhir tahun',
+      'Menyesuaikan data laporan agar target terlihat tercapai'], 'Cari akar masalah + aksi + transparan. Memanipulasi data = skor terendah.'],
+    ['jejaring', 'Program yang Anda kelola butuh dukungan dinas lain yang selama ini jarang bekerja sama dengan unit Anda. Sikap Anda…', [
+      'Mendatangi dinas tersebut, menjelaskan manfaat program bagi kedua pihak, dan mengajak bekerja sama',
+      'Mengirim surat resmi permohonan kerja sama',
+      'Meminta atasan yang menghubungi dinas tersebut',
+      'Menjalankan program tanpa dukungan dinas tersebut',
+      'Menunda program sampai dinas tersebut menawarkan bantuan'], 'Jejaring: datangi + tawarkan manfaat bersama.'],
+    ['tik', 'Rekan Anda ingin meminjam akun aplikasi kepegawaian milik Anda untuk keperluan mendesak. Sikap Anda…', [
+      'Menolak dengan sopan dan membantunya menghubungi admin agar mendapat akses sendiri',
+      'Menolak dengan sopan karena akun bersifat pribadi',
+      'Membantu mengerjakan keperluannya dengan akun Anda sambil Anda awasi agar datanya tetap aman',
+      'Meminjamkan akun lalu segera mengganti kata sandinya',
+      'Meminjamkan akun karena ia rekan dekat'], 'Akun pribadi tidak dipinjamkan + bantu lewat jalur resmi.'],
+    ['radikal', 'Anda menjadi panitia kegiatan keagamaan di kantor. Salah satu penceramah yang diusulkan dikenal sering menyampaikan ujaran kebencian terhadap kelompok lain. Sikap Anda…', [
+      'Mengusulkan penceramah lain yang menyejukkan dan menjelaskan alasannya kepada panitia',
+      'Menyampaikan keberatan kepada ketua panitia',
+      'Meminta penceramah itu menjaga isi ceramahnya',
+      'Mengikuti keputusan panitia apa pun hasilnya',
+      'Menyetujui karena penceramah itu populer'], 'Cegah ujaran kebencian sejak awal + tawarkan solusi.'],
+    ['sosbud', 'Dalam rapat warga terjadi perbedaan pendapat tajam antara warga lama dan warga pendatang. Sikap Anda…', [
+      'Menengahi dengan mengajak kedua pihak mencari titik temu',
+      'Menyampaikan pendapat yang netral tanpa memihak salah satu kelompok warga',
+      'Mendengarkan tanpa ikut berpendapat',
+      'Mendukung kelompok yang jumlahnya lebih banyak agar rapat cepat mengambil keputusan',
+      'Meninggalkan rapat agar tidak terlibat'], 'Jadi penengah yang mempersatukan.'],
+    ['kendali', 'Anda merasa jenuh karena mengerjakan pekerjaan yang sama setiap hari. Sikap Anda…', [
+      'Mencari cara kerja yang lebih efektif dan menetapkan target pribadi',
+      'Tetap mengerjakan tugas sebaik mungkin',
+      'Meminta atasan memberi variasi tugas',
+      'Mengerjakan tugas sekadarnya',
+      'Sering izin tidak masuk untuk menyegarkan pikiran dari rutinitas pekerjaan sehari-hari'], 'Ubah kejenuhan jadi perbaikan, bukan menurunkan kinerja.'],
+    ['tim', 'Hasil kerja tim Anda mendapat penghargaan, tetapi pimpinan hanya menyebut nama Anda. Sikap Anda…', [
+      'Menyampaikan kepada pimpinan bahwa itu hasil kerja tim dan menyebut kontribusi rekan',
+      'Berterima kasih kepada tim atas kerja samanya',
+      'Menerima penghargaan dan berbagi hadiahnya dengan tim',
+      'Diam saja karena pimpinan yang menyebutkan',
+      'Menerima penghargaan sebagai hasil kerja pribadi'], 'Akui kontribusi tim secara terbuka.'],
+    ['inovasi', 'Banyak warga harus bolak-balik ke kantor karena tidak tahu status berkasnya. Sikap Anda…', [
+      'Merancang layanan cek status berkas lewat pesan singkat dan mengusulkannya',
+      'Memberi nomor kontak loket agar warga bisa menanyakan status berkasnya kapan saja',
+      'Menempelkan daftar berkas yang sudah selesai di papan pengumuman',
+      'Meminta warga datang seminggu sekali untuk mengecek apakah berkasnya sudah selesai diproses',
+      'Membiarkannya karena prosedurnya memang begitu'], 'Inovasi yang memangkas kerepotan warga.']
+  );
+
+  TWK.push(
+    ['integritas', 'Anda menemukan rekan memalsukan tanda tangan atasan pada dokumen pencairan dana. Sikap yang mencerminkan integritas adalah…', [
+      'Mengingatkannya bahwa itu pelanggaran hukum dan melaporkannya kepada atasan',
+      'Menegurnya secara pribadi lalu merahasiakannya agar nama baik kantor tetap terjaga',
+      'Membiarkannya karena bukan tanggung jawab Anda',
+      'Meminta bagian dari dana yang dicairkan',
+      'Menyebarkan kejadian itu di grup kantor'], 'Pemalsuan = pelanggaran hukum → laporkan. Menegur lalu merahasiakan belum cukup.'],
+    ['integritas', 'Saat ujian kenaikan pangkat, pengawas meninggalkan ruangan dan peserta lain mulai saling mencontek. Sikap yang tepat adalah…', [
+      'Tetap mengerjakan sendiri dengan jujur dan melaporkan kejadian itu kepada pengawas',
+      'Tetap mengerjakan sendiri dengan jujur tanpa memedulikan peserta lain di ruangan ujian',
+      'Ikut mencontek karena semua orang melakukannya',
+      'Memberi contekan kepada peserta yang meminta',
+      'Membiarkan jawaban Anda dilihat peserta lain'], 'Jujur + melapor (lengkap) > jujur saja (sebagian).'],
+    ['nasionalisme', 'Seorang pelajar Indonesia meraih medali emas olimpiade sains internasional. Sikap nasionalis yang tepat bagi pelajar lain adalah…', [
+      'Termotivasi untuk berprestasi dan mengharumkan nama bangsa di bidangnya',
+      'Merasa bangga tanpa perlu melakukan apa pun',
+      'Menganggap prestasi itu hanya keberuntungan',
+      'Menuntut pemerintah memberikan hadiah yang sama kepada semua pelajar yang ikut lomba',
+      'Mengikuti olimpiade hanya demi hadiah dan uang pembinaan yang dijanjikan'], 'Nasionalisme = ikut berprestasi untuk bangsa.'],
+    ['nasionalisme', 'Budaya asing semakin digemari remaja. Sikap nasionalisme yang tepat menghadapi hal itu adalah…', [
+      'Menyaring budaya asing sesuai nilai bangsa dan tetap melestarikan budaya sendiri',
+      'Menolak seluruh budaya asing yang masuk',
+      'Menerima budaya asing apa adanya karena lebih modern dan sesuai perkembangan zaman',
+      'Melarang remaja menonton tayangan dari luar negeri agar budaya lokal tetap terjaga',
+      'Meninggalkan budaya daerah yang dianggap kuno'], 'Saring, bukan tolak total (ekstrem) atau terima mentah (apatis).'],
+    ['belanegara', 'Bagi mahasiswa, wujud bela negara yang paling tepat adalah…', [
+      'Belajar sungguh-sungguh dan mengembangkan ilmu untuk kemajuan bangsa',
+      'Mengikuti demonstrasi setiap ada kebijakan baru',
+      'Mengikuti pendidikan semimiliter di kampus sebagai syarat utama kelulusan',
+      'Menghindari kegiatan organisasi agar fokus kuliah',
+      'Menyebarkan kritik terhadap pemerintah di media sosial tanpa data pendukung yang jelas'], 'Bela negara masa damai = berprestasi sesuai peran.'],
+    ['belanegara', 'Wujud bela negara di bidang ekonomi yang dapat dilakukan masyarakat adalah…', [
+      'Membayar pajak tepat waktu dan mengutamakan produk dalam negeri',
+      'Menyimpan seluruh tabungan dalam mata uang asing agar nilainya lebih aman',
+      'Menghindari pajak selama masih bisa',
+      'Membeli barang impor yang lebih murah',
+      'Menimbun barang kebutuhan pokok saat harga naik'], 'Ekonomi: taat pajak + cinta produk dalam negeri.'],
+    ['konsensus', 'Hubungan Pancasila dengan UUD NRI 1945 yang tepat adalah…', [
+      'Pancasila tercantum dalam Pembukaan UUD NRI 1945 alinea keempat',
+      'Pancasila tercantum dalam Pasal 1 UUD NRI 1945',
+      'Pancasila merupakan bagian dari batang tubuh UUD NRI 1945',
+      'Pancasila disahkan setelah amendemen UUD NRI 1945',
+      'Pancasila berkedudukan di bawah UUD NRI 1945'], 'Rumusan Pancasila ada di Pembukaan alinea IV.'],
+    ['bhinneka', 'Semboyan Bhinneka Tunggal Ika diambil dari…', [
+      'Kitab Sutasoma karya Mpu Tantular',
+      'Kitab Negarakertagama karya Mpu Prapanca',
+      'Kitab Arjunawiwaha karya Mpu Kanwa',
+      'Kitab Pararaton',
+      'Sumpah Palapa Gajah Mada'], 'Sutasoma – Mpu Tantular (era Majapahit).'],
+    ['konsensus', 'Lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika diatur dalam UUD NRI 1945…', [
+      'Pasal 36A',
+      'Pasal 35',
+      'Pasal 36',
+      'Pasal 36B',
+      'Pasal 36C'], 'Pasal 35 bendera · 36 bahasa · 36A lambang · 36B lagu kebangsaan.'],
+    ['bhinneka', 'Rekan Anda yang beragama lain sedang menjalankan ibadah puasa. Sikap toleran yang tepat di kantor adalah…', [
+      'Menghormatinya dengan tidak makan dan minum di dekatnya',
+      'Mengajaknya makan siang bersama seperti biasa',
+      'Ikut berpuasa agar terlihat kompak',
+      'Bersikap biasa tanpa memedulikan ibadahnya karena itu urusan pribadi',
+      'Menanyakan alasan ia berpuasa di depan rekan-rekan lain saat jam istirahat'], 'Toleransi: menghormati tanpa ikut-ikutan atau mengusik.'],
+    ['bhinneka', 'Dalam pemilihan ketua organisasi kampus, beredar ajakan untuk tidak memilih calon yang berbeda suku. Sikap yang tepat adalah…', [
+      'Memilih berdasarkan kemampuan calon dan mengingatkan bahwa ajakan itu memecah belah',
+      'Mengikuti ajakan itu demi solidaritas kelompok',
+      'Tidak ikut memilih agar netral',
+      'Memilih calon yang sesuku agar aman',
+      'Membalas dengan ajakan serupa untuk calon lain agar persaingan menjadi seimbang'], 'Pilih berdasarkan kemampuan + lawan politik identitas.'],
+    ['demokrasi', 'Ciri demokrasi Pancasila yang membedakannya dari demokrasi liberal adalah…', [
+      'Musyawarah untuk mufakat diutamakan, voting bila mufakat tidak tercapai',
+      'Keputusan selalu diambil dengan suara terbanyak',
+      'Kebebasan individu tanpa batas',
+      'Kekuasaan berada di tangan satu partai',
+      'Pemimpin dipilih oleh kelompok tertentu saja'], 'Demokrasi Pancasila: musyawarah mufakat dulu.'],
+    ['demokrasi', 'Anda tidak setuju dengan hasil pemilihan kepala desa yang telah ditetapkan sah. Sikap yang tepat adalah…', [
+      'Menerima hasilnya dan menempuh jalur hukum bila menemukan bukti kecurangan',
+      'Mengerahkan massa untuk menolak hasil pemilihan',
+      'Tidak mau mengikuti program kepala desa terpilih',
+      'Menyebarkan tuduhan kecurangan di media sosial agar pemilihan diulang kembali',
+      'Menerima hasil tetapi menghasut warga untuk tidak mendukung program kepala desa terpilih'], 'Terima hasil sah; sengketa lewat jalur hukum.'],
+    ['integritas', 'Anda ditawari pekerjaan sampingan oleh rekanan proyek yang sedang Anda awasi. Sikap yang tepat adalah…', [
+      'Menolak karena menimbulkan konflik kepentingan',
+      'Menerima asalkan dikerjakan di luar jam kerja',
+      'Menerima tetapi tidak memberi tahu atasan',
+      'Menerima karena honornya sesuai',
+      'Menerima asalkan tidak memengaruhi penilaian Anda terhadap pekerjaan rekanan tersebut'], 'Konflik kepentingan → tolak.'],
+    ['nasionalisme', 'Bendera Merah Putih di halaman kantor Anda sudah kusam dan robek. Sikap yang tepat adalah…', [
+      'Segera melaporkan agar bendera diganti dengan yang layak',
+      'Membiarkannya sampai peringatan 17 Agustus',
+      'Menurunkan bendera dan tidak menggantinya',
+      'Memotret lalu mengunggahnya ke media sosial agar segera diperhatikan pimpinan',
+      'Menjahit sendiri robekannya agar tetap bisa dikibarkan sampai akhir tahun'], 'UU 24/2009: dilarang mengibarkan bendera yang rusak, robek, luntur, atau kusam.'],
+    ['belanegara', 'Daerah perbatasan sering kekurangan guru. Wujud bela negara yang tepat dari lulusan pendidikan keguruan adalah…', [
+      'Bersedia mengabdi sebagai guru di daerah perbatasan',
+      'Menunggu ditempatkan di kota besar',
+      'Mengkritik pemerintah karena ketimpangan pendidikan',
+      'Menyumbangkan buku tanpa mau mengajar di sana',
+      'Bekerja di luar negeri agar penghasilan lebih besar'], 'Bela negara = mengabdi sesuai profesi di tempat yang membutuhkan.'],
+    ['belanegara', 'Contoh ancaman nonmiliter terhadap negara adalah…', [
+      'Penyebaran narkoba dan berita bohong yang memecah belah bangsa',
+      'Agresi militer negara lain',
+      'Pelanggaran wilayah udara oleh pesawat tempur asing',
+      'Pemberontakan bersenjata',
+      'Blokade laut oleh armada asing'], 'Nonmiliter: ideologi, ekonomi, sosial budaya, narkoba, hoaks, siber.'],
+    ['konsensus', 'Pengamalan sila ketiga Pancasila dalam kehidupan sehari-hari ditunjukkan dengan…', [
+      'Menempatkan persatuan dan kepentingan bangsa di atas kepentingan pribadi atau golongan',
+      'Menghormati hak orang lain untuk beribadah',
+      'Mengambil keputusan melalui musyawarah',
+      'Bersikap adil terhadap sesama',
+      'Memperlakukan manusia sesuai harkat dan martabatnya'], 'Sila 3 = persatuan. (1 ibadah · 2 martabat · 4 musyawarah · 5 adil)'],
+    ['integritas', 'Anda tidak sengaja merusak fasilitas kantor saat bekerja dan tidak ada yang melihat. Sikap yang tepat adalah…', [
+      'Melaporkan kerusakan itu kepada atasan dan bertanggung jawab',
+      'Diam saja karena tidak ada yang tahu',
+      'Memperbaikinya diam-diam dengan biaya sendiri tanpa melapor kepada siapa pun',
+      'Menyalahkan petugas kebersihan',
+      'Melaporkan kerusakan tanpa menyebut bahwa Anda penyebabnya kepada atasan'], 'Integritas: jujur mengakui + bertanggung jawab.'],
+    ['demokrasi', 'Kebebasan berserikat, berkumpul, dan mengeluarkan pendapat dijamin dalam UUD NRI 1945…', [
+      'Pasal 28E ayat (3)',
+      'Pasal 27 ayat (1)',
+      'Pasal 29 ayat (2)',
+      'Pasal 31 ayat (1)',
+      'Pasal 30 ayat (1)'], '28E(3) berpendapat · 27(1) sama di depan hukum · 29(2) beragama · 30(1) bela negara · 31(1) pendidikan.'],
+    ['bhinneka', 'Contoh sikap menghargai keragaman budaya di lingkungan sekolah adalah…', [
+      'Mengadakan pentas seni yang menampilkan budaya berbagai daerah',
+      'Mewajibkan semua siswa memakai bahasa daerah setempat',
+      'Membentuk kelompok belajar berdasarkan asal daerah',
+      'Melarang siswa menampilkan budaya daerahnya',
+      'Hanya merayakan budaya daerah yang mayoritas'], 'Rayakan keragaman bersama, jangan diseragamkan atau dikotak-kotakkan.'],
+    ['nasionalisme', 'Seorang atlet Indonesia ditawari pindah kewarganegaraan dengan bayaran besar. Sikap nasionalis yang tepat adalah…', [
+      'Menolak dan tetap berprestasi membela Indonesia',
+      'Menerima karena masa depan pribadi lebih penting',
+      'Menerima asalkan tetap boleh pulang ke Indonesia',
+      'Meminta bayaran yang sama kepada pemerintah sebagai syarat untuk tetap bertahan',
+      'Menunda keputusan sampai ada tawaran lebih besar'], 'Kepentingan bangsa di atas kepentingan pribadi.'],
+    ['konsensus', 'Kedudukan Pancasila sebagai sumber segala sumber hukum negara ditegaskan dalam…', [
+      'UU Nomor 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan',
+      'UU Nomor 24 Tahun 2009 tentang Bendera, Bahasa, Lambang Negara, dan Lagu Kebangsaan',
+      'UU Nomor 20 Tahun 2023 tentang ASN',
+      'Ketetapan MPR Nomor II/MPR/1978',
+      'UU Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional'], 'UU 12/2011 Pasal 2: Pancasila sumber segala sumber hukum negara.'],
+    ['integritas', 'Atasan meminta Anda mencatat kehadiran penuh untuk pegawai yang sebenarnya sering bolos. Sikap yang tepat adalah…', [
+      'Menolak dengan sopan dan mencatat kehadiran sesuai kenyataan',
+      'Mengikuti perintah karena atasan yang bertanggung jawab',
+      'Mencatat kehadiran penuh tetapi tetap menyimpan catatan aslinya sebagai cadangan',
+      'Meminta imbalan dari pegawai tersebut',
+      'Mengundurkan diri dari tugas pencatatan kehadiran tanpa memberi penjelasan kepada atasan'], 'Jujur sesuai fakta walau diperintah atasan.'],
+    ['demokrasi', 'Dalam rapat kantor, pegawai junior menyampaikan usulan yang berbeda dari pendapat mayoritas. Sikap demokratis yang tepat adalah…', [
+      'Mendengarkan dan menimbang usulannya secara objektif sebelum memutuskan',
+      'Menolak karena ia masih junior',
+      'Langsung mengikuti pendapat mayoritas tanpa membahasnya agar rapat cepat selesai',
+      'Menertawakan usulannya',
+      'Memintanya menyampaikan usulan di luar rapat saja agar waktu rapat tidak habis'], 'Setiap pendapat dihargai dan ditimbang setara.']
+  );
+
   const S = { tkp: [], twk: [] };
   TKP.forEach(([a, q, o, k], i) => S.tkp.push({ id: 'st-' + i, s: 'tkp', a, q, k, o: o.map((t, j) => ({ t, v: 5 - j })) }));
   TWK.forEach(([a, q, o, k], i) => S.twk.push({ id: 'sw-' + i, s: 'twk', a, q, k, o: o.map((t, j) => ({ t, v: j ? 0 : 5 })) }));
