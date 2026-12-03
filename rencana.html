@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rencana & Progres — JadiASN</title>
+<meta name="description" content="Rencana belajar 8 minggu menuju SKD CPNS 2026, kalkulator target nilai, pelacak skor tryout, dan statistik latihan.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <h1>Rencana &amp; Progres</h1>
+  <p class="lead">Semua tersimpan otomatis di perangkat ini.</p>
+
+  <nav class="toc">
+    <a href="#hitung-mundur">⏳ Hitung mundur</a>
+    <a href="#kalkulator">🎯 Kalkulator target</a>
+    <a href="#harian">📅 Rutinitas harian</a>
+    <a href="#rencana">✅ Rencana 8 minggu</a>
+    <a href="#tryout">📈 Pelacak tryout</a>
+    <a href="#statistik">📊 Statistik</a>
+    <a href="#cadangan">💾 Cadangan</a>
+  </nav>
+
+  <section id="hitung-mundur" class="card">
+    <h2 class="mt0">⏳ Hitung mundur ke SKD</h2>
+    <div class="form-grid">
+      <div class="field"><label for="examDate">Tanggal SKD-mu</label><input type="date" id="examDate"></div>
+    </div>
+    <p class="small muted">Default: 2 Februari 2027 (awal rentang SKD CPNS 2026, 2–21 Feb 2027 menurut pemberitaan). Ganti dengan tanggal di kartu ujianmu begitu diumumkan.</p>
+    <div id="countdown"></div>
+  </section>
+
+  <section id="kalkulator" class="card" style="margin-top:1rem">
+    <h2 class="mt0">🎯 Kalkulator target</h2>
+    <p class="small muted">Masukkan perkiraan jumlah benar (TWK/TIU) dan skor TKP untuk melihat totalnya.</p>
+    <div class="form-grid">
+      <div class="field"><label for="cTwk">TWK benar (0–30)</label><input type="number" id="cTwk" min="0" max="30" value="23"></div>
+      <div class="field"><label for="cTiu">TIU benar (0–35)</label><input type="number" id="cTiu" min="0" max="35" value="27"></div>
+      <div class="field"><label for="cTkp">Skor TKP (45–225)</label><input type="number" id="cTkp" min="45" max="225" value="200"></div>
+    </div>
+    <div id="calcOut" style="margin-top:1rem"></div>
+  </section>
+
+  <section id="harian">
+    <h2>📅 Rutinitas harian</h2>
+    <div class="grid grid-2">
+      <div class="card"><span class="kicker">Versi 2 jam (disarankan)</span>
+        <div class="table-wrap"><table>
+          <tr><th class="num">Menit</th><th>Aktivitas</th></tr>
+          <tr><td class="num">10</td><td><a href="hitung.html">Drill hitung cepat</a> (pemanasan otak)</td></tr>
+          <tr><td class="num">10</td><td><a href="twk.html#kartu">Kartu hafalan TWK</a> (yang belum hafal)</td></tr>
+          <tr><td class="num">25</td><td>Materi topik terlemah (lihat statistik di bawah)</td></tr>
+          <tr><td class="num">45</td><td>Latihan soal campuran dengan tempo ujian</td></tr>
+          <tr><td class="num">20</td><td>Bedah kesalahan + <a href="latihan.html?mode=salah">ulangi yang salah</a></td></tr>
+          <tr><td class="num">10</td><td>Generator deret / 5 soal TKP penutup</td></tr>
+        </table></div>
+      </div>
+      <div class="card"><span class="kicker">Versi 1 jam (hari sibuk)</span>
+        <div class="table-wrap"><table>
+          <tr><th class="num">Menit</th><th>Aktivitas</th></tr>
+          <tr><td class="num">10</td><td>Drill hitung cepat</td></tr>
+          <tr><td class="num">5</td><td>Kartu hafalan</td></tr>
+          <tr><td class="num">30</td><td>Latihan soal campuran</td></tr>
+          <tr><td class="num">15</td><td>Bedah kesalahan</td></tr>
+        </table></div>
+        <p class="small"><strong>Akhir pekan:</strong> 1 tryout penuh 110 soal / 100 menit + 60 menit bedah hasil. Catat skornya di pelacak di bawah.</p>
+        <p class="small"><strong>Konsisten &gt; intens.</strong> 1 jam setiap hari jauh lebih efektif daripada 7 jam sekali seminggu (efek pengulangan berjarak).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rencana">
+    <h2>✅ Rencana 8 minggu</h2>
+    <p class="small muted">Disusun untuk sisa waktu menuju SKD Februari 2027. Centang tugas yang sudah selesai.</p>
+    <div id="planProg"></div>
+    <div class="grid grid-3" id="plan"></div>
+  </section>
+
+  <section id="tryout">
+    <h2>📈 Pelacak skor tryout</h2>
+    <form id="toForm" class="card">
+      <div class="form-grid">
+        <div class="field"><label for="toDate">Tanggal</label><input type="date" id="toDate" required></div>
+        <div class="field"><label for="toTwk">TWK (0–150)</label><input type="number" id="toTwk" min="0" max="150" step="5" required></div>
+        <div class="field"><label for="toTiu">TIU (0–175)</label><input type="number" id="toTiu" min="0" max="175" step="5" required></div>
+        <div class="field"><label for="toTkp">TKP (0–225)</label><input type="number" id="toTkp" min="0" max="225" required></div>
+        <div class="field"><label for="toNote">Catatan (opsional)</label><input type="text" id="toNote" placeholder="mis. kehabisan waktu di TIU"></div>
+        <div class="field"><button class="btn" type="submit">+ Simpan</button></div>
+      </div>
+    </form>
+    <div id="toChart" class="card" style="margin-top:1rem"></div>
+    <div id="toInsight"></div>
+    <div id="toTable"></div>
+  </section>
+
+  <section id="statistik">
+    <h2>📊 Statistik latihan</h2>
+    <div id="stats"></div>
+    <h3>Topik terlemah (dari latihan soal)</h3>
+    <div id="weak"></div>
+  </section>
+
+  <section id="cadangan">
+    <h2>💾 Cadangan data</h2>
+    <p class="small">Progres tersimpan di browser perangkat ini. Ekspor untuk pindah ke perangkat lain atau sebelum membersihkan data browser.</p>
+    <div class="btn-row">
+      <button class="btn" id="exportBtn" type="button">⬇ Ekspor progres (.json)</button>
+      <label class="btn ghost" for="importFile" style="cursor:pointer">⬆ Impor progres</label>
+      <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+      <button class="btn ghost" id="resetBtn" type="button" style="color:var(--bad)">Hapus semua progres</button>
+    </div>
+  </section>
+</main>
+<script src="assets/common.js"></script>
+<script src="assets/planner.js"></script>
+</body>
+</html>

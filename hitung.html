@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitung Cepat & Deret — JadiASN</title>
+<meta name="description" content="Drill hitung cepat berwaktu, generator deret angka tak terbatas, tabel hafalan dan rumus kilat TIU numerik.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <h1>Hitung Cepat</h1>
+  <p class="lead">Soal numerik TIU itu bukan soal pintar matematika — tapi soal <strong>refleks</strong>. Latih 10 menit/hari di sini, dan kamu akan menghemat 10–15 menit saat ujian.</p>
+
+  <nav class="toc">
+    <a href="#drill">⚡ Drill berwaktu</a>
+    <a href="#deret">🔢 Generator deret</a>
+    <a href="#tabel">📋 Tabel hafalan</a>
+    <a href="#rumus">🧮 Rumus kilat soal cerita</a>
+    <a href="#jalan-pintas">✂️ Jalan pintas tanpa menghitung</a>
+  </nav>
+
+  <!-- ============ DRILL ============ -->
+  <section id="drill" class="card">
+    <h2 class="mt0">⚡ Drill berwaktu</h2>
+    <div id="drillSetup">
+      <p class="small muted">Pilih jenis, lalu jawab secepat mungkin. Salah → langsung ditunjukkan triknya.</p>
+      <div class="seg" id="drillType"></div>
+      <div style="margin-top:.75rem" class="seg" id="drillDur">
+        <button data-val="60">60 detik</button>
+        <button data-val="120">120 detik</button>
+        <button data-val="0">Bebas (tanpa waktu)</button>
+      </div>
+      <p class="small" id="drillBest"></p>
+      <button class="btn" id="drillStart">Mulai drill ▶</button>
+    </div>
+    <div id="drillArea" class="hidden">
+      <div class="center timer" id="drillTime">⏱</div>
+      <div class="drill-q" id="drillQ"></div>
+      <input id="drillInput" class="drill-input" type="text" inputmode="decimal" autocomplete="off" aria-label="Jawaban">
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn" id="drillOk">Jawab (Enter)</button>
+        <button class="btn ghost" id="drillSkip">Lewati</button>
+        <button class="btn ghost" id="drillStop">Selesai</button>
+      </div>
+      <p class="flash" id="drillFlash"></p>
+    </div>
+    <div id="drillResult" class="hidden"></div>
+    <p class="small muted">Desimal boleh pakai koma (contoh 16,67). Untuk pecahan → persen, jawaban dibulatkan 2 angka di belakang koma.</p>
+  </section>
+
+  <!-- ============ DERET ============ -->
+  <section id="deret" class="card" style="margin-top:1rem">
+    <h2 class="mt0">🔢 Generator deret (tak terbatas)</h2>
+    <p class="small muted">9 pola yang paling sering keluar, diacak terus. Enter = cek, Enter lagi = soal baru.</p>
+    <div class="drill-q" id="seqQ" style="font-size:1.6rem"></div>
+    <input id="seqInput" class="drill-input" type="text" autocomplete="off" aria-label="Suku berikutnya">
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn" id="seqCheck">Cek</button>
+      <button class="btn ghost" id="seqNew">Soal baru</button>
+    </div>
+    <p class="flash" id="seqFlash"></p>
+    <p class="callout hidden" id="seqWhy"></p>
+
+    <details class="acc">
+      <summary>Algoritma 20 detik untuk soal deret</summary>
+      <div class="acc-body">
+        <ol>
+          <li><strong>Lihat arah &amp; besar lonjakan.</strong> Naik pelan → tambah/kurang. Naik cepat/meledak → kali/pangkat. Naik-turun → <em>deret lompat</em> (pisahkan ganjil-genap).</li>
+          <li><strong>Tulis selisih</strong> di bawah deret. Selisih tetap → aritmetika. Selisih berpola → bertingkat (tulis selisih tingkat 2).</li>
+          <li><strong>Selisihnya ganjil berurutan (3, 5, 7…)?</strong> → bilangan kuadrat. Selisih mirip deret aslinya? → Fibonacci.</li>
+          <li><strong>Cek rasio</strong> jika selisih tidak berpola: ×2, ×3, atau ×2+1 / ×3−1.</li>
+          <li><strong>Deret panjang (≥ 8 suku)</strong> hampir pasti deret lompat 2 atau 3 pola.</li>
+          <li><strong>Huruf?</strong> Ubah ke angka. Patokan: <strong>E=5, J=10, O=15, T=20, Y=25</strong> ("EJOTY").</li>
+          <li>Buntu &gt; 60 detik? <strong>Tebak, tandai, lanjut.</strong> Kembali di putaran kedua.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ TABEL ============ -->
+  <section id="tabel">
+    <h2>📋 Tabel wajib hafal</h2>
+    <p>Hafal tabel ini = soal perbandingan kuantitatif &amp; persentase jadi soal 15 detik.</p>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Pecahan ↔ desimal ↔ %</h3>
+        <div class="table-wrap"><table>
+          <tr><th>Pecahan</th><th class="num">%</th></tr>
+          <tr><td>1/2</td><td class="num">50</td></tr>
+          <tr><td>1/3 · 2/3</td><td class="num">33,33 · 66,67</td></tr>
+          <tr><td>1/4 · 3/4</td><td class="num">25 · 75</td></tr>
+          <tr><td>1/5</td><td class="num">20</td></tr>
+          <tr><td>1/6 · 5/6</td><td class="num">16,67 · 83,33</td></tr>
+          <tr><td>1/7</td><td class="num">14,29</td></tr>
+          <tr><td>1/8</td><td class="num">12,5</td></tr>
+          <tr><td>3/8 · 5/8 · 7/8</td><td class="num">37,5 · 62,5 · 87,5</td></tr>
+          <tr><td>1/9</td><td class="num">11,11</td></tr>
+          <tr><td>1/11</td><td class="num">9,09</td></tr>
+          <tr><td>1/12</td><td class="num">8,33</td></tr>
+          <tr><td>1/16</td><td class="num">6,25</td></tr>
+          <tr><td>1/20 · 1/25 · 1/40</td><td class="num">5 · 4 · 2,5</td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Kuadrat 11–30</h3>
+        <div class="table-wrap"><table>
+          <tr><th>n</th><th class="num">n²</th><th>n</th><th class="num">n²</th></tr>
+          <tr><td>11</td><td class="num">121</td><td>21</td><td class="num">441</td></tr>
+          <tr><td>12</td><td class="num">144</td><td>22</td><td class="num">484</td></tr>
+          <tr><td>13</td><td class="num">169</td><td>23</td><td class="num">529</td></tr>
+          <tr><td>14</td><td class="num">196</td><td>24</td><td class="num">576</td></tr>
+          <tr><td>15</td><td class="num">225</td><td>25</td><td class="num">625</td></tr>
+          <tr><td>16</td><td class="num">256</td><td>26</td><td class="num">676</td></tr>
+          <tr><td>17</td><td class="num">289</td><td>27</td><td class="num">729</td></tr>
+          <tr><td>18</td><td class="num">324</td><td>28</td><td class="num">784</td></tr>
+          <tr><td>19</td><td class="num">361</td><td>29</td><td class="num">841</td></tr>
+          <tr><td>20</td><td class="num">400</td><td>30</td><td class="num">900</td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Pangkat 3 &amp; akar</h3>
+        <div class="table-wrap"><table>
+          <tr><th>n</th><th class="num">n³</th><th>n</th><th class="num">n³</th></tr>
+          <tr><td>2</td><td class="num">8</td><td>8</td><td class="num">512</td></tr>
+          <tr><td>3</td><td class="num">27</td><td>9</td><td class="num">729</td></tr>
+          <tr><td>4</td><td class="num">64</td><td>10</td><td class="num">1.000</td></tr>
+          <tr><td>5</td><td class="num">125</td><td>11</td><td class="num">1.331</td></tr>
+          <tr><td>6</td><td class="num">216</td><td>12</td><td class="num">1.728</td></tr>
+          <tr><td>7</td><td class="num">343</td><td>15</td><td class="num">3.375</td></tr>
+        </table></div>
+        <p class="small">√2 ≈ 1,414 · √3 ≈ 1,732 · √5 ≈ 2,236<br>
+        2<sup>n</sup>: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024<br>
+        3<sup>n</sup>: 3, 9, 27, 81, 243, 729</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRIK PERKALIAN ============ -->
+  <section>
+    <h2>✖️ Trik perkalian</h2>
+    <div class="grid grid-2">
+      <div class="card"><h3>Kali 11</h3><p>ab × 11 = a | (a+b) | b<br><code>53 × 11 = 5|8|3 = 583</code><br><code>78 × 11 = 7|15|8 → 858</code> (simpan 1)</p></div>
+      <div class="card"><h3>Kuadrat berakhiran 5</h3><p>n5² = n×(n+1) | 25<br><code>65² = 6×7 | 25 = 4225</code></p></div>
+      <div class="card"><h3>Puluhan sama, satuan berjumlah 10</h3><p><code>43 × 47 = 4×5 | 3×7 = 2021</code><br><code>62 × 68 = 6×7 | 2×8 = 4216</code></p></div>
+      <div class="card"><h3>Dekat 100</h3><p><code>96 × 93</code>: kurangnya 4 &amp; 7 → 96−7 = 89 | 4×7 = 28 → <strong>8928</strong><br>Di atas 100: <code>104 × 107 = 111 | 28 = 11128</code></p></div>
+      <div class="card"><h3>Kali 5, 25, 125</h3><p>× 5 = ÷ 2 × 10 · × 25 = ÷ 4 × 100 · × 125 = ÷ 8 × 1000<br><code>48 × 25 = 12 × 100 = 1200</code></p></div>
+      <div class="card"><h3>Kali 9, 99, 999</h3><p>× 9 = × 10 − 1×<br><code>67 × 99 = 6700 − 67 = 6633</code></p></div>
+      <div class="card"><h3>Selisih kuadrat</h3><p>a² − b² = (a+b)(a−b)<br><code>53² − 47² = 100 × 6 = 600</code><br><code>51 × 49 = 50² − 1 = 2499</code></p></div>
+      <div class="card"><h3>Pindah persen</h3><p>a% dari b = b% dari a<br><code>16% dari 25 = 25% dari 16 = 4</code></p></div>
+    </div>
+  </section>
+
+  <!-- ============ RUMUS ============ -->
+  <section id="rumus">
+    <h2>🧮 Rumus kilat soal cerita</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Tipe soal</th><th>Rumus kilat</th><th>Jebakan umum</th></tr>
+      <tr><td>Kerja bersama (2 orang)</td><td><code>T = (a × b) / (a + b)</code></td><td>Hasil pasti lebih kecil dari waktu tercepat</td></tr>
+      <tr><td>Kerja bersama (3 orang)</td><td><code>1/T = 1/a + 1/b + 1/c</code></td><td>Pakai KPK sebagai "total pekerjaan"</td></tr>
+      <tr><td>Pekerja × hari (berbalik nilai)</td><td><code>p₁ × h₁ = p₂ × h₂</code></td><td>Tambah pekerja → hari berkurang</td></tr>
+      <tr><td>Kecepatan rata-rata pergi-pulang</td><td><code>2·v₁·v₂ / (v₁ + v₂)</code></td><td>BUKAN rata-rata biasa (v₁+v₂)/2</td></tr>
+      <tr><td>Berpapasan (arah berlawanan)</td><td><code>t = jarak / (v₁ + v₂)</code></td><td>Perhatikan selisih jam berangkat</td></tr>
+      <tr><td>Menyusul (searah)</td><td><code>t = jarak awal / (v₁ − v₂)</code></td><td>Jarak awal = v₂ × selisih waktu berangkat</td></tr>
+      <tr><td>Untung/rugi %</td><td><code>(jual − beli) / beli × 100%</code></td><td>Selalu dibagi HARGA BELI</td></tr>
+      <tr><td>Diskon bertingkat a% + b%</td><td><code>a + b − (a·b)/100</code></td><td>20% + 10% = 28%, bukan 30%</td></tr>
+      <tr><td>Naik x% lalu turun x%</td><td><code>hasil turun x²/100 %</code></td><td>Naik 10% lalu turun 10% = turun 1%</td></tr>
+      <tr><td>Rata-rata gabungan</td><td><code>(n₁·x₁ + n₂·x₂) / (n₁ + n₂)</code></td><td>Jangan rata-ratakan rata-rata</td></tr>
+      <tr><td>Anggota baru masuk</td><td><code>x_baru = r_baru + n_lama × (r_baru − r_lama)</code></td><td>Cepat tanpa menghitung total</td></tr>
+      <tr><td>Perbandingan + selisih</td><td><code>1 bagian = selisih / (selisih bagian)</code></td><td>Lalu kalikan jumlah bagian yang ditanya</td></tr>
+      <tr><td>Bunga tunggal</td><td><code>M × p% × (bulan/12)</code></td><td>Periksa: per tahun atau per bulan</td></tr>
+      <tr><td>Umur</td><td>Substitusi opsi jawaban</td><td>Lebih cepat dari aljabar</td></tr>
+      <tr><td>Peluang</td><td><code>n(A) / n(S)</code></td><td>"Dan" dikali, "atau" dijumlah</td></tr>
+    </table></div>
+  </section>
+
+  <!-- ============ JALAN PINTAS ============ -->
+  <section id="jalan-pintas">
+    <h2>✂️ Jalan pintas: menjawab TANPA menghitung penuh</h2>
+    <div class="grid grid-2">
+      <div class="card"><h3>1. Cek angka satuan</h3><p>Opsi beda angka satuan? Hitung satuannya saja. <code>347 × 28</code> → 7×8 = 5<strong>6</strong> → cari opsi berakhiran 6.</p></div>
+      <div class="card"><h3>2. Estimasi / pembulatan</h3><p>Opsi berjauhan? Bulatkan. <code>49,8% × 201</code> ≈ ½ × 200 = 100 → pilih opsi terdekat.</p></div>
+      <div class="card"><h3>3. Uji habis dibagi</h3><p>÷3: jumlah digit habis ÷3 · ÷9: jumlah digit habis ÷9 · ÷4: 2 digit terakhir · ÷11: selisih jumlah digit selang-seling = 0/11.</p></div>
+      <div class="card"><h3>4. Substitusi opsi (backsolving)</h3><p>Masukkan opsi ke soal. Mulai dari opsi <strong>tengah</strong> (C) — jika terlalu besar, coba yang lebih kecil, dan sebaliknya.</p></div>
+      <div class="card"><h3>5. Ganjil/genap &amp; tanda</h3><p>Ganjil × ganjil = ganjil. Hasil harus negatif? Coret semua opsi positif.</p></div>
+      <div class="card"><h3>6. Perbandingan kuantitatif</h3><p>Samakan bentuk dulu (semua ke desimal/persen pakai tabel hafalan). Untuk 3 data (P, Q, R), urutkan satu per satu. "Tidak dapat ditentukan" hanya jika ada variabel tak dibatasi.</p></div>
+    </div>
+  </section>
+</main>
+<script src="assets/common.js"></script>
+<script src="assets/drill.js"></script>
+</body>
+</html>
