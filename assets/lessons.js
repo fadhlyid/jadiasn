@@ -17,10 +17,10 @@ window.UNITS = [
   { id: 'tiu', title: 'Unit 3 · TIU', sub: 'Logika & hitung tanpa coret-coret', color: 'blue',
     strat: '<b>🧭 Urutan kerja TIU saat ujian</b>' +
       '<div><span class="spd kilat">⚡ KILAT ≤30 dtk</span> silogisme · logika · analogi · deret · figural · hitung opsi rapat → <b>kerjakan langsung</b></div>' +
-      '<div><span class="spd sedang">🟡 SEDANG ≤90 dtk</span> P vs Q · soal cerita · induktif → <b>kerjakan pakai jurus</b></div>' +
+      '<div><span class="spd sedang">🟡 SEDANG ≤60 dtk</span> P vs Q · soal cerita · induktif → <b>kerjakan pakai jurus</b></div>' +
       '<div><span class="spd lama">🐢 LAMA 2–3 mnt</span> analitis banyak syarat · cerita berlapis → <b>isi tebakan, tandai ragu, putaran 2</b></div>' +
       '<div><span class="spd akhir">🎲 AKHIR</span> sisa waktu tipis → <b>tebak cerdas</b>, jangan ada yang kosong</div>' +
-      '<small>Benar 5 · salah 0 · kosong 0 → tidak ada minus. Materi di bawah sudah diurutkan dari yang paling cepat.</small>' }
+      '<small>Target cepat: TIU rata-rata ±60 dtk/soal (batas aman 90 dtk). Benar 5 · salah 0 · kosong 0 → tidak ada minus. Materi di bawah sudah diurutkan dari yang paling cepat.</small>' }
 ];
 
 window.LESSONS = [
@@ -546,7 +546,7 @@ window.LESSONS = [
     },
     steps: [
       { t: 'say', b: '<b>Fakta kunci TIU:</b> 35 soal · benar = 5 · salah = 0 · kosong = 0.<br>→ <b>Tidak ada minus</b>, dan <b>semua soal nilainya sama</b>: deret 15 detik = analitis 3 menit.<br>Jadi strateginya: <b>ambil dulu semua poin yang murah</b>, soal mahal belakangan.' },
-      { t: 'say', b: '<b>3 kelompok kecepatan:</b><br>⚡ <b>KILAT ≤ 30 dtk</b> — silogisme, kontraposisi/negasi, analogi kata, deret, figural, hitung yang opsinya berdekatan (cek satuan/sisa 9)<br>🟡 <b>SEDANG ≤ 90 dtk</b> — perbandingan P vs Q, soal cerita, penalaran induktif<br>🐢 <b>LAMA 2–3 mnt</b> — analitis posisi/jadwal dengan banyak syarat, soal cerita berlapis, figural rumit<br><small>Label ini ada di setiap materi TIU di peta belajar.</small>' },
+      { t: 'say', b: '<b>3 kelompok kecepatan:</b><br>⚡ <b>KILAT ≤ 30 dtk</b> — silogisme, kontraposisi/negasi, analogi kata, deret, figural, hitung yang opsinya berdekatan (cek satuan/sisa 9)<br>🟡 <b>SEDANG ≤ 60 dtk</b> — perbandingan P vs Q, soal cerita, penalaran induktif<br>🐢 <b>LAMA 2–3 mnt</b> — analitis posisi/jadwal dengan banyak syarat, soal cerita berlapis, figural rumit<br><small>Label ini ada di setiap materi TIU di peta belajar.</small>' },
       { t: 'pick', q: 'Soal: “2, 3, 5, 8, 12, 17, …”. Masuk kelompok mana?', opts: ['⚡ Kilat — kerjakan sekarang', '🟡 Sedang', '🐢 Lama — tunda'], ans: 0, why: 'Deret: selisih 1, 2, 3, 4, 5 → berikutnya +6 = 23. Belasan detik.' },
       { t: 'pick', q: 'Soal: “Tujuh kotak A–G disusun bertingkat dengan lima syarat… <b>Jika</b> C di atas E, manakah yang pasti benar?”', opts: ['⚡ Kilat — kerjakan sekarang', '🟡 Sedang', '🐢 Lama — tunda'], ans: 2, why: 'Analitis banyak syarat + syarat tambahan “jika…” = paling makan waktu. Isi tebakan, tandai, putaran 2.' },
       { t: 'pick', q: 'Soal: “P = 3/7, Q = 4/9. Hubungan P dan Q…”', opts: ['⚡ Kilat — kerjakan sekarang', '🟡 Sedang', '🐢 Lama — tunda'], ans: 0, why: 'Satu kali kali-silang (27 vs 28) → selesai. Perbandingan P vs Q bisa kilat kalau pakai jurus, bisa lama kalau dihitung tuntas.' },
@@ -554,7 +554,7 @@ window.LESSONS = [
       { t: 'elim', b: 'Kembali ke soal nomor 43. Coret dua jebakan “sayang waktu”.', bad: [0, 3], why: { 0: 'Jebakan “sudah terlanjur”: 3 menit di 1 soal = kehilangan 4–6 soal kilat', 3: 'Baca ulang tanpa titik awal = waktu habis di satu soal' } },
       { t: 'elim', b: 'Coret yang membuang poin.', bad: [1, 4], why: { 1: 'Kosong = pasti 0. Kalau waktu habis sebelum kembali, peluang poinnya hilang', 4: '“Tidak dapat ditentukan” harus dibuktikan, bukan tebakan otomatis' } },
       { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Tebakan terisi = tetap punya peluang poin. Ditandai = gampang dicari di putaran 2.' },
-      { t: 'say', b: '<b>Anggaran waktu</b> (SKD 100 menit, 110 soal):<br>TWK 30 soal × ±30 dtk = <b>±15 mnt</b><br>TKP 45 soal × ±25 dtk = <b>±20 mnt</b><br>TIU 35 soal × ≤90 dtk = <b>±50 mnt</b><br>Cadangan <b>±15 mnt</b> untuk soal yang ditandai.<br>Target putaran 1 TIU selesai dalam <b>±35 menit</b>.<br>2 menit terakhir masih ada yang belum yakin? Pakai jurus <b>Tebak Cerdas</b> (materi terakhir unit ini) — pastikan semua terisi.' },
+      { t: 'say', b: '<b>Target cepat yang wajar</b> (SKD 100 menit, 110 soal):<br>TWK 30 soal × ±20 dtk = <b>±10 mnt</b><br>TKP 45 soal × ±20 dtk = <b>±15 mnt</b><br>TIU 35 soal × ±60 dtk = <b>±35 mnt</b> (putaran 1)<br>→ semua terisi dalam <b>±60 menit</b>, sisa <b>±40 menit</b> untuk soal yang ditandai & cek ulang.<br><small>Batas aman kalau sedang lambat: TWK 30 dtk · TKP 25 dtk · TIU 90 dtk. Lewat dari itu = sudah keteteran.</small><br>2 menit terakhir masih ada yang belum yakin? Pakai jurus <b>Tebak Cerdas</b> — pastikan semua terisi.' },
       { t: 'tip', b: 'TIU: semua soal nilainya sama → ambil yang murah dulu. Kenali tipe 3 detik → ⚡/🟡 kerjakan, 🐢 atau 60 detik buntu → isi tebakan + tandai → putaran 2. Jangan pernah ada yang kosong.' }
     ]
   },

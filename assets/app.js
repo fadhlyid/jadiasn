@@ -672,9 +672,9 @@
       lim = Store.get('simLimit', 15);
       gb.innerHTML = mascotRow(`<b>Simulasi ${MU} · 5 opsi</b> seperti ujian asli. ${mode === 'tkp' ? 'Semua opsi punya skor <b>1–5</b>: kejar yang paling tinggi.' : 'Hanya <b>satu</b> jawaban benar (skor 5), sisanya 0.'}
           <div class="note">Cara cepat: baca kalimat terakhir (yang ditanya) → pindai <b>kata pertama</b> tiap opsi → coret yang ${mode === 'tkp' ? 'pasif/menolak/menunda' : 'ekstrem/apatis/melanggar hukum'} → pilih yang paling lengkap.</div>`) +
-        `<h3 class="gh">Batas waktu per soal</h3><div class="chips">${[[20, 'Pemanasan'], [15, 'Target ujian'], [10, 'Kilat']].map(([v, l]) =>
+        `<h3 class="gh">Batas waktu per soal</h3><div class="chips">${[[20, 'Batas aman'], [15, 'Target cepat'], [10, 'Kilat']].map(([v, l]) =>
           `<button class="chipbtn ${lim === v ? 'on' : ''}" data-v="${v}">${v} detik<small>${l}</small><small class="rec">${simBestText(mode, v) ? '🏆 ' + simBestText(mode, v) : ''}</small></button>`).join('')}</div>
-        <div class="card-note">⏱️ <b>Berapa idealnya di ujian?</b> TWK <b>±30 dtk</b> · TKP <b>±25 dtk</b> · TIU <b>≤90 dtk</b> per soal, sisakan ±15 mnt cadangan. Soal di sini lebih pendek dari soal asli, jadi latihannya dibuat lebih ketat: kalau di sini stabil di 15 dtk, di ujian akan terasa longgar.</div>`;
+        <div class="card-note">⏱️ <b>Target cepat di ujian:</b> TWK <b>±20 dtk</b> · TKP <b>±20 dtk</b> · TIU <b>±60 dtk</b> per soal → semua terisi ±60 mnt, sisa ±40 mnt untuk cek ulang. <small>(Batas aman: 30 · 25 · 90 dtk.)</small><br>Soal di sini lebih pendek dari soal asli, jadi <b>15 dtk di sini ≈ 20 dtk di ujian</b>.</div>`;
       $$('.chipbtn', gb).forEach(b => b.onclick = () => { Store.set('simLimit', +b.dataset.v); setup(); });
       $('#gf').innerHTML = `<div class="foot-row"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="go">MULAI ${ROUND} SOAL</button></div>`;
       $('#go').onclick = () => { deal(); $('#gf').innerHTML = ''; countdown(gb, begin); };
