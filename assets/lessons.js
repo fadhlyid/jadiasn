@@ -20,7 +20,7 @@ window.UNITS = [
       '<div><span class="spd sedang">🟡 SEDANG ≤60 dtk</span> P vs Q · soal cerita · induktif → <b>kerjakan pakai jurus</b></div>' +
       '<div><span class="spd lama">🐢 LAMA 2–3 mnt</span> analitis banyak syarat · cerita berlapis → <b>isi tebakan, tandai ragu, putaran 2</b></div>' +
       '<div><span class="spd akhir">🎲 AKHIR</span> sisa waktu tipis → <b>tebak cerdas</b>, jangan ada yang kosong</div>' +
-      '<small>Target cepat: TIU rata-rata ±60 dtk/soal (batas aman 90 dtk). Benar 5 · salah 0 · kosong 0 → tidak ada minus. Materi di bawah sudah diurutkan dari yang paling cepat.</small>' }
+      '<small>Target cepat: TIU rata-rata ±60 dtk/soal (batas aman 90 dtk). Benar 5, salah 0, kosong 0 → tidak ada minus. Materi di bawah sudah diurutkan dari yang paling cepat.</small>' }
 ];
 
 window.LESSONS = [
@@ -554,7 +554,7 @@ window.LESSONS = [
       { t: 'elim', b: 'Kembali ke soal nomor 43. Coret dua jebakan “sayang waktu”.', bad: [0, 3], why: { 0: 'Jebakan “sudah terlanjur”: 3 menit di 1 soal = kehilangan 4–6 soal kilat', 3: 'Baca ulang tanpa titik awal = waktu habis di satu soal' } },
       { t: 'elim', b: 'Coret yang membuang poin.', bad: [1, 4], why: { 1: 'Kosong = pasti 0. Kalau waktu habis sebelum kembali, peluang poinnya hilang', 4: '“Tidak dapat ditentukan” harus dibuktikan, bukan tebakan otomatis' } },
       { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Tebakan terisi = tetap punya peluang poin. Ditandai = gampang dicari di putaran 2.' },
-      { t: 'say', b: '<b>Target cepat yang wajar</b> (SKD 100 menit, 110 soal):<br>TWK 30 soal × ±20 dtk = <b>±10 mnt</b><br>TKP 45 soal × ±20 dtk = <b>±15 mnt</b><br>TIU 35 soal × ±60 dtk = <b>±35 mnt</b> (putaran 1)<br>→ semua terisi dalam <b>±60 menit</b>, sisa <b>±40 menit</b> untuk soal yang ditandai & cek ulang.<br><small>Batas aman kalau sedang lambat: TWK 30 dtk · TKP 25 dtk · TIU 90 dtk. Lewat dari itu = sudah keteteran.</small><br>2 menit terakhir masih ada yang belum yakin? Pakai jurus <b>Tebak Cerdas</b> — pastikan semua terisi.' },
+      { t: 'say', b: '<b>Target cepat yang wajar</b> (SKD 100 menit, 110 soal):<br>TWK 30 soal × ±20 dtk = <b>±10 mnt</b><br>TKP 45 soal × ±20 dtk = <b>±15 mnt</b><br>TIU 35 soal × ±60 dtk = <b>±35 mnt</b> (putaran 1)<br>→ semua terisi dalam <b>±60 menit</b>, sisa <b>±40 menit</b> untuk soal yang ditandai & cek ulang.<br><small>Batas aman kalau sedang lambat: TWK 30 dtk, TKP 25 dtk, TIU 90 dtk. Lewat dari itu = sudah keteteran.</small><br>2 menit terakhir masih ada yang belum yakin? Pakai jurus <b>Tebak Cerdas</b> — pastikan semua terisi.' },
       { t: 'tip', b: 'TIU: semua soal nilainya sama → ambil yang murah dulu. Kenali tipe 3 detik → ⚡/🟡 kerjakan, 🐢 atau 60 detik buntu → isi tebakan + tandai → putaran 2. Jangan pernah ada yang kosong.' }
     ]
   },
@@ -676,7 +676,7 @@ window.LESSONS = [
     id: 'tiu-pecahan', unit: 'tiu', speed: 'kilat', icon: '🍕', title: 'Pecahan Pivot & Tukar Persen',
     soal: { q: '37,5% dari 64 + 16% dari 25 = …', opts: ['26', '27', '28', '30', '32'], ans: 2 },
     steps: [
-      { t: 'say', b: 'Hafal pecahan pivot: <b>12,5% = 1/8 · 37,5% = 3/8 · 62,5% = 5/8 · 16,67% = 1/6 · 33,3% = 1/3 · 20% = 1/5</b>.<br>Jurus tukar: <b>a% dari b = b% dari a</b>.' },
+      { t: 'say', b: 'Hafal pecahan pivot: <b>12,5% = 1/8, 37,5% = 3/8, 62,5% = 5/8, 16,67% = 1/6, 33,3% = 1/3, 20% = 1/5</b>.<br>Jurus tukar: <b>a% dari b = b% dari a</b>.' },
       { t: 'tap', b: 'Ketuk dua bagian yang bisa “disulap”.', targets: ['37,5% dari 64', '16% dari 25'] },
       { t: 'say', b: '37,5% = <b>3/8</b> → 3/8 × 64 = <b>24</b><br>16% dari 25 = 25% dari 16 = ¼ × 16 = <b>4</b><br>24 + 4 = <b>28</b>' },
       { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Tanpa perkalian desimal. ±10 detik.' },
