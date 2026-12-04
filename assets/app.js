@@ -674,7 +674,7 @@
           <div class="note">Cara cepat: baca kalimat terakhir (yang ditanya) → pindai <b>kata pertama</b> tiap opsi → coret yang ${mode === 'tkp' ? 'pasif/menolak/menunda' : 'ekstrem/apatis/melanggar hukum'} → pilih yang paling lengkap.</div>`) +
         `<h3 class="gh">Batas waktu per soal</h3><div class="chips">${[[20, 'Pemanasan'], [15, 'Target ujian'], [10, 'Kilat']].map(([v, l]) =>
           `<button class="chipbtn ${lim === v ? 'on' : ''}" data-v="${v}">${v} detik<small>${l}</small><small class="rec">${simBestText(mode, v) ? '🏆 ' + simBestText(mode, v) : ''}</small></button>`).join('')}</div>
-        <div class="card-note">⏱️ <b>Berapa idealnya?</b> SKD rata-rata ±54 dtk/soal, tapi TIU butuh waktu lebih. Target realistis TKP & TWK <b>15–20 dtk</b> per soal. Soal asli lebih panjang dari soal di sini — kalau di sini stabil ≤10 dtk, di ujian 15 dtk akan terasa longgar.</div>`;
+        <div class="card-note">⏱️ <b>Berapa idealnya di ujian?</b> TWK <b>±30 dtk</b> · TKP <b>±25 dtk</b> · TIU <b>≤90 dtk</b> per soal, sisakan ±15 mnt cadangan. Soal di sini lebih pendek dari soal asli, jadi latihannya dibuat lebih ketat: kalau di sini stabil di 15 dtk, di ujian akan terasa longgar.</div>`;
       $$('.chipbtn', gb).forEach(b => b.onclick = () => { Store.set('simLimit', +b.dataset.v); setup(); });
       $('#gf').innerHTML = `<div class="foot-row"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="go">MULAI ${ROUND} SOAL</button></div>`;
       $('#go').onclick = () => { deal(); $('#gf').innerHTML = ''; countdown(gb, begin); };

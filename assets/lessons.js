@@ -554,7 +554,7 @@ window.LESSONS = [
       { t: 'elim', b: 'Kembali ke soal nomor 43. Coret dua jebakan “sayang waktu”.', bad: [0, 3], why: { 0: 'Jebakan “sudah terlanjur”: 3 menit di 1 soal = kehilangan 4–6 soal kilat', 3: 'Baca ulang tanpa titik awal = waktu habis di satu soal' } },
       { t: 'elim', b: 'Coret yang membuang poin.', bad: [1, 4], why: { 1: 'Kosong = pasti 0. Kalau waktu habis sebelum kembali, peluang poinnya hilang', 4: '“Tidak dapat ditentukan” harus dibuktikan, bukan tebakan otomatis' } },
       { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Tebakan terisi = tetap punya peluang poin. Ditandai = gampang dicari di putaran 2.' },
-      { t: 'say', b: '<b>Anggaran waktu</b> (SKD 100 menit, 110 soal): TKP ±25 mnt, TWK ±15 mnt → TIU dapat <b>±55 menit</b>.<br>Target putaran 1 TIU selesai dalam <b>±35 menit</b>; sisanya untuk soal yang ditandai.<br>2 menit terakhir masih ada yang belum yakin? Pakai jurus <b>Tebak Cerdas</b> (materi terakhir unit ini) — pastikan semua terisi.' },
+      { t: 'say', b: '<b>Anggaran waktu</b> (SKD 100 menit, 110 soal):<br>TWK 30 soal × ±30 dtk = <b>±15 mnt</b><br>TKP 45 soal × ±25 dtk = <b>±20 mnt</b><br>TIU 35 soal × ≤90 dtk = <b>±50 mnt</b><br>Cadangan <b>±15 mnt</b> untuk soal yang ditandai.<br>Target putaran 1 TIU selesai dalam <b>±35 menit</b>.<br>2 menit terakhir masih ada yang belum yakin? Pakai jurus <b>Tebak Cerdas</b> (materi terakhir unit ini) — pastikan semua terisi.' },
       { t: 'tip', b: 'TIU: semua soal nilainya sama → ambil yang murah dulu. Kenali tipe 3 detik → ⚡/🟡 kerjakan, 🐢 atau 60 detik buntu → isi tebakan + tandai → putaran 2. Jangan pernah ada yang kosong.' }
     ]
   },
