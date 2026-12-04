@@ -534,12 +534,12 @@
     view.innerHTML = `<div class="page"><h2 class="h">Main Kilat</h2>
       <h3 class="gh">⭐ Simulasi seperti ujian (5 opsi)</h3>
       ${['tkp', 'twk'].map(m => `<a class="game simcard c-${m === 'tkp' ? 'green' : 'red'}" href="#/main/sim/${m}"><span class="gi">🎯</span><div><b>Simulasi 5 Opsi · ${m.toUpperCase()}</b>
-        <small>${m === 'tkp' ? 'Skor 1–5 per opsi, seperti TKP asli.' : 'Satu jawaban benar, sisanya jebakan.'} Batas 15 detik per soal.</small>
-        <em>${simBestText(m, 15) ? 'Rekor 15 dtk: ' + simBestText(m, 15) : SIMS[m].length + ' soal'}</em></div></a>`).join('')}
+        <small>${m === 'tkp' ? 'Skor 1–5 per opsi, seperti TKP asli.' : 'Satu jawaban benar, sisanya jebakan.'} Batas 20 detik per soal.</small>
+        <em>${simBestText(m, 20) ? 'Rekor: ' + simBestText(m, 20) : SIMS[m].length + ' soal'}</em></div></a>`).join('')}
       <h3 class="gh">⚔️ Latih aturan penentu (2 opsi mirip)</h3>
       ${['tkp', 'twk'].map(m => `<a class="game duelcard c-${m === 'tkp' ? 'green' : 'red'}" href="#/main/duel/${m}"><span class="gi">⚔️</span><div><b>Duel Opsi · ${m.toUpperCase()}</b>
         <small>Dua opsi yang sama-sama terdengar baik — pilih yang skornya lebih tinggi sebelum waktu habis.${duelRawan(m) ? ` <b>${duelRawan(m)} duel rawan.</b>` : ''}</small>
-        <em>${duelBestText(m, 5) ? 'Rekor 5 dtk: ' + duelBestText(m, 5) : DUELS.filter(d => d.s === m).length + ' duel'}</em></div></a>`).join('')}
+        <em>${duelBestText(m, 20) ? 'Rekor: ' + duelBestText(m, 20) : DUELS.filter(d => d.s === m).length + ' duel'}</em></div></a>`).join('')}
       <h3 class="gh">Latih keyword</h3>${card('tkp')}${card('twk')}
       <h3 class="gh">Latih hitung</h3>
       <a class="game c-blue" href="#/main/hitung"><span class="gi">🧮</span><div><b>Hitung Kilat</b><small>× 11, kuadrat, persen, pecahan, deret — pakai keypad besar.</small><em>Rekor terbaik: ${Math.max(0, ...hb)}</em></div></a>
@@ -661,7 +661,7 @@
     mode = mode === 'twk' ? 'twk' : 'tkp';
     focusMode(true);
     const ROUND = 10, MU = mode.toUpperCase(), pool = SIMS[mode];
-    let q = [], i = 0, pts = 0, t0 = 0, state = 'idle', cur = null, lim = Store.get('simLimit', 15);
+    let q = [], i = 0, pts = 0, t0 = 0, state = 'idle', cur = null, lim = 20;
     const res = [];
     view.innerHTML = `<div class="game-play duel sim">
       <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar time"><i></i></div><span class="l-icon" id="gs"></span></div>
@@ -669,13 +669,9 @@
     $('.x', view).onclick = () => go('#/main');
     const gb = $('#gb');
     function setup() {
-      lim = Store.get('simLimit', 15);
       gb.innerHTML = mascotRow(`<b>Simulasi ${MU} · 5 opsi</b> seperti ujian asli. ${mode === 'tkp' ? 'Semua opsi punya skor <b>1–5</b>: kejar yang paling tinggi.' : 'Hanya <b>satu</b> jawaban benar (skor 5), sisanya 0.'}
           <div class="note">Cara cepat: baca kalimat terakhir (yang ditanya) → pindai <b>kata pertama</b> tiap opsi → coret yang ${mode === 'tkp' ? 'pasif/menolak/menunda' : 'ekstrem/apatis/melanggar hukum'} → pilih yang paling lengkap.</div>`) +
-        `<h3 class="gh">Batas waktu per soal</h3><div class="chips">${[[20, 'Batas aman'], [15, 'Target cepat'], [10, 'Kilat']].map(([v, l]) =>
-          `<button class="chipbtn ${lim === v ? 'on' : ''}" data-v="${v}">${v} detik<small>${l}</small><small class="rec">${simBestText(mode, v) ? '🏆 ' + simBestText(mode, v) : ''}</small></button>`).join('')}</div>
-        <div class="card-note">⏱️ <b>Target cepat di ujian:</b> TWK <b>±20 dtk</b> · TKP <b>±20 dtk</b> · TIU <b>±60 dtk</b> per soal → semua terisi ±60 mnt, sisa ±40 mnt untuk cek ulang. <small>(Batas aman: 30 · 25 · 90 dtk.)</small><br>Soal di sini lebih pendek dari soal asli, jadi <b>15 dtk di sini ≈ 20 dtk di ujian</b>.</div>`;
-      $$('.chipbtn', gb).forEach(b => b.onclick = () => { Store.set('simLimit', +b.dataset.v); setup(); });
+        `<div class="card-note">⏱️ <b>20 detik per soal</b>, sama dengan target cepat di ujian (TWK & TKP ±20 dtk).${simBestText(mode, 20) ? '<br>🏆 Rekormu: ' + simBestText(mode, 20) : ''}</div>`;
       $('#gf').innerHTML = `<div class="foot-row"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="go">MULAI ${ROUND} SOAL</button></div>`;
       $('#go').onclick = () => { deal(); $('#gf').innerHTML = ''; countdown(gb, begin); };
     }
@@ -771,7 +767,7 @@
     focusMode(true);
     const R = DUEL_RULES[mode], ROUND = 15, MU = mode.toUpperCase();
     const pool = DUELS.filter(d => d.s === mode);
-    let q = [], i = 0, right = 0, t0 = 0, state = 'idle', cur = null, lim = Store.get('duelLimit', 8), timer = null;
+    let q = [], i = 0, right = 0, t0 = 0, state = 'idle', cur = null, lim = 20, timer = null;
     const res = [];
     view.innerHTML = `<div class="game-play duel">
       <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar time"><i></i></div><span class="l-icon" id="gs"></span></div>
@@ -779,15 +775,12 @@
     $('.x', view).onclick = () => go('#/main');
     const gb = $('#gb');
     function setup() {
-      lim = Store.get('duelLimit', 8);
       const rw = duelRawan(mode);
       gb.innerHTML = mascotRow(`<b>Duel Opsi ${MU}</b>: dua opsi yang sama-sama terdengar baik. Pilih yang <b>skornya lebih tinggi</b> sebelum waktu habis.
-          <div class="note">Cara ≤ 5 detik: baca situasi → bandingkan <b>kata pembeda</b> (yang ditebalkan) → pakai aturan penentu.</div>
+          <div class="note">Cara cepat: baca situasi → bandingkan <b>kata pembeda</b> (yang ditebalkan) → pakai aturan penentu.</div>
           ${rw ? `<div class="note">🎯 ${rw} duel yang pernah salah akan muncul lagi.</div>` : ''}`) +
-        `<h3 class="gh">Batas waktu per soal</h3><div class="chips">${[[8, 'Pemanasan'], [5, 'Target ujian'], [3, 'Level dewa']].map(([v, l]) =>
-          `<button class="chipbtn ${lim === v ? 'on' : ''}" data-v="${v}">${v} detik<small>${l}</small><small class="rec">${duelBestText(mode, v) ? '🏆 ' + duelBestText(mode, v) : ''}</small></button>`).join('')}</div>
+        `<div class="card-note">⏱️ <b>20 detik per soal</b>${duelBestText(mode, 20) ? ' · 🏆 Rekormu: ' + duelBestText(mode, 20) : ''}</div>
         <h3 class="gh">Aturan penentu ${MU}</h3><ol class="rules">${R.map(r => `<li><b>${r[0]}</b> — ${r[1]}</li>`).join('')}</ol>`;
-      $$('.chipbtn', gb).forEach(b => b.onclick = () => { Store.set('duelLimit', +b.dataset.v); setup(); });
       $('#gf').innerHTML = `<div class="foot-row"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="go">MULAI ${ROUND} DUEL</button></div>`;
       $('#go').onclick = () => { deal(); $('#gf').innerHTML = ''; countdown(gb, begin); };
       $('#gs').textContent = '';
@@ -863,7 +856,7 @@
       const worst = Object.keys(byRule).sort((a, b) => byRule[b] - byRule[a])[0];
       view.innerHTML = `<div class="finish">${MASCOT('happy')}<h1>${rec ? '🏆 Rekor baru!' : 'Duel selesai!'}</h1>
         <div class="tiles"><div class="tile g"><small>BENAR</small><b>${right}/${n}</b></div><div class="tile b"><small>RATA-RATA</small><b>${avg.toFixed(1)}s</b></div><div class="tile y"><small>≤ 5 DTK</small><b>${fast}</b></div></div>
-        <p class="muted small">${MU} · batas ${lim} detik · +${xp} XP${okT.length && avg <= 5 && right >= 13 && lim > 3 ? ' · Siap naik ke batas ' + (lim === 8 ? 5 : 3) + ' detik!' : ''}</p>
+        <p class="muted small">${MU} · batas ${lim} detik · +${xp} XP</p>
         ${worst ? `<div class="card-note">🔎 Paling sering salah di <b>aturan #${worst} · ${R[worst - 1][0]}</b> — ${R[worst - 1][1]}</div>` : ''}
         ${wrong.length ? `<div class="wrongs list"><b>Pembahasan yang salah:</b>${wrong.map(r => `<div><small>${esc(r.d.c)}</small><br>✓ ${esc(r.d.w)} <small>· #${r.d.r}</small></div>`).join('')}</div>` : '<p class="muted">Sempurna! Coba batas waktu lebih ketat.</p>'}
         <div class="finish-btns"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="again">DUEL LAGI</button><a class="btn ghost" href="#/main">SELESAI</a></div></div>`;
