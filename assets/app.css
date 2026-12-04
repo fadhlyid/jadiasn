@@ -450,3 +450,10 @@ body.focus #view { padding-bottom: 0; }
 .est-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; width: 100%; }
 .est-opt { display: flex; align-items: center; gap: 10px; justify-content: flex-start; padding: 14px 12px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 4px 0 var(--line); font-size: 20px; font-weight: 800; color: inherit; }
 .est-opt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+
+/* contoh di balik kartu */
+.fc-x { width: 100%; text-align: left; font-size: 15px; line-height: 1.5; background: rgba(28,176,246,.1); border: 2px solid rgba(28,176,246,.35); border-radius: 14px; padding: 10px 12px; }
+.fc-x b { display: block; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: var(--blue, #1cb0f6); margin-bottom: 2px; }
+.fc-back:has(.fc-x) { gap: 8px; padding: 16px 18px; }
+.fc-back:has(.fc-x) .fc-a { font-size: 18px; line-height: 1.4; }
+@media (max-height: 700px) { .fc-back:has(.fc-x) .fc-a { font-size: 16px; } .fc-x { font-size: 14px; padding: 8px 10px; } }

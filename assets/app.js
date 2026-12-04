@@ -422,7 +422,7 @@
         $('#rf').innerHTML = `<div class="foot-row"><button class="btn big blue" id="flip">LIHAT JAWABAN</button></div>`;
         $('#flip').onclick = flip;
       }
-      $('.fc-back', fc).innerHTML = `<small>${esc(it.c.f)}</small><div class="fc-a">${it.c.b}</div>`;
+      $('.fc-back', fc).innerHTML = `<small>${esc(it.c.f)}</small><div class="fc-a">${it.c.b}</div>${it.c.x ? `<div class="fc-x"><b>Contoh</b>${esc(it.c.x)}</div>` : ''}`;
     }
     function choose(good) {
       if (flipped) return;
