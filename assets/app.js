@@ -533,16 +533,16 @@
       <em>Rekor: ${b['kata_' + m] || 0}</em></div></a>`;
     view.innerHTML = `<div class="page"><h2 class="h">Main Kilat</h2>
       <h3 class="gh">⭐ Simulasi seperti ujian (5 opsi)</h3>
-      ${['tkp', 'twk'].map(m => `<a class="game simcard c-${m === 'tkp' ? 'green' : 'red'}" href="#/main/sim/${m}"><span class="gi">🎯</span><div><b>Simulasi 5 Opsi · ${m.toUpperCase()}</b>
-        <small>${m === 'tkp' ? 'Skor 1–5 per opsi, seperti TKP asli.' : 'Satu jawaban benar, sisanya jebakan.'} Batas 20 detik per soal.</small>
-        <em>${simBestText(m, 20) ? 'Rekor: ' + simBestText(m, 20) : SIMS[m].length + ' soal'}</em></div></a>`).join('')}
+      ${['tkp', 'twk', 'tiu'].map(m => `<a class="game simcard c-${SIM_COLOR[m]}" href="#/main/sim/${m}"><span class="gi">🎯</span><div><b>Simulasi 5 Opsi · ${m.toUpperCase()}</b>
+        <small>${m === 'tkp' ? 'Skor 1–5 per opsi, seperti TKP asli.' : m === 'tiu' ? 'Logika, deret, analogi, hitung & soal cerita.' : 'Satu jawaban benar, sisanya jebakan.'} Batas ${SIM_LIM[m]} detik per soal.</small>
+        <em>${simBestText(m, SIM_LIM[m]) ? 'Rekor: ' + simBestText(m, SIM_LIM[m]) : SIMS[m].length + ' soal'}</em></div></a>`).join('')}
       <h3 class="gh">⚔️ Latih aturan penentu (2 opsi mirip)</h3>
       ${['tkp', 'twk'].map(m => `<a class="game duelcard c-${m === 'tkp' ? 'green' : 'red'}" href="#/main/duel/${m}"><span class="gi">⚔️</span><div><b>Duel Opsi · ${m.toUpperCase()}</b>
         <small>Dua opsi yang sama-sama terdengar baik — pilih yang skornya lebih tinggi sebelum waktu habis.${duelRawan(m) ? ` <b>${duelRawan(m)} duel rawan.</b>` : ''}</small>
         <em>${duelBestText(m, 20) ? 'Rekor: ' + duelBestText(m, 20) : DUELS.filter(d => d.s === m).length + ' duel'}</em></div></a>`).join('')}
       <h3 class="gh">Latih keyword</h3>${card('tkp')}${card('twk')}
       <h3 class="gh">Latih hitung</h3>
-      <a class="game c-blue" href="#/main/hitung"><span class="gi">🧮</span><div><b>Hitung Kilat</b><small>× 11, kuadrat, persen, pecahan, deret — pakai keypad besar.</small><em>Rekor terbaik: ${Math.max(0, ...hb)}</em></div></a>
+      <a class="game c-blue" href="#/main/hitung"><span class="gi">🧮</span><div><b>Hitung Kilat</b><small>Estimasi pilihan ganda + angka wajib hafal (persen, pecahan, kuadrat, akar).</small><em>Rekor terbaik: ${Math.max(0, ...hb)}</em></div></a>
       <p class="muted center small">Main 2–3 ronde tiap hari. Targetnya refleks: lihat keyword → langsung tahu skornya.</p></div>`;
   }
 
@@ -657,22 +657,26 @@
     const r = Store.get('best', {})['sim_' + mode + '_' + lim];
     return r ? `${r.p}/${r.max} poin · ${r.t.toFixed(1)} dtk` : '';
   }
+  const SIM_LIM = { tkp: 20, twk: 20, tiu: 60 }, SIM_COLOR = { tkp: 'green', twk: 'red', tiu: 'blue' };
   function gameSim(mode) {
-    mode = mode === 'twk' ? 'twk' : 'tkp';
+    mode = SIM_LIM[mode] ? mode : 'tkp';
     focusMode(true);
     const ROUND = 10, MU = mode.toUpperCase(), pool = SIMS[mode];
-    let q = [], i = 0, pts = 0, t0 = 0, state = 'idle', cur = null, lim = 20;
-    const res = [];
+    let q = [], i = 0, pts = 0, t0 = 0, state = 'idle', cur = null, lim = SIM_LIM[mode];
+    const res = [], BTN = { tkp: 'green', twk: 'red', tiu: 'blue' }[mode];
     view.innerHTML = `<div class="game-play duel sim">
       <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar time"><i></i></div><span class="l-icon" id="gs"></span></div>
       <div class="g-body" id="gb"></div><div class="l-foot" id="gf"></div></div>`;
     $('.x', view).onclick = () => go('#/main');
     const gb = $('#gb');
     function setup() {
+      const tip = mode === 'tiu'
+        ? 'Cara cepat: kenali tipe soal (3 detik) → pakai jurusnya → buntu? coret yang mustahil, pilih tebakan terbaik. Jangan pernah kosong.'
+        : `Cara cepat: baca kalimat terakhir (yang ditanya) → pindai <b>kata pertama</b> tiap opsi → coret yang ${mode === 'tkp' ? 'pasif/menolak/menunda' : 'ekstrem/apatis/melanggar hukum'} → pilih yang paling lengkap.`;
       gb.innerHTML = mascotRow(`<b>Simulasi ${MU} · 5 opsi</b> seperti ujian asli. ${mode === 'tkp' ? 'Semua opsi punya skor <b>1–5</b>: kejar yang paling tinggi.' : 'Hanya <b>satu</b> jawaban benar (skor 5), sisanya 0.'}
-          <div class="note">Cara cepat: baca kalimat terakhir (yang ditanya) → pindai <b>kata pertama</b> tiap opsi → coret yang ${mode === 'tkp' ? 'pasif/menolak/menunda' : 'ekstrem/apatis/melanggar hukum'} → pilih yang paling lengkap.</div>`) +
-        `<div class="card-note">⏱️ <b>20 detik per soal</b>, sama dengan target cepat di ujian (TWK & TKP ±20 dtk).${simBestText(mode, 20) ? '<br>🏆 Rekormu: ' + simBestText(mode, 20) : ''}</div>`;
-      $('#gf').innerHTML = `<div class="foot-row"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="go">MULAI ${ROUND} SOAL</button></div>`;
+          <div class="note">${tip}</div>`) +
+        `<div class="card-note">⏱️ <b>${lim} detik per soal</b>, sama dengan target cepat ${mode === 'tiu' ? 'TIU' : 'TWK & TKP'} di ujian.${simBestText(mode, lim) ? '<br>🏆 Rekormu: ' + simBestText(mode, lim) : ''}</div>`;
+      $('#gf').innerHTML = `<div class="foot-row"><button class="btn big ${BTN}" id="go">MULAI ${ROUND} SOAL</button></div>`;
       $('#go').onclick = () => { deal(); $('#gf').innerHTML = ''; countdown(gb, begin); };
     }
     function deal() {
@@ -686,7 +690,7 @@
       const d = q[i];
       cur = { d, opts: shuffle(d.o.slice()) };
       $('#gs').textContent = `${i + 1}/${q.length}`;
-      gb.innerHTML = `<div class="duel-ctx"><small>${aspekName(mode, d.a)}</small><div class="sim-q">${esc(d.q)}</div></div>
+      gb.innerHTML = `<div class="duel-ctx"><small>${aspekName(mode, d.a)}</small><div class="sim-q">${esc(d.q).replace(/\n/g, '<br>')}</div></div>
         <div class="duel-opts">${cur.opts.map((o, k) => `<button class="duel-opt" data-k="${k}"><span class="ol">${'ABCDE'[k]}</span><span class="dt">${esc(o.t)}</span></button>`).join('')}</div><div id="dfb"></div>`;
       $$('.duel-opt', gb).forEach(b => b.onclick = () => answer(+b.dataset.k));
       $('#gf').innerHTML = '';
@@ -737,17 +741,17 @@
       const pct = Math.round(pts / max * 100);
       view.innerHTML = `<div class="finish">${MASCOT(pct >= 80 ? 'happy' : 'calm')}<h1>${rec ? '🏆 Rekor baru!' : 'Simulasi selesai!'}</h1>
         <div class="tiles"><div class="tile g"><small>POIN</small><b>${pts}/${max}</b></div><div class="tile b"><small>RATA-RATA</small><b>${avg.toFixed(1)}s</b></div><div class="tile y"><small>SKOR 5</small><b>${five}/${n}</b></div></div>
-        <p class="muted small">${MU} · batas ${lim} detik · ${pct}% · +${xp} XP${pct >= 85 && lim > 10 ? ' · Siap turun ke ' + (lim === 20 ? 15 : 10) + ' detik!' : ''}</p>
-        ${mode === 'tkp' ? `<div class="card-note">📊 Setara ±${Math.round(pts / n * 45)} poin TKP dari 45 soal (passing grade TKP terakhir: 166).</div>` : `<div class="card-note">📊 Setara ±${Math.round(five / n * 30) * 5} poin TWK dari 30 soal (passing grade TWK terakhir: 65).</div>`}
-        ${miss.length ? `<div class="wrongs list"><b>Yang belum skor 5:</b>${miss.map(r => `<div><small>${esc(r.d.q)}</small><br>✓ ${esc(r.d.o[0].t)}${mode === 'tkp' ? ` <small>· kamu dapat ${r.v}</small>` : ''}</div>`).join('')}</div>` : '<p class="muted">Sempurna! Coba batas waktu lebih ketat.</p>'}
-        <div class="finish-btns"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="again">SIMULASI LAGI</button><a class="btn ghost" href="#/main">SELESAI</a></div></div>`;
+        <p class="muted small">${MU} · batas ${lim} detik · ${pct}% · +${xp} XP</p>
+        ${mode === 'tkp' ? `<div class="card-note">📊 Setara ±${Math.round(pts / n * 45)} poin TKP dari 45 soal (passing grade TKP terakhir: 166).</div>` : mode === 'tiu' ? `<div class="card-note">📊 Setara ±${Math.round(five / n * 35) * 5} poin TIU dari 35 soal (passing grade TIU terakhir: 80).</div>` : `<div class="card-note">📊 Setara ±${Math.round(five / n * 30) * 5} poin TWK dari 30 soal (passing grade TWK terakhir: 65).</div>`}
+        ${miss.length ? `<div class="wrongs list"><b>Yang belum skor 5:</b>${miss.map(r => `<div><small>${esc(r.d.q).replace(/\n/g, ' ')}</small><br>✓ ${esc(r.d.o[0].t)}${mode === 'tiu' ? `<br><small>🔑 ${esc(r.d.k)}</small>` : ''}${mode === 'tkp' ? ` <small>· kamu dapat ${r.v}</small>` : ''}</div>`).join('')}</div>` : '<p class="muted">Sempurna! Pertahankan.</p>'}
+        <div class="finish-btns"><button class="btn big ${BTN}" id="again">SIMULASI LAGI</button><a class="btn ghost" href="#/main">SELESAI</a></div></div>`;
       $('#again').onclick = () => { cleanups.forEach(f => f()); cleanups = []; gameSim(mode); };
     }
     setup();
   }
 
   /* ================= DUEL OPSI ================= */
-  const aspekName = (s, id) => { const a = KEYWORDS[s].find(x => x.id === id); return a ? a.icon + ' ' + a.name : id; };
+  const aspekName = (s, id) => { if (s === 'tiu') return (window.SIM_TIU_ASPEK || {})[id] || id; const a = KEYWORDS[s].find(x => x.id === id); return a ? a.icon + ' ' + a.name : id; };
   // tebalkan kata pertama yang BERBEDA dari opsi lawan (di situlah penentunya)
   const verbBold = (o, other) => {
     const a = o.split(' '), b = other.split(' ');
@@ -1027,7 +1031,7 @@
   const routes = [
     [/^#?\/?$/, viewPath], [/^#\/lesson\/([\w-]+)$/, viewLesson],
     [/^#\/kartu$/, viewDecks], [/^#\/kartu\/([\w-]+)$/, viewReview],
-    [/^#\/main$/, viewGames], [/^#\/main\/kata(?:\/(tkp|twk|mix))?$/, gameKata], [/^#\/main\/hitung$/, gameHitung], [/^#\/main\/duel\/(tkp|twk)$/, gameDuel], [/^#\/main\/sim\/(tkp|twk)$/, gameSim],
+    [/^#\/main$/, viewGames], [/^#\/main\/kata(?:\/(tkp|twk|mix))?$/, gameKata], [/^#\/main\/hitung$/, gameHitung], [/^#\/main\/duel\/(tkp|twk)$/, gameDuel], [/^#\/main\/sim\/(tkp|twk|tiu)$/, gameSim],
     [/^#\/kamus$/, viewKamus], [/^#\/profil$/, viewProfil]
   ];
   function route() {

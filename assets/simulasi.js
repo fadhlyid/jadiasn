@@ -1,6 +1,6 @@
 /* Simulasi 5 opsi seperti ujian asli.
    TKP: opsi ditulis urut skor 5,4,3,2,1 (diacak saat tampil).
-   TWK: opsi pertama = jawaban benar (skor 5), sisanya skor 0. */
+   TWK & TIU: opsi pertama = jawaban benar (skor 5), sisanya skor 0. */
 (function () {
   const TKP = [
     ['pelayanan', 'Anda bertugas di loket pelayanan KTP. Seorang lansia datang tanpa membawa fotokopi KK yang menjadi syarat, padahal rumahnya cukup jauh dari kantor. Sikap Anda…', [
@@ -645,8 +645,208 @@
       'Memintanya menyampaikan usulan di luar rapat saja agar waktu rapat tidak habis'], 'Setiap pendapat dihargai dan ditimbang setara.']
   );
 
-  const S = { tkp: [], twk: [] };
+  /* TIU: opsi pertama = jawaban benar (skor 5), sisanya 0. Baris baru di soal pakai \n. */
+  const PQ = ['P > Q', 'P < Q', 'P = Q', 'P = 2Q', 'Hubungan P dan Q tidak dapat ditentukan'];
+  const pq = (benar) => [benar, ...PQ.filter(x => x !== benar)];
+  const TIU = [
+    // ---- silogisme ----
+    ['silogisme', 'Semua pegawai negeri wajib mengikuti apel pagi.\nSebagian pegawai negeri bertugas di lapangan.\nSimpulan yang tepat adalah…', [
+      'Sebagian yang bertugas di lapangan wajib mengikuti apel pagi',
+      'Semua yang bertugas di lapangan wajib mengikuti apel pagi',
+      'Sebagian pegawai negeri tidak wajib mengikuti apel pagi',
+      'Semua yang wajib mengikuti apel pagi bertugas di lapangan',
+      'Tidak dapat ditarik simpulan yang pasti'], 'Coret "pegawai negeri" (muncul 2×). Ada kata "sebagian" → simpulan ikut "sebagian".'],
+    ['silogisme', 'Semua atlet rajin berlatih.\nSemua yang rajin berlatih memiliki stamina baik.\nSimpulan yang tepat adalah…', [
+      'Semua atlet memiliki stamina baik',
+      'Semua yang memiliki stamina baik adalah atlet',
+      'Sebagian atlet tidak rajin berlatih',
+      'Tidak ada atlet yang memiliki stamina baik',
+      'Tidak dapat ditarik simpulan yang pasti'], 'Coret "rajin berlatih" → Semua atlet memiliki stamina baik. Jangan dibalik.'],
+    ['silogisme', 'Tidak ada dokter yang ceroboh.\nSebagian perawat ceroboh.\nSimpulan yang tepat adalah…', [
+      'Sebagian perawat bukan dokter',
+      'Semua perawat bukan dokter',
+      'Sebagian dokter adalah perawat',
+      'Tidak ada perawat yang menjadi dokter',
+      'Tidak dapat ditarik simpulan yang pasti'], 'Coret "ceroboh". "Tidak" dan "sebagian" sama-sama menular → Sebagian perawat bukan dokter.'],
+    ['silogisme', 'Sebagian siswa suka matematika.\nSebagian siswa suka fisika.\nSimpulan yang tepat adalah…', [
+      'Tidak dapat ditarik simpulan yang pasti',
+      'Sebagian siswa suka matematika dan fisika',
+      'Semua siswa suka matematika atau fisika',
+      'Siswa yang suka matematika pasti suka fisika',
+      'Tidak ada siswa yang suka keduanya'], 'Dua premis sama-sama "sebagian" → tidak dapat disimpulkan.'],
+    ['silogisme', 'Semua mamalia bernapas dengan paru-paru.\nPaus adalah mamalia.\nSimpulan yang tepat adalah…', [
+      'Paus bernapas dengan paru-paru',
+      'Paus bernapas dengan insang',
+      'Semua yang bernapas dengan paru-paru adalah paus',
+      'Sebagian paus bernapas dengan insang',
+      'Tidak dapat ditarik simpulan yang pasti'], 'Coret "mamalia" → Paus bernapas dengan paru-paru. Pakai logika soal, bukan pengetahuan umum.'],
+    ['silogisme', 'Semua peserta yang lulus SKD mengikuti tes SKB.\nRina tidak mengikuti tes SKB.\nSimpulan yang tepat adalah…', [
+      'Rina tidak lulus SKD',
+      'Rina lulus SKD',
+      'Rina belum mendaftar SKD',
+      'Rina mungkin saja lulus SKD',
+      'Tidak dapat ditarik simpulan yang pasti'], 'Lulus → ikut SKB. Tidak ikut SKB → pasti tidak lulus (balik + tidak-kan).'],
+    ['silogisme', 'Semua buku di rak A berbahasa Inggris.\nSebagian buku berbahasa Inggris adalah kamus.\nSimpulan yang tepat adalah…', [
+      'Tidak dapat ditarik simpulan yang pasti',
+      'Sebagian buku di rak A adalah kamus',
+      'Semua buku di rak A adalah kamus',
+      'Semua kamus berada di rak A',
+      'Tidak ada buku di rak A yang berupa kamus'], 'Jebakan: buku berbahasa Inggris yang berupa kamus belum tentu yang ada di rak A → tidak dapat disimpulkan.'],
+    ['silogisme', 'Semua karyawan yang disiplin mendapat bonus.\nSebagian karyawan bagian keuangan disiplin.\nSimpulan yang tepat adalah…', [
+      'Sebagian karyawan bagian keuangan mendapat bonus',
+      'Semua karyawan bagian keuangan mendapat bonus',
+      'Sebagian karyawan bagian keuangan tidak mendapat bonus',
+      'Semua yang mendapat bonus adalah karyawan keuangan',
+      'Tidak dapat ditarik simpulan yang pasti'], 'Coret "disiplin". Ada "sebagian" → Sebagian karyawan bagian keuangan mendapat bonus.'],
+    // ---- logika ----
+    ['logika', 'Jika hujan turun, maka jalanan licin.\nJalanan tidak licin.\nSimpulan yang tepat adalah…', [
+      'Hujan tidak turun',
+      'Hujan turun',
+      'Jalanan sedang basah',
+      'Hujan turun tetapi jalanan kering',
+      'Tidak dapat ditarik simpulan yang pasti'], 'p → q, tidak q ⇒ tidak p (modus tollens).'],
+    ['logika', 'Negasi dari "Semua peserta membawa kartu ujian" adalah…', [
+      'Ada peserta yang tidak membawa kartu ujian',
+      'Semua peserta tidak membawa kartu ujian',
+      'Tidak ada peserta yang membawa kartu ujian',
+      'Beberapa peserta membawa kartu ujian',
+      'Ada peserta yang membawa kartu ujian'], 'Negasi "semua" → "ada/beberapa … yang tidak".'],
+    ['logika', 'Pernyataan yang setara dengan "Jika Andi rajin belajar, maka ia lulus ujian" adalah…', [
+      'Jika Andi tidak lulus ujian, maka ia tidak rajin belajar',
+      'Jika Andi lulus ujian, maka ia rajin belajar',
+      'Jika Andi tidak rajin belajar, maka ia tidak lulus ujian',
+      'Andi rajin belajar dan ia tidak lulus ujian',
+      'Andi rajin belajar atau ia lulus ujian'], 'Setara = kontraposisi: balik + tidak-kan keduanya.'],
+    ['logika', 'Negasi dari "Jika harga naik, maka permintaan turun" adalah…', [
+      'Harga naik dan permintaan tidak turun',
+      'Jika harga tidak naik, maka permintaan tidak turun',
+      'Harga tidak naik dan permintaan turun',
+      'Jika permintaan turun, maka harga naik',
+      'Harga tidak naik atau permintaan tidak turun'], 'Negasi "jika p maka q" = "p DAN tidak q".'],
+    ['logika', 'Negasi dari "Budi membawa payung dan jas hujan" adalah…', [
+      'Budi tidak membawa payung atau tidak membawa jas hujan',
+      'Budi tidak membawa payung dan tidak membawa jas hujan',
+      'Budi membawa payung atau membawa jas hujan',
+      'Budi tidak membawa payung tetapi membawa jas hujan',
+      'Jika Budi membawa payung, maka ia membawa jas hujan'], '"dan" berubah jadi "atau", lalu tiap bagian ditidakkan.'],
+    ['logika', 'Jika saya lapar, maka saya makan.\nJika saya makan, maka saya mengantuk.\nSimpulan yang tepat adalah…', [
+      'Jika saya lapar, maka saya mengantuk',
+      'Jika saya mengantuk, maka saya lapar',
+      'Jika saya tidak lapar, maka saya tidak mengantuk',
+      'Saya lapar dan saya tidak mengantuk',
+      'Jika saya makan, maka saya lapar'], 'p → q, q → r ⇒ p → r. Coret kata yang sama ("makan").'],
+    ['logika', 'Ani pergi ke pasar atau ke perpustakaan.\nAni tidak pergi ke pasar.\nSimpulan yang tepat adalah…', [
+      'Ani pergi ke perpustakaan',
+      'Ani tidak pergi ke perpustakaan',
+      'Ani pergi ke pasar dan perpustakaan',
+      'Ani tinggal di rumah saja',
+      'Tidak dapat ditarik simpulan yang pasti'], '"p atau q", bukan p ⇒ pasti q.'],
+    ['logika', 'Negasi dari "Beberapa pegawai datang terlambat" adalah…', [
+      'Semua pegawai tidak datang terlambat',
+      'Beberapa pegawai tidak datang terlambat',
+      'Semua pegawai datang terlambat',
+      'Ada pegawai yang datang tepat waktu',
+      'Tidak semua pegawai datang terlambat'], 'Negasi "beberapa" → "semua … tidak" (= tidak ada yang).'],
+    // ---- analogi & kata ----
+    ['analogi', 'DOKTER : STETOSKOP = … : …', [
+      'Tukang kayu : gergaji',
+      'Pasien : obat',
+      'Guru : murid',
+      'Rumah sakit : perawat',
+      'Petani : sawah'], 'Kalimat penghubung: "dokter bekerja memakai stetoskop" → tukang kayu bekerja memakai gergaji.'],
+    ['analogi', 'PANAS : DINGIN = TINGGI : …', [
+      'Rendah', 'Panjang', 'Besar', 'Atas', 'Jauh'], 'Hubungan lawan kata (antonim).'],
+    ['analogi', 'AIR : HAUS = MAKANAN : …', [
+      'Lapar', 'Kenyang', 'Minum', 'Nasi', 'Dapur'], 'Air menghilangkan haus → makanan menghilangkan lapar.'],
+    ['analogi', 'PENA : MENULIS = GUNTING : …', [
+      'Memotong', 'Kertas', 'Tajam', 'Menjahit', 'Besi'], 'Alat : fungsinya.'],
+    ['analogi', 'BENIH : POHON = … : …', [
+      'Telur : ayam',
+      'Daun : ranting',
+      'Sapi : susu',
+      'Kayu : meja',
+      'Ikan : kolam'], 'Benih tumbuh menjadi pohon secara alami → telur menetas menjadi ayam. Kayu : meja itu dibuat manusia.'],
+    ['analogi', 'MOBIL : BENSIN = MANUSIA : …', [
+      'Makanan', 'Pakaian', 'Rumah', 'Kendaraan', 'Pekerjaan'], 'Sumber tenaga: mobil butuh bensin, manusia butuh makanan.'],
+    ['analogi', 'Pasangan kata yang hubungannya sama dengan KAKI : SEPATU adalah…', [
+      'Kepala : topi',
+      'Tangan : jari',
+      'Mata : melihat',
+      'Baju : celana',
+      'Kaki : berjalan'], 'Bagian tubuh : benda yang dipakai di bagian itu.'],
+    ['analogi', 'Sinonim (persamaan kata) dari CERMAT adalah…', [
+      'Teliti', 'Cepat', 'Cerdas', 'Cekatan', 'Cermin'], 'Cermat = teliti, hati-hati. Jebakan: kata yang bunyinya mirip (cermin, cerdas).'],
+    ['analogi', 'Antonim (lawan kata) dari NISBI adalah…', [
+      'Mutlak', 'Relatif', 'Nyata', 'Abadi', 'Sementara'], 'Nisbi = relatif → lawannya mutlak. "Relatif" itu sinonim, jebakan.'],
+    // ---- deret ----
+    ['deret', '3, 7, 11, 15, 19, …', ['23', '21', '22', '24', '25'], 'Selisih tetap +4 → 19 + 4 = 23.'],
+    ['deret', '2, 6, 18, 54, …', ['162', '108', '148', '158', '216'], 'Selisih tidak tetap → cek rasio: × 3 → 54 × 3 = 162.'],
+    ['deret', '1, 4, 9, 16, 25, …', ['36', '30', '32', '35', '49'], 'Bilangan kuadrat 1², 2², …, 5² → 6² = 36.'],
+    ['deret', '5, 8, 7, 10, 9, 12, …', ['11', '10', '13', '14', '15'], 'Pola +3, −1 bergantian → 12 − 1 = 11.'],
+    ['deret', '2, 3, 5, 8, 12, 17, …', ['23', '21', '22', '24', '25'], 'Selisih naik 1, 2, 3, 4, 5 → berikutnya +6 → 23.'],
+    ['deret', '100, 95, 85, 70, 50, …', ['25', '20', '30', '35', '40'], 'Selisih −5, −10, −15, −20 → berikutnya −25 → 25.'],
+    ['deret', '4, 10, 6, 12, 8, 14, …', ['10', '16', '12', '9', '18'], 'Lompat: suku ganjil 4, 6, 8 → berikutnya 10.'],
+    ['deret', '3, 6, 12, 24, …, 96\nAngka yang hilang adalah…', ['48', '36', '42', '44', '72'], 'Rasio × 2 → 24 × 2 = 48 (cek: 48 × 2 = 96).'],
+    ['deret', 'A, C, E, G, …', ['I', 'H', 'J', 'K', 'F'], 'Lompat 1 huruf (+2): G(7) + 2 = I(9).'],
+    ['deret', 'B, E, H, K, …', ['N', 'M', 'O', 'L', 'P'], '+3: B2, E5, H8, K11 → 14 = N (patokan O = 15, mundur 1).'],
+    ['deret', 'Z, X, V, T, …', ['R', 'S', 'Q', 'P', 'U'], 'Mundur 2: T(20) − 2 = 18 = R.'],
+    // ---- hitung cepat ----
+    ['hitung', '25% dari 480 adalah…', ['120', '96', '100', '140', '160'], '25% = ÷ 4 → 480 ÷ 4 = 120.'],
+    ['hitung', '12,5% dari 640 adalah…', ['80', '64', '72', '96', '128'], '12,5% = ÷ 8 → 640 ÷ 8 = 80.'],
+    ['hitung', '49,8 × 20,1 ≈ …', ['1.001', '601', '801', '1.201', '1.401'], 'Bulatkan: 50 × 20 = 1.000 → opsi terdekat 1.001.'],
+    ['hitung', '75% dari 3/4 dari 160 adalah…', ['90', '80', '100', '110', '120'], '3/4 dari 160 = 120, lalu 75% (= 3/4) dari 120 = 90.'],
+    ['hitung', '0,25 × 0,4 = …', ['0,1', '0,01', '1', '0,65', '0,025'], '0,25 = ¼ → ¼ × 0,4 = 0,1.'],
+    ['hitung', '√784 = …', ['28', '24', '26', '32', '38'], 'Berakhiran 4 → akar berakhiran 2 atau 8. 784 > 625 (25²) → 28.'],
+    ['hitung', '16% dari 25 + 25% dari 16 = …', ['8', '4', '6', '10', '16'], 'Tukar: 16% dari 25 = 25% dari 16 = 4 → 4 + 4 = 8.'],
+    ['hitung', '1/8 + 0,375 + 50% = …', ['1', '0,875', '0,9', '1,125', '1,5'], '1/8 = 0,125 → 0,125 + 0,375 + 0,5 = 1.'],
+    ['hitung', '37 × 43 = …', ['1.591', '1.592', '1.593', '1.594', '1.596'], 'Opsi beda di angka terakhir → 7 × 3 = 21 → berakhiran 1.'],
+    ['hitung', '999 × 7 = …', ['6.993', '6.997', '6.983', '6.893', '7.003'], '× 999 = × 1.000 − 1 kali → 7.000 − 7 = 6.993.'],
+    // ---- P vs Q ----
+    ['pq', 'P = 25% dari 80\nQ = 80% dari 25\nHubungan P dan Q adalah…', pq('P = Q'), 'a% dari b = b% dari a → keduanya 20.'],
+    ['pq', 'P = 5/7\nQ = 7/10\nHubungan P dan Q adalah…', pq('P > Q'), 'Kali silang: 5 × 10 = 50 vs 7 × 7 = 49 → P lebih besar.'],
+    ['pq', 'x bilangan bulat dan x² = 16\nP = x\nQ = 4\nHubungan P dan Q adalah…', pq('Hubungan P dan Q tidak dapat ditentukan'), 'x bisa 4 atau −4 → tidak dapat ditentukan.'],
+    ['pq', 'P = (0,5)²\nQ = √0,25\nHubungan P dan Q adalah…', pq('P < Q'), 'P = 0,25 dan Q = 0,5 → P < Q.'],
+    ['pq', 'P = 1/3 dari 96\nQ = 30% dari 100\nHubungan P dan Q adalah…', pq('P > Q'), 'P = 96 ÷ 3 = 32, Q = 30 → P > Q.'],
+    // ---- soal cerita ----
+    ['cerita', 'Sebuah tas dibeli Rp80.000 dan dijual Rp100.000. Persentase keuntungannya adalah…', ['25%', '20%', '15%', '30%', '80%'], 'Untung dibagi MODAL: 20.000 ÷ 80.000 = 25% (jebakan 20%).'],
+    ['cerita', 'Umur ayah 3 kali umur anaknya. Jumlah umur mereka 48 tahun. Umur anak sekarang adalah…', ['12 tahun', '10 tahun', '14 tahun', '16 tahun', '36 tahun'], 'Uji opsi tengah: 12 + 36 = 48 ✓.'],
+    ['cerita', 'A dapat menyelesaikan pekerjaan dalam 6 hari, B dalam 3 hari. Jika bekerja bersama, pekerjaan selesai dalam…', ['2 hari', '1,5 hari', '3 hari', '4,5 hari', '9 hari'], 'a × b ÷ (a + b) = 18 ÷ 9 = 2. Pasti di antara 1,5 dan 3.'],
+    ['cerita', 'Harga barang Rp200.000 mendapat diskon 20%, lalu diskon lagi 10%. Harga akhirnya adalah…', ['Rp144.000', 'Rp140.000', 'Rp150.000', 'Rp156.000', 'Rp160.000'], '200.000 × 0,8 = 160.000 → × 0,9 = 144.000 (bukan diskon 30%).'],
+    ['cerita', 'Mobil berangkat pukul 07.30 dengan kecepatan 60 km/jam untuk menempuh 150 km. Mobil tiba pukul…', ['10.00', '09.00', '09.30', '10.30', '11.00'], 'Waktu = 150 ÷ 60 = 2,5 jam → 07.30 + 2.30 = 10.00.'],
+    ['cerita', 'Perbandingan uang Ani dan Budi 3 : 5. Jumlah uang mereka Rp120.000. Uang Budi adalah…', ['Rp75.000', 'Rp45.000', 'Rp60.000', 'Rp72.000', 'Rp80.000'], '5 ÷ (3 + 5) × 120.000 = 75.000.'],
+    ['cerita', 'Rata-rata nilai 9 siswa adalah 70. Setelah 1 siswa baru masuk, rata-ratanya menjadi 71. Nilai siswa baru adalah…', ['80', '71', '72', '75', '90'], '71 × 10 − 70 × 9 = 710 − 630 = 80.'],
+    ['cerita', 'Sebuah mobil pergi dengan kecepatan 60 km/jam dan pulang 40 km/jam melalui jalan yang sama. Kecepatan rata-ratanya adalah…', ['48 km/jam', '45 km/jam', '50 km/jam', '52 km/jam', '100 km/jam'], '2 × 60 × 40 ÷ (60 + 40) = 48 (jebakan: 50).'],
+    ['cerita', 'Sebuah kelas berisi 36 siswa. Perbandingan siswa laki-laki dan perempuan 4 : 5. Banyak siswa perempuan adalah…', ['20', '16', '18', '24', '27'], '5 ÷ 9 × 36 = 20.'],
+    ['cerita', 'Harga 3 buku dan 2 pensil Rp21.000. Harga 1 buku dan 2 pensil Rp11.000. Harga 1 buku adalah…', ['Rp5.000', 'Rp3.000', 'Rp4.000', 'Rp6.000', 'Rp7.000'], 'Kurangkan: 2 buku = 10.000 → 1 buku = 5.000.'],
+    // ---- simpulan bacaan ----
+    ['induktif', 'Sebanyak 70% warga Desa X bekerja sebagai petani padi. Musim ini curah hujan di desa tersebut sangat rendah.\nSimpulan yang paling tepat adalah…', [
+      'Hasil panen padi di Desa X kemungkinan menurun musim ini',
+      'Semua warga Desa X akan jatuh miskin karena gagal panen',
+      'Warga Desa X pasti beralih profesi dalam waktu dekat',
+      'Harga beras di seluruh Indonesia pasti naik musim ini',
+      'Curah hujan rendah tidak berpengaruh pada petani padi'], 'Coret kata mutlak (semua, pasti) dan yang melebihi data. Pilih yang hati-hati: "kemungkinan".'],
+    ['induktif', 'Setiap kali karyawan dilatih teknologi baru, produktivitas Kantor A naik. Bulan ini Kantor A mengadakan pelatihan teknologi baru.\nSimpulan yang paling tepat adalah…', [
+      'Produktivitas Kantor A kemungkinan besar naik bulan ini',
+      'Produktivitas semua kantor pasti naik bulan ini',
+      'Karyawan Kantor A tidak perlu dilatih lagi tahun depan',
+      'Produktivitas Kantor A justru akan turun bulan ini',
+      'Pelatihan teknologi baru tidak ada gunanya bagi kantor'], 'Ikuti pola data, jangan diperluas ke "semua kantor".'],
+    ['induktif', 'Sebagian besar peserta yang lulus SKD tahun lalu rutin mengerjakan tryout. Dina rutin mengerjakan tryout.\nSimpulan yang paling tepat adalah…', [
+      'Dina berpeluang besar lulus SKD',
+      'Dina pasti lulus SKD tahun ini',
+      'Dina tidak akan lulus SKD tahun ini',
+      'Semua peserta yang lulus SKD rutin mengerjakan tryout',
+      'Tryout tidak berpengaruh pada kelulusan SKD'], '"Sebagian besar" → simpulannya peluang, bukan kepastian.'],
+    // ---- analitis ----
+    ['analitis', 'Lima orang (A, B, C, D, E) duduk berjajar. A di ujung kiri. C tepat di tengah. B di sebelah kanan C. E tidak duduk di sebelah A.\nSiapa yang duduk di sebelah A?', ['D', 'B', 'C', 'E', 'Tidak dapat ditentukan'], 'Kotak 1–5: A1, C3, B4. Sisa kursi 2 dan 5. E tidak di sebelah A → E5, jadi D di kursi 2.'],
+    ['analitis', 'Ani lebih tinggi dari Budi. Citra lebih pendek dari Budi. Dodi lebih tinggi dari Ani.\nSiapa yang paling pendek?', ['Citra', 'Budi', 'Ani', 'Dodi', 'Tidak dapat ditentukan'], 'Urutkan: Dodi > Ani > Budi > Citra.'],
+    ['analitis', 'Rapat diadakan setiap 4 hari dan senam setiap 6 hari. Keduanya bersamaan pada hari Senin.\nKeduanya akan bersamaan lagi pada hari…', ['Sabtu', 'Jumat', 'Minggu', 'Senin', 'Kamis'], 'KPK 4 dan 6 = 12 hari. 12 = 7 + 5 → Senin + 5 hari = Sabtu.']
+  ];
+
+  const S = { tkp: [], twk: [], tiu: [] };
   TKP.forEach(([a, q, o, k], i) => S.tkp.push({ id: 'st-' + i, s: 'tkp', a, q, k, o: o.map((t, j) => ({ t, v: 5 - j })) }));
   TWK.forEach(([a, q, o, k], i) => S.twk.push({ id: 'sw-' + i, s: 'twk', a, q, k, o: o.map((t, j) => ({ t, v: j ? 0 : 5 })) }));
+  TIU.forEach(([a, q, o, k], i) => S.tiu.push({ id: 'si-' + i, s: 'tiu', a, q, k, o: o.map((t, j) => ({ t, v: j ? 0 : 5 })) }));
   window.SIMS = S;
+  window.SIM_TIU_ASPEK = { silogisme: '🔗 Silogisme', logika: '🔄 Logika', analogi: '🔤 Analogi & kata', deret: '📈 Deret', hitung: '🧮 Hitung cepat', pq: '⚖️ P vs Q', cerita: '🧾 Soal cerita', induktif: '🔍 Simpulan bacaan', analitis: '🗓️ Analitis' };
 })();
