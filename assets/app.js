@@ -539,7 +539,7 @@
       <h3 class="gh">⚔️ Latih aturan penentu (2 opsi mirip)</h3>
       ${['tkp', 'twk'].map(m => `<a class="game duelcard c-${m === 'tkp' ? 'green' : 'red'}" href="#/main/duel/${m}"><span class="gi">⚔️</span><div><b>Duel Opsi · ${m.toUpperCase()}</b>
         <small>Dua opsi yang sama-sama terdengar baik — pilih yang skornya lebih tinggi sebelum waktu habis.${duelRawan(m) ? ` <b>${duelRawan(m)} duel rawan.</b>` : ''}</small>
-        <em>${duelBestText(m, 20) ? 'Rekor: ' + duelBestText(m, 20) : DUELS.filter(d => d.s === m).length + ' duel'}</em></div></a>`).join('')}
+        <em>${duelBestText(m, 30) ? 'Rekor: ' + duelBestText(m, 30) : DUELS.filter(d => d.s === m).length + ' duel'}</em></div></a>`).join('')}
       <h3 class="gh">Latih keyword</h3>${card('tkp')}${card('twk')}
       <h3 class="gh">Latih hitung</h3>
       <a class="game c-blue" href="#/main/hitung"><span class="gi">🧮</span><div><b>Hitung Kilat</b><small>Estimasi pilihan ganda + angka wajib hafal (persen, pecahan, kuadrat, akar).</small><em>Rekor terbaik: ${Math.max(0, ...hb)}</em></div></a>
@@ -657,7 +657,7 @@
     const r = Store.get('best', {})['sim_' + mode + '_' + lim];
     return r ? `${r.p}/${r.max} poin · ${r.t.toFixed(1)} dtk` : '';
   }
-  const SIM_LIM = { tkp: 20, twk: 20, tiu: 60 }, SIM_COLOR = { tkp: 'green', twk: 'red', tiu: 'blue' };
+  const SIM_LIM = { tkp: 30, twk: 30, tiu: 60 }, SIM_COLOR = { tkp: 'green', twk: 'red', tiu: 'blue' };
   function gameSim(mode) {
     mode = SIM_LIM[mode] ? mode : 'tkp';
     focusMode(true);
@@ -771,7 +771,7 @@
     focusMode(true);
     const R = DUEL_RULES[mode], ROUND = 15, MU = mode.toUpperCase();
     const pool = DUELS.filter(d => d.s === mode);
-    let q = [], i = 0, right = 0, t0 = 0, state = 'idle', cur = null, lim = 20, timer = null;
+    let q = [], i = 0, right = 0, t0 = 0, state = 'idle', cur = null, lim = 30, timer = null;
     const res = [];
     view.innerHTML = `<div class="game-play duel">
       <div class="l-top"><button class="icon-btn x" aria-label="Keluar">✕</button><div class="pbar time"><i></i></div><span class="l-icon" id="gs"></span></div>
@@ -783,7 +783,7 @@
       gb.innerHTML = mascotRow(`<b>Duel Opsi ${MU}</b>: dua opsi yang sama-sama terdengar baik. Pilih yang <b>skornya lebih tinggi</b> sebelum waktu habis.
           <div class="note">Cara cepat: baca situasi → bandingkan <b>kata pembeda</b> (yang ditebalkan) → pakai aturan penentu.</div>
           ${rw ? `<div class="note">🎯 ${rw} duel yang pernah salah akan muncul lagi.</div>` : ''}`) +
-        `<div class="card-note">⏱️ <b>20 detik per soal</b>${duelBestText(mode, 20) ? ' · 🏆 Rekormu: ' + duelBestText(mode, 20) : ''}</div>
+        `<div class="card-note">⏱️ <b>30 detik per soal</b>${duelBestText(mode, 30) ? ' · 🏆 Rekormu: ' + duelBestText(mode, 30) : ''}</div>
         <h3 class="gh">Aturan penentu ${MU}</h3><ol class="rules">${R.map(r => `<li><b>${r[0]}</b> — ${r[1]}</li>`).join('')}</ol>`;
       $('#gf').innerHTML = `<div class="foot-row"><button class="btn big ${mode === 'twk' ? 'red' : 'green'}" id="go">MULAI ${ROUND} DUEL</button></div>`;
       $('#go').onclick = () => { deal(); $('#gf').innerHTML = ''; countdown(gb, begin); };

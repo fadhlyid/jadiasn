@@ -12,7 +12,7 @@
  * o = 'q' untuk teks soal, atau indeks opsi (0–4).
  */
 window.UNITS = [
-  { id: 'tkp', title: 'Unit 1 · TKP', sub: 'Skor 5 dalam 20 detik', color: 'green' },
+  { id: 'tkp', title: 'Unit 1 · TKP', sub: 'Skor 5 dalam 30 detik', color: 'green' },
   { id: 'twk', title: 'Unit 2 · TWK', sub: 'Kunci nilai & hafalan kilat', color: 'red' },
   { id: 'tiu', title: 'Unit 3 · TIU', sub: 'Logika & hitung tanpa coret-coret', color: 'blue',
     strat: '<b>🧭 Urutan kerja TIU saat ujian</b>' +
@@ -20,7 +20,7 @@ window.UNITS = [
       '<div><span class="spd sedang">🟡 SEDANG ≤60 dtk</span> P vs Q · soal cerita · induktif → <b>kerjakan pakai jurus</b></div>' +
       '<div><span class="spd lama">🐢 LAMA 2–3 mnt</span> analitis banyak syarat · cerita berlapis → <b>isi tebakan, tandai ragu, putaran 2</b></div>' +
       '<div><span class="spd akhir">🎲 AKHIR</span> sisa waktu tipis → <b>tebak cerdas</b>, jangan ada yang kosong</div>' +
-      '<small>Target cepat: TIU rata-rata ±60 dtk/soal (batas aman 90 dtk). Benar 5, salah 0, kosong 0 → tidak ada minus. Materi di bawah sudah diurutkan dari yang paling cepat.</small>' }
+      '<small>Target waktu: TIU rata-rata ±60 dtk/soal (soal macet maksimal 90 dtk). Benar 5, salah 0, kosong 0 → tidak ada minus. Materi di bawah sudah diurutkan dari yang paling cepat.</small>' }
 ];
 
 window.LESSONS = [
@@ -292,11 +292,11 @@ window.LESSONS = [
   {
     id: 'twk-tipe', unit: 'twk', icon: '⚡', title: 'Hafalan atau Kasus? 3 Detik',
     steps: [
-      { t: 'say', b: '<b>Detik pertama: tentukan TIPE soal.</b><br>📚 Ada tanggal / pasal / tokoh / lembaga → <b>HAFALAN</b>: tahu = klik, tidak tahu = eliminasi & tebak (≤ 20 detik).<br>🧩 Ada cerita / situasi → <b>KASUS</b>: cari nilai yang diuji, pilih opsi terkuat.' },
+      { t: 'say', b: '<b>Detik pertama: tentukan TIPE soal.</b><br>📚 Ada tanggal / pasal / tokoh / lembaga → <b>HAFALAN</b>: tahu = klik, tidak tahu = eliminasi & tebak (≤ 20 detik).<br>🧩 Ada cerita / situasi → <b>KASUS</b>: cari nilai yang diuji, pilih opsi terkuat (±30–40 detik).' },
       { t: 'pick', q: '“Lembaga yang berwenang memutus perselisihan tentang hasil pemilihan umum adalah…”', opts: ['Hafalan', 'Kasus'], ans: 0, why: 'Kata “lembaga… berwenang” = hafalan. Jawabannya Mahkamah Konstitusi (Pasal 24C). Tahu → 5 detik selesai.' },
       { t: 'pick', q: '“Di kampung Anda, sekelompok pemuda melarang warga pendatang ikut kegiatan ronda. Sikap yang paling tepat…”', opts: ['Hafalan', 'Kasus'], ans: 1, why: 'Ada situasi → kasus. Nilai yang diuji: Bhinneka Tunggal Ika / persatuan → pilih opsi yang inklusif & lewat musyawarah.' },
       { t: 'pick', q: '“Rumusan dasar negara yang disampaikan Mr. Soepomo pada 31 Mei 1945 antara lain…”', opts: ['Hafalan', 'Kasus'], ans: 0, why: 'Tanggal + tokoh = hafalan. Jangan lebih dari 20 detik di soal ini.' },
-      { t: 'tip', b: 'Tanggal/pasal/tokoh/lembaga = hafalan (≤ 20 dtk, tebak kalau tidak tahu). Cerita = kasus (cari nilai → opsi terkuat).' }
+      { t: 'tip', b: 'Tanggal/pasal/tokoh/lembaga = hafalan (≤ 20 dtk, tebak kalau tidak tahu). Cerita = kasus (±30–40 dtk: cari nilai → opsi terkuat).' }
     ]
   },
   {
@@ -554,7 +554,7 @@ window.LESSONS = [
       { t: 'elim', b: 'Kembali ke soal nomor 43. Coret dua jebakan “sayang waktu”.', bad: [0, 3], why: { 0: 'Jebakan “sudah terlanjur”: 3 menit di 1 soal = kehilangan 4–6 soal kilat', 3: 'Baca ulang tanpa titik awal = waktu habis di satu soal' } },
       { t: 'elim', b: 'Coret yang membuang poin.', bad: [1, 4], why: { 1: 'Kosong = pasti 0. Kalau waktu habis sebelum kembali, peluang poinnya hilang', 4: '“Tidak dapat ditentukan” harus dibuktikan, bukan tebakan otomatis' } },
       { t: 'pick', b: 'Jawabanmu?', ans: 2, why: 'Tebakan terisi = tetap punya peluang poin. Ditandai = gampang dicari di putaran 2.' },
-      { t: 'say', b: '<b>Target cepat yang wajar</b> (SKD 100 menit, 110 soal):<br>TWK 30 soal × ±20 dtk = <b>±10 mnt</b><br>TKP 45 soal × ±20 dtk = <b>±15 mnt</b><br>TIU 35 soal × ±60 dtk = <b>±35 mnt</b> (putaran 1)<br>→ semua terisi dalam <b>±60 menit</b>, sisa <b>±40 menit</b> untuk soal yang ditandai & cek ulang.<br><small>Batas aman kalau sedang lambat: TWK 30 dtk, TKP 25 dtk, TIU 90 dtk. Lewat dari itu = sudah keteteran.</small><br>2 menit terakhir masih ada yang belum yakin? Pakai jurus <b>Tebak Cerdas</b> — pastikan semua terisi.' },
+      { t: 'say', b: '<b>Target waktu yang wajar</b> (SKD 100 menit, 110 soal):<br>TWK 30 soal × ±30 dtk = <b>±15 mnt</b><br>TKP 45 soal × ±30 dtk = <b>±22 mnt</b><br>TIU 35 soal × ±60 dtk = <b>±35 mnt</b> (putaran 1)<br>→ semua terisi dalam <b>±72 menit</b>, sisa <b>±28 menit</b> untuk soal yang ditandai & cek ulang.<br><small>Satu soal macet? TWK/TKP maksimal 60 dtk, TIU 90 dtk → isi tebakan, tandai, lanjut.</small><br>2 menit terakhir masih ada yang belum yakin? Pakai jurus <b>Tebak Cerdas</b> — pastikan semua terisi.' },
       { t: 'tip', b: 'TIU: semua soal nilainya sama → ambil yang murah dulu. Kenali tipe 3 detik → ⚡/🟡 kerjakan, 🐢 atau 60 detik buntu → isi tebakan + tandai → putaran 2. Jangan pernah ada yang kosong.' }
     ]
   },
